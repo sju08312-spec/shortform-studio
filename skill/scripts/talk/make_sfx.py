@@ -1,5 +1,5 @@
 """숏폼용 효과음을 코드로 합성한다 (저작권 걱정 없음).
-python make_sfx.py <출력폴더>  →  whoosh / pop / ding / riser / impact / click / tick / swipe .wav
+python make_sfx.py <출력폴더>  →  whoosh / pop / ding / riser / impact / click / tick / swipe / coin / cash .wav
 """
 import sys, os, wave, numpy as np
 SR = 48000
@@ -56,3 +56,16 @@ tt = t(0.7); f = 110 * np.exp(-tt * 6) + 42
 x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 5.5) + bandnoise(0.7, 2500, 300, 1.2) * np.exp(-tt * 14) * 0.5
 save("impact", x)
 print("saved to", out, sorted(os.listdir(out)))
+
+# coin: 동전 '띠링' (두 음이 빠르게 올라감 — 돈·이득·숫자 강조)
+def bell(tt, f, decay):
+    return sum(a * np.sin(2 * np.pi * f * m * tt) * np.exp(-tt * decay * m) for m, a in [(1, 1), (2.0, .3), (3.01, .12)])
+tt = t(0.55); x = bell(tt, 987.8, 9) * (tt < 0.075)
+x2 = np.zeros_like(tt); k = int(SR * 0.075); x2[k:] = bell(tt[:len(tt) - k], 1318.5, 7)
+save("coin", x * 0.7 + x2)
+# cash: 동전 여러 개 '찰랑' (돈 이야기 마무리)
+tt = t(0.7); x = np.zeros_like(tt)
+for j, (dt, f) in enumerate([(0, 2093), (0.05, 2637), (0.11, 2349), (0.16, 3136), (0.24, 2794)]):
+    k = int(SR * dt); x[k:] += bell(tt[:len(tt) - k], f, 14) * (0.9 - j * 0.12)
+x += rng.standard_normal(len(tt)) * np.exp(-tt * 30) * 0.15
+save("cash", x)

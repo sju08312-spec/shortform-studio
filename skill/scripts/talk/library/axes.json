@@ -175,6 +175,92 @@
    }
   }
  },
+ "전환": {
+  "icon": "🎥",
+  "desc": "컷이 바뀔 때·이야기 단락(문제→핵심 등)이 바뀔 때 화면이 어떻게 넘어갈지. 컷마다 따로 정한 건 그대로 둬요.",
+  "options": {
+   "clean": {
+    "name": "깔끔한 컷만",
+    "desc": "전환 효과 없이 바로 넘어감. 차분한 인사이트·브랜드형.",
+    "ref": [
+     {
+      "t": "BlitzCut: 토킹헤드 3초 규칙",
+      "u": "https://blitzcutai.com/blog/3-second-rule-tiktok-jump-cuts"
+     }
+    ],
+    "patch": {
+     "transStyle": {
+      "default": "cut",
+      "onRoleChange": "cut"
+     }
+    }
+   },
+   "section-punch": {
+    "name": "단락마다 확 당기기",
+    "desc": "이야기가 바뀌는 곳에서만 줌 펀치. 정보형 기본.",
+    "ref": [
+     {
+      "t": "Choppity: Hormozi 1~3초 점프컷·10~20% 펀치인",
+      "u": "https://www.choppity.com/tools/recreate-video-editing-style/alex-hormozi/"
+     }
+    ],
+    "patch": {
+     "transStyle": {
+      "default": "cut",
+      "onRoleChange": "zoom"
+     }
+    }
+   },
+   "section-whip": {
+    "name": "단락마다 휙",
+    "desc": "단락이 바뀔 때 옆으로 휙 밀며 넘어감. 리스트·비교형.",
+    "ref": [
+     {
+      "t": "Choppity: Hormozi 1~3초 점프컷·10~20% 펀치인",
+      "u": "https://www.choppity.com/tools/recreate-video-editing-style/alex-hormozi/"
+     }
+    ],
+    "patch": {
+     "transStyle": {
+      "default": "cut",
+      "onRoleChange": "whip"
+     }
+    }
+   },
+   "energetic": {
+    "name": "컷마다 당기기 + 단락 휙",
+    "desc": "점프컷마다 줌, 단락엔 휙. 도파민형 빠른 영상.",
+    "ref": [
+     {
+      "t": "Choppity: Hormozi 1~3초 점프컷·10~20% 펀치인",
+      "u": "https://www.choppity.com/tools/recreate-video-editing-style/alex-hormozi/"
+     }
+    ],
+    "patch": {
+     "transStyle": {
+      "default": "zoom",
+      "onRoleChange": "whip"
+     }
+    }
+   },
+   "flash-point": {
+    "name": "반전에서 번쩍",
+    "desc": "단락이 바뀔 때 흰 번쩍. 반전·결론을 세게.",
+    "ref": [
+     {
+      "t": "Choppity: Hormozi 1~3초 점프컷·10~20% 펀치인",
+      "u": "https://www.choppity.com/tools/recreate-video-editing-style/alex-hormozi/"
+     }
+    ],
+    "patch": {
+     "transStyle": {
+      "default": "cut",
+      "onRoleChange": "flash"
+     }
+    }
+   }
+  }
+ },
  "자막": {
   "icon": "💬",
   "desc": "말하는 단어를 어떻게 보여 줄지.",
@@ -325,6 +411,45 @@
    }
   }
  },
+ "효과": {
+  "icon": "🎞",
+  "desc": "화면 전체 색감·질감(보정), 필요하면 설치된 스킬로 만드는 특수효과(입자·빛·글리치).",
+  "options": {
+   "natural": {
+    "name": "자연스럽게",
+    "desc": "살짝 선명하게. 기본값.",
+    "patch": {
+     "grade": "contrast(1.05) saturate(1.08)"
+    }
+   },
+   "crisp": {
+    "name": "쨍하게",
+    "desc": "대비·채도 올림. 밝은 정보형·제품.",
+    "patch": {
+     "grade": "contrast(1.12) saturate(1.2)"
+    }
+   },
+   "warm": {
+    "name": "따뜻하게",
+    "desc": "살짝 노란 톤. 스토리텔링·카페·일상.",
+    "patch": {
+     "grade": "contrast(1.04) saturate(1.05) sepia(0.12)"
+    }
+   },
+   "cinematic": {
+    "name": "시네마틱",
+    "desc": "대비 높이고 채도 낮춤. 진지한 이야기·브랜드 필름.",
+    "patch": {
+     "grade": "contrast(1.12) saturate(0.82) brightness(0.97)"
+    }
+   },
+   "skill-fx": {
+    "name": "스킬 특수효과 넣기",
+    "desc": "강조 장면 1~2곳에 설치된 스킬(bang-motion·opus-video-prompts 등)로 효과 클립을 만들어 넣어요. 만들기 전에 물어봐요.",
+    "chat": "이 영상의 가장 강조할 장면 1~2곳을 골라, 설치된 스킬(bang-motion, opus-video-prompts, video-shotcraft 중 맞는 것)로 3초 안쪽 특수효과 클립(입자·빛·글리치 등, 9:16)을 만들어 plan.json beats 에 media 로 넣는 계획을 먼저 보여 줘. 내가 좋다고 하면 그때 만들어. 효과는 내 피드백(통통 튀는 예능·두꺼운 테두리 싫어함)을 따르고, 자막 기본 규칙(형광 노랑·검정, Pretendard)과 어울리게."
+   }
+  }
+ },
  "디자인": {
   "icon": "🎨",
   "desc": "색·글꼴 한 세트. 모든 그래픽이 같이 바뀜.",
@@ -396,9 +521,72 @@
    }
   }
  },
+ "자료스타일": {
+  "icon": "🖼",
+  "desc": "캡처·사진·영상 자료를 말하는 화면 위에 어떻게 보여 줄지. 자료마다 따로 고른 건 그대로 둬요.",
+  "options": {
+   "top": {
+    "name": "위쪽 칸 + 얼굴 아래",
+    "desc": "화면 위에 자료, 아래에 말하는 얼굴. 정보형 기본.",
+    "patch": {
+     "mediaStyle": {
+      "mode": "top"
+     }
+    }
+   },
+   "pip": {
+    "name": "자료 가득 + 얼굴 동그라미",
+    "desc": "자료를 크게, 얼굴은 작은 원. 화면 설명이 길 때.",
+    "patch": {
+     "mediaStyle": {
+      "mode": "pip"
+     }
+    }
+   },
+   "full": {
+    "name": "화면 전체",
+    "desc": "잠깐 자료만 꽉 차게. 결과물·증거 보여줄 때.",
+    "patch": {
+     "mediaStyle": {
+      "mode": "full"
+     }
+    }
+   },
+   "phone": {
+    "name": "휴대폰 틀",
+    "desc": "앱 화면·인스타 캡처를 폰 안에.",
+    "patch": {
+     "mediaStyle": {
+      "frame": "phone"
+     }
+    }
+   },
+   "browser": {
+    "name": "브라우저 틀",
+    "desc": "웹사이트·서비스 화면을 브라우저 창 안에.",
+    "patch": {
+     "mediaStyle": {
+      "frame": "browser"
+     }
+    }
+   },
+   "slow-zoom": {
+    "name": "천천히 확대",
+    "desc": "정지 화면도 살짝 다가가서 덜 지루하게.",
+    "patch": {
+     "mediaStyle": {
+      "zoom": [
+       1,
+       1.08
+      ]
+     }
+    }
+   }
+  }
+ },
  "효과음": {
   "icon": "🔊",
-  "desc": "모션이 나올 때 자동으로 붙는 효과음 세기 (종류는 모션별 규칙표대로).",
+  "desc": "모션이 나올 때 붙는 효과음 — 세기와, 어떤 장면에 어떤 소리를 쓸지(종류).",
   "options": {
    "strong": {
     "name": "또렷하게",
@@ -446,6 +634,93 @@
     "patch": {
      "recipeOverride": {
       "sfx": "off"
+     }
+    }
+   },
+   "info-coin": {
+    "name": "정보형: 숫자·돈엔 띠링",
+    "desc": "숫자 카운트 끝에 동전, 키워드 톡, 마무리 찰랑. 돈·이득 이야기.",
+    "patch": {
+     "sfxRules": {
+      "number": [
+       [
+        "tick",
+        0.05,
+        0.35
+       ],
+       [
+        "tick",
+        0.2,
+        0.35
+       ],
+       [
+        "coin",
+        0.45,
+        0.45
+       ]
+      ],
+      "keyword": [
+       [
+        "pop",
+        0,
+        0.5
+       ]
+      ],
+      "cta": [
+       [
+        "cash",
+        0,
+        0.4
+       ]
+      ]
+     },
+     "recipeOverride": {
+      "sfx": "on"
+     }
+    }
+   },
+   "soft-trans": {
+    "name": "전환만 부드럽게",
+    "desc": "전환은 슥, 키워드는 작게. 말이 많은 영상.",
+    "patch": {
+     "sfxRules": {
+      "_trans": "swipe",
+      "keyword": [
+       [
+        "pop",
+        0,
+        0.3
+       ]
+      ]
+     },
+     "recipeOverride": {
+      "sfxVol": 0.6,
+      "sfx": "on"
+     }
+    }
+   },
+   "clicky": {
+    "name": "리스트·체크에 딸깍",
+    "desc": "목록·챕터에 딸깍. 단계별 설명.",
+    "patch": {
+     "sfxRules": {
+      "list": [
+       [
+        "swipe",
+        0,
+        0.35
+       ]
+      ],
+      "chapter": [
+       [
+        "click",
+        0,
+        0.4
+       ]
+      ]
+     },
+     "recipeOverride": {
+      "sfx": "on"
      }
     }
    }

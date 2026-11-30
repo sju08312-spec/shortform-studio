@@ -7,29 +7,52 @@
 <style>
 :root{--bg:#F6F5F2;--panel:#fff;--ink:#1b1b1b;--mute:#777;--line:#e6e3dc;--acc:#FFD43B;--acc2:#FF5A36;--ok:#1f9d55}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--panel:#1f1f1f;--ink:#eee;--mute:#9a9a9a;--line:#333}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Pretendard","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard","Noto Sans KR",system-ui,sans-serif}
 header{display:flex;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5;flex-wrap:wrap}
-header h1{font-size:16px;margin:0 8px 0 0}
+header h1{font-size:18px;margin:0 8px 0 0}
 nav{display:flex;gap:4px;flex-wrap:wrap}
-nav button{border-radius:999px;padding:6px 14px}
+nav button{border-radius:999px;padding:7px 15px;font-size:14.5px;font-weight:600}
 nav button.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 nav button .n{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--acc);color:#111;font-size:11px;line-height:18px;text-align:center;margin-right:6px;font-weight:800}
 select,input,textarea,button{font:inherit;color:inherit}
-select,input,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+select,input,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
 textarea{width:100%}
-button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;cursor:pointer}
+button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;cursor:pointer}
 button.main{background:var(--acc);border-color:var(--acc);color:#111;font-weight:700}
 button.warn{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:700}
-button.tiny{padding:2px 7px;font-size:12px}
+button.tiny{padding:4px 10px;font-size:13px}
 .page{display:none;padding:14px;gap:14px}
 .page.on{display:grid}
 .two{grid-template-columns:1.2fr 1fr}.three{grid-template-columns:330px 1fr 360px}
 @media (max-width:1100px){.two,.three{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-width:0}
 .scroll{max-height:calc(100vh - 140px);overflow:auto}
-h2{font-size:15px;margin:2px 0 10px}h3{font-size:13px;color:var(--mute);margin:14px 0 6px}
-.hint{color:var(--mute);font-size:12.5px}
-label.f{display:grid;gap:3px;font-size:12px;color:var(--mute);margin-bottom:8px}
+h2{font-size:18px;margin:2px 0 10px}h3{font-size:15px;color:var(--ink);margin:16px 0 6px}
+.hint{color:var(--mute);font-size:13.5px}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--ink);font-weight:600;margin-bottom:12px}
+label.f .hint,div.f .hint{font-weight:400}
+div.f{font-size:14px;color:var(--ink);font-weight:600;margin-bottom:12px}
+#p2 label.f,#p2 div.f{font-size:13px;color:var(--ink);font-weight:600}
+#p2 label.f .hint,#p2 div.f .hint{font-weight:400}
+button.mood{border-radius:999px;padding:3px 11px;font-size:12.5px}
+button.mood.on{background:var(--acc);border-color:var(--acc);color:#111;font-weight:700}
+#scriptOpt[open] summary{color:var(--ink)}
+.autobar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px}
+.matgrid{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;margin-top:10px}
+@media (max-width:900px){.matgrid{grid-template-columns:1fr}}
+.mdrop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;cursor:pointer;font-size:14px}
+.mdrop.on{border-color:var(--acc);background:rgba(255,212,59,.12)}
+.matitems{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}
+.matitems .mi{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:11.5px;position:relative;background:var(--panel)}
+.matitems .mi img,.matitems .mi video{width:100%;aspect-ratio:9/12;object-fit:cover;object-position:top;display:block;background:#222}
+.matitems .mi .t{padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.matitems .mi button{position:absolute;top:4px;right:4px;padding:0 6px;font-size:11px}
+table.mplan{width:100%;border-collapse:collapse;font-size:12.5px}
+table.mplan td,table.mplan th{border-bottom:1px solid var(--line);padding:6px 5px;vertical-align:top;text-align:left}
+table.mplan th{font-weight:600;color:var(--mute)}
+table.mplan img{width:46px;height:60px;object-fit:cover;object-position:top;border-radius:6px}
+.st{font-size:11px;border-radius:999px;padding:1px 7px;background:var(--bg)}
+.st.ready{background:#DDF5E3;color:#185c2c}.st.applied{background:#E3E8FF;color:#26338a}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 video{width:100%;max-height:60vh;background:#000;border-radius:10px}
 img.prev{width:100%;border-radius:10px}
@@ -50,9 +73,14 @@ table.cheat{border-collapse:collapse;font-size:12.5px;width:100%}table.cheat td{
 aside.chat{position:sticky;top:57px;height:calc(100vh - 57px);border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
 aside.chat .head{padding:12px 14px;border-bottom:1px solid var(--line)}
 .msgs{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
-.msg{padding:9px 12px;border-radius:14px;white-space:pre-wrap;word-break:break-word;font-size:13.5px;max-width:92%}
+.msg{padding:10px 13px;border-radius:14px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.6;max-width:94%}
 .msg.user{align-self:flex-end;background:var(--acc);color:#111;border-bottom-right-radius:4px}
 .msg.assistant{align-self:flex-start;background:var(--bg);border-bottom-left-radius:4px}
+.quick{display:flex;flex-direction:column;gap:6px;align-self:stretch;margin-top:2px}
+.quick button.qp{text-align:left;font-size:13.5px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--acc);background:var(--panel);cursor:pointer;line-height:1.35}
+.quick button.qp:hover{background:var(--acc);color:#111}
+.nextstep{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(255,212,59,.16);border:1.5px solid var(--acc);border-radius:12px;padding:12px 14px;margin:8px 0 12px}
+button.big{font-size:15px;padding:9px 16px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
 .chips button{font-size:12px;padding:4px 10px;border-radius:999px}
 .compose{display:flex;gap:6px;padding:10px 14px 14px;border-top:1px solid var(--line)}
@@ -81,10 +109,11 @@ details summary{cursor:pointer;padding:4px 0}
 .rec .k{font-size:11px;color:var(--mute)}
 .drop{display:block;border:2px dashed var(--line);border-radius:14px;padding:38px 16px;text-align:center;cursor:pointer;margin-bottom:12px;background:var(--bg)}
 .drop.over{border-color:var(--acc2);background:var(--panel)}
-.md h2{font-size:16px;margin:4px 0 8px}.md h3{font-size:13.5px;color:var(--ink);margin:14px 0 4px}.md p{margin:4px 0}.md ul{margin:4px 0;padding-left:18px}
+.md h1{font-size:19px;margin:4px 0 10px}.md h2{font-size:17px;margin:16px 0 8px}.md h3{font-size:15px;color:var(--ink);margin:14px 0 4px}.md p{margin:4px 0}.md ul{margin:4px 0;padding-left:18px}
 .prow{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:9px;border:1px solid var(--line);margin-bottom:6px}
 .prow.on{border-color:var(--ink)}.prow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
-#pv video{max-height:none;border-radius:0;background:transparent} /* 앱의 video 기본 스타일이 미리보기 안으로 새지 않게 */
+#pv video{max-height:none;border-radius:0;background:transparent}
+#pv{max-width:calc(72vh * 9 / 16);margin:0 auto}   /* 미리보기가 화면 한 번에 다 보이게 (좁은 창에서도 재생 버튼이 보이도록) */ /* 앱의 video 기본 스타일이 미리보기 안으로 새지 않게 */
 .presets{display:flex;flex-wrap:wrap;gap:6px}
 .presets button{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:8px;border:2px solid transparent}
 .presets button.on{outline:2px solid var(--ink);outline-offset:1px}
@@ -103,7 +132,69 @@ input[type=range]{width:100%}
 .clip[draggable=true]{cursor:grab}
 .nudge{display:inline-flex;align-items:center;gap:2px;font-size:12px;color:var(--mute)}
 .nudge button{padding:0 6px;font-size:12px}
-.pill{font-size:11.5px;background:var(--bg);border-radius:999px;padding:1px 8px;color:var(--mute)}
+.todo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 18px;background:#FFF6CC;border-bottom:1px solid #F0DE8A;color:#111;font-size:15px}
+.todo .stepno{background:#111;color:#FFD43B;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px}
+.todo b{font-size:15.5px}
+@media (prefers-color-scheme:dark){.todo{background:#3a3214;border-color:#5a4b16;color:#f3e7b3}.todo .stepno{background:#FFD43B;color:#111}}
+.wikigrid{display:grid;grid-template-columns:300px 1fr;gap:14px;margin-top:10px}
+@media (max-width:900px){.wikigrid{grid-template-columns:1fr}}
+.wikilist{max-height:460px;overflow:auto;margin-top:8px;display:grid;gap:4px}
+.wikilist button{text-align:left;padding:7px 10px;border-radius:9px;font-size:13.5px}
+.wikilist button.on{border-color:var(--ink);font-weight:700}
+.wikilist .sec{font-size:12px;color:var(--mute);margin:8px 2px 2px}
+.wikiview{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.wikiview img{max-width:100%;border-radius:10px}
+.wikiview table{border-collapse:collapse;font-size:13px}.wikiview td,.wikiview th{border:1px solid var(--line);padding:4px 8px}
+.fbrow{gap:6px}
+.axbar{gap:6px;margin:6px 0}
+.newpop{position:absolute;top:34px;left:0;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 12px 34px rgba(0,0,0,.18);display:grid;gap:8px;width:300px}
+.newpop input{width:100%}
+.newproj{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px}
+.score{display:inline-block;margin-left:8px;padding:2px 12px;border-radius:999px;font-size:15px;background:var(--acc);color:#111}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line)}
+.ck .dot{width:14px;height:14px;border-radius:50%;margin-top:5px;flex:none}
+.ck.ok .dot{background:#22b35e}.ck.no .dot{background:#ff5a36}
+.ck .t{flex:1}.ck .t b{display:block}
+.shootbox{display:block}
+.sfbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#141414;color:#eee;border-color:#141414}
+.sfbar .hint{color:#aaa}.sfbar button:not(.main){background:#2a2a2a;color:#eee;border-color:#3a3a3a}.sfbar a{color:#ddd}
+.opbar{border:1.5px dashed var(--acc);background:rgba(255,212,59,.06)}
+.opbar textarea{min-height:54px}
+.axx{position:absolute;top:6px;right:6px;z-index:2;background:rgba(255,255,255,.92);border-radius:999px;padding:1px 8px;font-size:13px}
+.axx:hover{background:#ff5a36;color:#fff;border-color:#ff5a36}
+#wikiCard>summary,#rulesCard>summary{cursor:pointer;list-style:none}
+#rulesCard>summary::-webkit-details-marker{display:none}
+#rulesCard>summary::before{content:"▸ ";color:var(--mute)}
+#rulesCard[open]>summary::before{content:"▾ "}
+#rulesCard[open] .wikiopen{display:none}
+.rule{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;border-bottom:1px solid var(--line)}
+.rule .t{flex:1}.rule .t b{display:block;font-size:14.5px}
+.rule.off .t{opacity:.45}
+#wikiCard>summary::-webkit-details-marker{display:none}
+#wikiCard>summary::before{content:"▸ ";color:var(--mute)}
+#wikiCard[open]>summary::before{content:"▾ "}
+#wikiCard[open] .wikiopen{display:none}
+.pill{font-size:12.5px;background:var(--bg);border-radius:999px;padding:1px 8px;color:var(--mute)}
+/* ✨ Google Flow */
+.flowbox{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.flowq{display:grid;gap:4px;margin-top:4px}
+.flowq .fq{display:flex;gap:8px;align-items:center;font-size:13px;border-bottom:1px solid var(--line);padding:4px 0}
+.flowq .fq .p{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute)}
+.flowlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.flowlist .fi{border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px}
+.flowlist .fi img,.flowlist .fi video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000}
+.flowlist .fi .row{gap:4px;flex-wrap:wrap}
+/* 단계별 레퍼런스 리서치 상자 */
+.rbox{display:grid;gap:8px}
+.rbox .rtabs{gap:4px}
+.rbox .rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.rbox .ropt{border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:grid;gap:4px;background:var(--panel);align-content:start}
+.rbox .ropt.on{border-color:var(--ink);border-width:2px}
+.rbox .ropt.mine{background:var(--bg)}
+/* 예시 그대로 쓰기 */
+#exPop{position:static;margin:6px 0 2px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 9px;box-shadow:none}
+#exPop .exlab{font-size:12px;color:var(--mute);margin-right:2px}
+#exPop button{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--acc);border-color:var(--acc);color:#111;font-weight:600;text-align:left;white-space:normal}
 </style>
 </head>
 <body>
@@ -111,33 +202,59 @@ input[type=range]{width:100%}
   <h1>🎬 숏폼 스튜디오</h1>
   <select id="proj" title="프로젝트"></select>
   <button class="tiny" title="이 프로젝트 지우기 (휴지통 폴더로 옮겨요)" onclick="delProject()">지우기</button>
+  <span style="position:relative">
+    <button class="tiny" id="draftBtn" title="지금 화면에 적어 둔 것(인터뷰 칸·대본·의견·리서치 문구 등)을 이 프로젝트에 임시저장 — 다시 열면 그대로 돌아와요" onclick="saveDraft()">💾 임시저장</button>
+    <button class="tiny main" onclick="toggleNewPop()">＋ 새로 만들기</button>
+    <div id="newPop" class="newpop" style="display:none">
+      <b>새 영상 시작</b>
+      <div class="hint" id="newDate"></div>
+      <input id="newTitle" placeholder="제목 (예: AI로 보고서 10분컷)" onkeydown="if(event.key==='Enter')createProject()">
+      <div class="row" style="gap:6px;justify-content:flex-end"><button class="tiny" onclick="toggleNewPop()">취소</button><button class="tiny main" onclick="createProject()">만들기</button></div>
+    </div>
+  </span>
   <nav id="nav"></nav>
-  <a href="/trends" style="text-decoration:none"><button class="warn">🔥 요즘 터지는 릴스 TOP10</button></a>
+  <a href="/trends" style="text-decoration:none"><button class="warn">🔥 요즘 터지는 릴스 TOP50</button></a>
   <span id="status" class="hint"></span>
 </header>
 
+<div id="todo" class="todo" style="display:none"></div>
 <div class="app"><div>
 <!-- 0. 홈: 새 영상 넣고 내용 분석 -->
 <section class="page two" id="p0">
   <div class="card">
-    <h2>🎬 새 영상 넣고 내용 분석하기</h2>
-    <p class="hint">말하는 영상을 넣으면 → 편집용으로 바꾸고 → 받아쓰기 → Claude가 내용을 분석해서 <b>분석.md</b>로 정리해요. 영상을 새로 만들거나 올리지는 않아요.</p>
+    <h2>① 촬영·소스 — 찍은 영상 넣기</h2>
+    <p class="hint">영상을 넣으면 받아쓰기 → Claude가 내용을 분석해요. (업로드·렌더는 하지 않아요) · 아직 안 찍었으면 <button class="tiny" onclick="go(2)">② 기획부터 하기 →</button></p>
     <label id="drop" class="drop"><input type="file" id="vfile" accept="video/*,.mov,.mp4" hidden>
       <div id="dropTxt"><b>여기로 영상을 끌어다 놓거나, 눌러서 고르기</b><br><span class="hint">MP4 · MOV</span></div></label>
     <label class="f">프로젝트 이름<input id="vTitle" placeholder="비우면 파일 이름으로"></label>
-    <label class="f">특히 봐 줬으면 하는 것 (선택)<textarea id="vMemo" rows="2" placeholder="예) 훅이 약한지, 어디를 잘라 쇼츠로 쓰면 좋을지"></textarea></label>
+    <details><summary class="hint">더 설정하기 (선택)</summary>
+    <label class="f" style="margin-top:8px">특히 봐 줬으면 하는 것<textarea id="vMemo" rows="2" placeholder="예) 훅이 약한지, 어디를 잘라 쇼츠로 쓰면 좋을지"></textarea></label>
     <label class="f">받아쓰기<select id="vModel"><option value="small">정확하게 (처음 한 번 약 460MB 내려받음)</option><option value="base">빠르게 (덜 정확)</option></select></label>
-    <button class="main" id="vGo" onclick="uploadVideo()" disabled>넣고 분석 시작</button>
+    </details>
+    <button class="main big" id="vGo" onclick="uploadVideo()" disabled style="margin-top:8px">넣고 분석 시작</button>
     <div id="upState" class="hint" style="margin-top:8px"></div>
-    <div class="guide" style="margin-top:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-      <span>촬영한 영상이 없나요? <span class="hint">영상 분석은 건너뛰고, 내 아바타가 대본을 말하는 영상으로 시작할 수 있어요.</span></span>
-      <button onclick="go(1)">🧑 아바타로 만들기 (선택)</button>
+    <div class="guide shootbox" style="margin-top:14px">
+      <div><b>아직 안 찍었나요?</b> <span class="hint">기획을 바탕으로 대본·첫 3초·구도·체크리스트를 만들어 드려요</span></div>
+      <div class="row" style="gap:6px;margin-top:8px">
+        <button class="main" onclick="makeShootGuide()">📋 촬영 가이드 만들기</button>
+        <button onclick="go(3)">🎬 아바타가 말하는 영상으로 (선택)</button>
+        <button onclick="go(1)">🧑 아바타 설정</button>
+      </div>
+      <div id="shootGuide" class="md" style="margin-top:10px"></div>
     </div>
-    <h3>진행 상황</h3><pre class="log">-</pre>
+    <details style="margin-top:10px"><summary class="hint">진행 기록 보기</summary><pre class="log">-</pre></details>
   </div>
   <div class="card">
     <div class="row" style="justify-content:space-between"><h2>📋 분석 결과 <span class="hint" id="anaProj"></span></h2>
       <div class="row"><button class="tiny" onclick="reanalyze()">다시 분석</button><button class="tiny" onclick="go(5)">직접편집에서 고치기 →</button></div></div>
+    <!-- 분석이 끝나면 다음 단계로: 기획(인터뷰) 또는 다 맡기기 -->
+    <div id="nextStep" class="nextstep" style="display:none">
+      <div><b>분석 끝! 다음은 기획이에요</b><br><span class="hint">가치·소구 포인트·분위기를 정하고 추천을 받아요</span></div>
+      <div class="row" style="gap:8px">
+        <button class="main big" onclick="go(2); setTimeout(startInterview, 300)">🎤 기획 인터뷰 시작 →</button>
+        <button class="big" onclick="go(2)">🤖 다 맡기기 / 직접 보기</button>
+      </div>
+    </div>
     <div id="recBox" style="display:none">
       <h3 style="margin-top:4px">✨ 추천 레퍼런스 <span class="hint">— 이 영상에 맞춰 골랐어요. 적용하면 직접편집 미리보기에서 바로 확인</span></h3>
       <div id="recs" class="recs"></div>
@@ -151,15 +268,46 @@ input[type=range]{width:100%}
 
 <!-- 7. 보관함 -->
 <section class="page" id="p7">
-  <div class="card">
-    <h2>📚 보관함 — 눌러서 보고, 바로 적용</h2>
-    <div class="guide">카드에 마우스를 올리면 예시 영상이 재생돼요. <b>적용</b>을 누르면 지금 선택한 프로젝트(위쪽 목록)의 편집안에 바로 들어가요. 그다음 <b>AI 자체편집</b>이나 <b>직접편집</b>의 실시간 미리보기로 확인하세요.</div>
-    <div class="row" style="justify-content:space-between;margin-top:6px"><h3 style="margin:0">🧩 스킬 — Claude가 쓰는 작업 묶음 (모션·템플릿 등)</h3>
+  <!-- 📏 내 편집 규칙 (항상 적용) — 위키/규칙/편집규칙.json · 스킬 my-shortform-rules -->
+  <details class="card" id="rulesCard">
+    <summary class="wikisum"><h2 style="margin:0;display:inline">📏 내 편집 규칙</h2> <span class="hint" id="rulesStat"></span> <span class="hint wikiopen">— 모든 영상에 항상 적용 · 눌러서 보기</span></summary>
+    <p class="hint" style="margin:8px 0">끄고 싶을 때만 끄세요. 위키(GitHub)와 스킬에 같이 저장돼요.</p>
+    <div id="rulesList"></div>
+    <div class="row" style="gap:6px;margin-top:8px">
+      <input id="ruleAdd" placeholder="＋ 내 규칙 추가 (예: 효과음은 장면 전환에만)" style="flex:1;min-width:240px">
+      <button onclick="addRule()">추가</button>
+    </div>
+  </details>
+  <!-- 📖 나만의 위키: 영상 분석·인터뷰·쓴 글꼴/모션·자료·레퍼런스·피드백이 자동으로 쌓임 (비공개 GitHub) -->
+  <details class="card" id="wikiCard">
+    <summary class="wikisum"><h2 style="margin:0;display:inline">📖 내 위키</h2> <span class="hint" id="wikiStat"></span> <span class="hint wikiopen">— 눌러서 펼치기</span></summary>
+    <div class="row" style="justify-content:flex-end;gap:6px;margin-top:8px"><button onclick="syncWiki()">🔄 지금 정리·올리기</button><a id="wikiRepo" target="_blank" style="display:none"><button>GitHub에서 보기 ↗</button></a></div>
+    <p class="hint" style="margin:6px 0 10px">마무리에서 고른 영상·항목만 담겨요. 채팅에 <b>"전에 썼던 ○○ 위키에서 찾아와"</b>라고 하면 여기서 찾아 써요.</p>
+    <div class="row fbrow">
+      <input id="fbText" placeholder="💬 피드백 한 줄 — 예: 이번 마커 자막 좋았다 / 효과음이 너무 많았다" style="flex:1;min-width:240px">
+      <select id="fbTag"><option value="">태그</option><option>디자인</option><option>자막</option><option>모션</option><option>기획</option><option>자료</option><option>음악</option><option>앱</option></select>
+      <button class="main" onclick="addFeedback()">피드백 남기기</button>
+    </div>
+    <span class="hint" id="wikiMsg"></span>
+    <div class="wikigrid">
+      <div><input id="wikiQ" placeholder="🔎 위키에서 찾기 (예: Pretendard, 마커, 스폰지)" style="width:100%"><div id="wikiList" class="wikilist"></div></div>
+      <div id="wikiView" class="md wikiview"><p class="hint">왼쪽에서 문서를 고르세요.</p></div>
+    </div>
+  </details>
+  <!-- 🧩 내 스킬 — .skill 파일 보기·설치·제거, 카드 누르면 자세히 (내 위키 바로 아래) -->
+  <details class="card" id="skillsCard" open>
+    <summary class="wikisum"><h2 style="margin:0;display:inline">🧩 내 스킬</h2> <span class="hint">— Claude가 쓰는 작업 묶음 (모션·템플릿·편집 방식)</span></summary>
+    <div class="row" style="justify-content:space-between;margin-top:14px"><span></span>
       <label class="tiny" style="cursor:pointer"><input type="file" id="skFile" accept=".skill" hidden><span class="main" style="display:inline-block;padding:6px 12px;border-radius:8px;background:var(--acc);color:#111;font-weight:700">＋ 스킬 파일 올리기</span></label></div>
-    <div class="guide" style="margin-top:8px">숏폼스튜디오 데이터 폴더 옆(상위 폴더)과 올린 <b>.skill</b> 파일이 보여요. 안에 든 파일을 확인하고 <b>설치</b>하면 앱 안 Claude가 그 스킬을 쓸 수 있어요. 설치된 스킬은 <b>이 스킬로 해줘</b>를 누르면 채팅 입력칸에 적혀요. 스킬 안에는 PC에서 실행되는 코드가 있으니 <b>믿을 수 있는 파일만</b> 설치하세요.</div>
+    <div class="guide" style="margin-top:8px">카드를 누르면 적용 예시를 볼 수 있어요. 스킬 안에는 PC에서 실행되는 코드가 있으니 <b>믿을 수 있는 파일만</b> 설치하세요.</div>
     <div class="skills" id="skFiles"></div>
     <div id="skMsg" class="hint" style="margin:6px 0"></div>
     <details style="margin-bottom:10px"><summary class="hint">설치된 스킬 전체 보기</summary><div id="skInstalled" style="margin-top:6px"></div></details>
+  </details>
+  <div class="card">
+    <h2>📚 보관함 — 외부 레퍼런스 · 리서치 모음</h2>
+    <div class="row" style="gap:8px;margin:4px 0 10px"><a href="/trends"><button class="warn">🔥 요즘 터지는 릴스 보기</button></a><span class="hint">스킬·모션 부품은 기획과 직접편집에서 써요</span></div>
+    
     <div class="row" style="justify-content:space-between;margin-top:6px"><h3 style="margin:0">⭐ 내 레퍼런스</h3><button class="main" onclick="toggleRefForm()">＋ 레퍼런스 추가</button></div>
     <div id="refForm" class="card" style="display:none;margin:10px 0;background:var(--bg)">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -172,16 +320,19 @@ input[type=range]{width:100%}
       <div class="row"><button class="main" onclick="saveRef(false)">저장</button><button onclick="saveRef(true)">저장 + Claude에게 분석시키기</button><span class="hint" id="rfMsg"></span></div>
     </div>
     <div class="lib" id="libMine" style="margin-top:10px"></div>
-    <h3>항목별로 고르기 — 각 선택지에 레퍼런스가 붙어 있어요</h3>
+    <h3>🔎 레퍼런스 리서치 — 원하는 느낌을 적으면 실제 레퍼런스를 찾아 카드로 만들어요</h3>
     <div class="row" id="axTabs" style="margin-bottom:8px"></div>
     <div class="guide" id="axDesc"></div>
+    <div class="row axbar">
+      <input id="axQ" placeholder="🔎 원하는 느낌을 적고 레퍼런스 리서치 (예: 애플처럼 미니멀한 자막, 토스 같은 깔끔한 컷)" style="flex:1;min-width:260px">
+      <button class="main" onclick="researchAxis()">🔎 레퍼런스 리서치</button>
+    </div>
+    <span class="hint" id="axMsg"></span>
     <div class="lib" id="axOpts"></div>
-    <h3>편집 스타일 통째로 (레시피) — 위 항목들을 한 번에</h3>
-    <div class="lib" id="libRecipes"></div>
-    <h3>모션 부품 — 원하는 순간에 하나씩</h3>
-    <div class="lib" id="libMotions"></div>
-    <h3>레퍼런스 원문</h3>
-    <ul id="libRefs" class="hint"></ul>
+    <p class="hint" id="axHidden" style="margin-top:6px"></p>
+
+    
+    
   </div>
 </section>
 
@@ -216,8 +367,110 @@ input[type=range]{width:100%}
 
 <!-- 2. 기획 -->
 <section class="page two" id="p2">
+  <!-- 🤖 다 맡기기: 대화 없이 Claude가 인터뷰 칸 채우기 → 추천 → (적용 → 미리보기) -->
+  <div class="card autobar" style="grid-column:1/-1">
+    <b>🤖 대화 없이 다 맡기기</b>
+    <span class="hint">빈 칸은 Claude가 채우고 1순위로 진행해요</span>
+    <span style="flex:1"></span>
+    <select id="autoLevel">
+      <option value="reco">추천까지만</option>
+      <option value="apply" selected>편집안 적용까지</option>
+      <option value="preview">미리보기 영상까지 (몇 분 더)</option>
+    </select>
+    <button class="main" onclick="autoAll()">맡기기</button>
+    <button id="autoUndo" style="display:none" onclick="autoUndo()">↩ 맡기기 전으로</button>
+  </div>
+  <!-- 기본: 말로 하는 기획 인터뷰 → 레퍼런스·스킬·영상 분석으로 추천 받기 -->
   <div class="card">
-    <h2>1. 새로운 내용으로 기획 — 대본 + 모션 표시</h2>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <h2 style="margin:0">🎤 기획 인터뷰 <span class="hint" id="ivCount"></span></h2>
+      <button class="main" onclick="startInterview()">💬 말로 인터뷰 시작</button>
+    </div>
+    <p class="hint" style="margin:6px 0 14px">오른쪽 채팅에서 하나씩 물어봐요. <b>추천 답을 눌러서</b> 고르면 아래 칸이 채워져요.</p>
+    <label class="f">① 전하고 싶은 가치 <span class="hint">— 보고 나서 남았으면 하는 한 문장</span>
+      <textarea id="ivValue" rows="2" placeholder="예: AI 시대에도 결국 끝까지 해 보는 경험이 자산이다"></textarea></label>
+    <label class="f">② 소구 포인트 <span class="hint">— 보는 사람이 '내 얘기네' 하고 멈출 이유 (한 줄에 하나)</span>
+      <textarea id="ivAppeal" rows="3" placeholder="예: 나이 들어서 AI는 늦었다고 생각하는 사람&#10;딸깍 한 번이면 된다는 말에 지친 사람"></textarea></label>
+    <label class="f">③ 누구에게<input id="ivTarget" placeholder="예: AI를 일에 써 보고 싶은 경력 10년 이상 비개발자"></label>
+    <div class="f">④ 영상 분위기 <span class="hint">— 여러 개 골라도 돼요</span>
+      <div class="row" id="ivMoods" style="flex-wrap:wrap;gap:6px;margin-top:4px"></div>
+      <input id="ivMoodEtc" placeholder="직접 적기 (예: 슈카월드처럼 친근한데 정리된 느낌)" style="margin-top:6px;width:100%;box-sizing:border-box"></div>
+    <label class="f">⑤ 보고 나서 했으면 하는 행동 (CTA)<input id="ivCta" placeholder="예: 댓글에 '근육' 남기면 체크리스트 보내기"></label>
+    <label class="f">⑥ 참고하고 싶은 레퍼런스 · 피하고 싶은 것 <span class="hint">(선택)</span>
+      <textarea id="ivRefs" rows="2" placeholder="링크나 '너무 시끄러운 효과음은 싫어' 같은 것"></textarea></label>
+    <label class="f">⑦ 직접 가진 자료 <span class="hint">— 현장 사진·결과물 화면·후기 캡처 (한 줄에 하나, 파일은 아래 📎 자료 칸에)</span>
+      <textarea id="ivOwn" rows="2" placeholder="예: 스펀지 클럽 수업 사진&#10;참여자가 만든 결과물 화면"></textarea></label>
+    <div class="row" style="margin-top:10px;gap:8px">
+      <button onclick="saveInterview()">저장</button>
+      <button class="main" onclick="recommendPlan()">✨ 추천 받기 — 레퍼런스 · 스킬 · 영상 분석으로</button>
+      <span class="hint" id="ivMsg"></span>
+    </div>
+  </div>
+  <div class="card scroll">
+    <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">✨ 기획 추천</h2><span class="hint" id="recoState"></span></div>
+    <div id="recoBody" class="md" style="margin-top:8px"><p class="hint">인터뷰를 마치고 <b>✨ 추천 받기</b>를 누르면, 정한 가치·소구 포인트·분위기에 맞춰 Claude가 추천해요.</p>
+      <ul class="hint"><li>훅 후보 3개 (실제 한 말 기준)</li><li>이야기 순서 · 장면별 연출 (스튜디오 모션 + 설치된 스킬 효과)</li><li>어울리는 레퍼런스 3개 (요즘 터지는 릴스 · 내 레퍼런스)</li><li>분위기 맞추기 (자막 · 색 · 음악 · 효과음)</li></ul>
+      <p class="hint">추천만 하고 편집안은 고치지 않아요. 마음에 드는 번호를 채팅에 적으면 그것만 적용해요.</p></div>
+  </div>
+
+  <!-- 📎 자료: 캡처 화면·다른 영상·이미지를 말하는 영상 위에 띄우기 -->
+  <div class="card" id="matCard" style="grid-column:1/-1">
+    <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <h2 style="margin:0">📎 자료 <span class="hint">— 캡처 화면 · 다른 영상 · 사진을 말하는 영상 위에 띄워요</span></h2>
+      <div class="row" style="gap:6px">
+        <button class="main" onclick="findMaterials()">🔎 Claude가 자료 찾기</button>
+        <button onclick="flowFromPlan()" title="자료 계획에서 체크한 'AI 생성' 행을 Google Flow로 만들어요">✨ 체크한 것 Flow로 생성</button>
+        <button onclick="applyMaterials()">✅ 체크한 것 편집안에 넣기</button>
+      </div>
+    </div>
+    <div class="matgrid">
+      <div>
+        <div id="matDrop" class="mdrop">파일을 끌어다 놓거나 <b>스크린샷을 Ctrl+V</b>로 붙여넣기<br><span class="hint">이미지(png·jpg·webp·gif) · 영상(mp4·mov) — 화면 녹화도 돼요</span>
+          <input type="file" id="matFile" multiple accept="image/*,video/*" style="display:none"></div>
+        <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">
+          <input id="capUrl" placeholder="웹페이지 주소 붙여넣기 → 캡처 (예: 기사, 서비스 화면)" style="flex:1;min-width:220px">
+          <select id="capView"><option value="phone">📱 폰 화면</option><option value="desktop">💻 컴퓨터 화면</option></select>
+          <label class="hint" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="capLong"> 길게(스크롤)</label>
+          <button onclick="captureUrl()">📸 캡처</button>
+        </div>
+        <span class="hint" id="matMsg"></span>
+        <div id="matItems" class="matitems"></div>
+        <div class="flowbox">
+          <b>✨ Google Flow로 만들기</b> <span class="hint">— ego 브라우저(내 Google 로그인)로 Flow에서 만들어 자료로 가져와요 · 내 Flow 크레딧 사용</span>
+          <textarea id="flowPrompt" rows="3" placeholder="만들 장면을 적어 주세요 (예: 미래적인 사무실에서 노트북으로 AI와 협업하는 30대 직장인, 따뜻한 자연광, 세로 화면)"></textarea>
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            <select id="flowKind"><option value="image">🖼 이미지</option><option value="video">🎬 짧은 영상 (B-roll, 8초 이하)</option></select>
+            <select id="flowN"><option value="1">1개</option><option value="2">2개</option><option value="3">3개</option></select>
+            <select id="flowRef" title="참고 이미지 (선택)"><option value="">참고 이미지 없음</option></select>
+            <span style="flex:1"></span>
+            <button class="main" onclick="flowAddFree()">✨ Flow로 생성</button>
+          </div>
+          <div id="flowQ"></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 6px">자료 계획 <span class="hint">— 어느 말에 어떤 자료를 어떻게 띄울지</span></h3>
+        <div id="matPlan"><p><b>🔎 Claude가 자료 찾기</b>를 누르면 자료가 필요한 순간을 표로 정리해요.</p>
+          <details><summary class="hint">어떻게 찾고, 어떻게 보여 줘요?</summary>
+          <p class="hint">찾는 곳: ① 내 사진·화면(먼저 물어봐요) ② 공식 사이트·공공기관·언론 ③ 직접 만든 표·도식. 위키·블로그·커뮤니티는 안 써요.</p>
+          <p class="hint">보여 주기: <b>위쪽 칸</b>(얼굴은 아래) · <b>얼굴 동그라미</b>(자료 가득 + 얼굴 구석) · <b>화면 전체</b> · 폰/브라우저 틀 · 형광펜·동그라미 · 긴 캡처 스크롤</p>
+          <p class="hint">채팅으로 말해도 돼요: "35초 '딸깍' 나올 때 ChatGPT 화면 띄우고 입력칸에 동그라미 쳐 줘"</p></details></div>
+      </div>
+    </div>
+  </div>
+
+  <details class="card" id="planTools" style="grid-column:1/-1">
+    <summary><b>🧩 쓸 수 있는 스킬 · 모션</b> <span class="hint">— 추천받을 때 Claude가 여기서 골라요. 직접 고르려면 펼치기</span></summary>
+    <div id="planSkills" class="skills" style="margin-top:10px"></div>
+    <p class="hint" id="planMotions" style="margin-top:8px"></p>
+  </details>
+
+  <!-- 옵션: 새 주제로 기획 · 대본 직접 쓰기 (평소엔 접어 둠) -->
+  <details id="scriptOpt" style="grid-column:1/-1">
+    <summary class="hint" style="cursor:pointer;padding:6px 2px">⚙️ 옵션 — 새 주제로 기획하기 · 대본 직접 쓰기 (아바타·대본 영상용)</summary>
+    <div class="two" style="display:grid;gap:14px;margin-top:10px">
+  <div class="card">
+    <h2>새로운 내용으로 기획 — 대본 + 모션 표시</h2>
     <div class="row" style="margin-bottom:10px">
       <input id="newName" placeholder="새 주제 이름 (예: AI로_보고서_10분컷)" style="flex:1">
       <select id="newMode"><option value="avatar">아바타로 만들기</option><option value="film">직접 촬영한 영상</option></select>
@@ -247,12 +500,15 @@ input[type=range]{width:100%}
     <p class="hint">Claude Code(이 스튜디오의 두뇌) 채팅에 붙여넣기:</p>
     <pre id="askPrompt"></pre>
   </div>
+    </div>
+  </details>
 </section>
 
 <!-- 3. 렌더링 -->
+<!-- (p2 끝에 붙는 리서치 상자는 아래 스크립트가 section 안으로 옮김) -->
 <section class="page two" id="p3">
   <div class="card">
-    <h2>2. 렌더링 — 아바타가 대본을 말하는 영상</h2>
+    <h2>① 촬영·소스 › 아바타 영상 만들기 <button class="tiny" onclick="go(0)">← 촬영·소스로</button></h2>
     <div class="steps" id="stepState"></div>
     <h3>A. HeyGen API로 자동 생성 (유료 크레딧)</h3>
     <div class="row"><button onclick="run('avatar-check')">길이·비용 확인</button><button class="warn" onclick="if(confirm('HeyGen 크레딧이 사용됩니다. 생성할까요?'))run('avatar-go')">아바타 영상 생성</button></div>
@@ -267,7 +523,7 @@ input[type=range]{width:100%}
 <!-- 4. AI 자체편집 -->
 <section class="page two" id="p4">
   <div class="card">
-    <h2>3. AI 자체편집</h2>
+    <h2>③ 편집 › 대본 자동 편집 <button class="tiny" onclick="go(5)">← 편집으로</button></h2>
     <p class="hint"><b>대본이 있으면</b>(아바타·대본 촬영): 대본과 받아쓰기를 글자 단위로 맞춰 컷·자막·모션·효과음을 전부 자동으로 붙이고 미리보기(절반 크기)를 렌더해요.<br>
     <b>대본 없이 찍은 영상</b>: Claude 채팅에 <code>숏폼 스튜디오: &lt;프로젝트&gt; 편집 기획해줘</code> → 훅을 앞으로 빼고 군더더기를 덜어낸 plan.json 을 써 줘요.</p>
     <div class="row"><button class="main" onclick="run('auto')">자동 편집 + 미리보기</button><button onclick="run('draft')">plan 그대로 미리보기만</button></div>
@@ -279,8 +535,25 @@ input[type=range]{width:100%}
 
 <!-- 5. 직접편집 -->
 <section class="page three" id="p5">
+  <div class="card newproj" style="grid-column:1/-1">
+    <b>③ 편집</b> <span class="hint" id="draftState">— AI 초안을 만든 뒤 미리보기에서 다듬어요. 컷은 실제 소리 기준으로 말이 끝난 곳에서 잘라요</span>
+    <span style="flex:1"></span>
+    <button class="main" onclick="makeAiDraft()">🤖 AI 초안 만들기</button>
+    <button onclick="go(4)" title="대본 영상(아바타)용 자동 편집 화면">대본 자동 편집</button>
+  </div>
+  <!-- 🖤 편집점 편집기 (selfish-shortform-edit): 지금 편집안을 검은 편집기로 보내서 타임라인으로 고치고 저장 -->
+  <div class="card sfbar" style="grid-column:1/-1">
+    <div><b>🖤 편집점 편집기</b> <span class="hint" id="sfState">— 타임라인에서 자막·위 글자·줌·효과음을 끌어서 고치고 저장해요</span></div>
+    <div class="row" style="gap:6px">
+      <button class="main big" onclick="openSfEditor(false)">편집기 열기 ↗</button>
+      <button class="main" onclick="importSfEditor(false)" title="편집기에서 고친 자막·위 글자·줌·효과음을 스튜디오 편집안으로">⬅ 편집기 수정 가져오기</button>
+      <button id="sfOff" style="display:none" onclick="importSfEditor(true)" title="가져온 편집을 끄고 스튜디오 자동 편집으로">가져온 편집 끄기</button>
+      <button onclick="openSfEditor(true)" title="스튜디오의 지금 편집안으로 새로 만들어요 (편집기에서 고친 건 백업)">↻ 편집기를 스튜디오 편집안으로 새로</button>
+      <span id="sfRenders"></span>
+    </div>
+  </div>
   <div class="card scroll">
-    <h2>4. 직접 편집 — 원본</h2>
+    <h2>원본 · 컷</h2>
     <video id="src" controls preload="metadata"></video>
     <div class="hint" id="now">0.00초</div>
     <h3>받아쓰기 (누르면 이동 · ＋ 컷 추가)</h3>
@@ -297,25 +570,34 @@ input[type=range]{width:100%}
     </div>
     <details id="design" open>
       <summary><b>🎨 자막 디자인</b> <span class="hint">— 누르면 오른쪽 미리보기에 바로 보여요</span></summary>
-      <h3>한 번에 고르기</h3>
+      <h3>✨ 세련된 스타일 <span class="hint">— 테두리 없이 부드럽게, 흐림에서 떠오르는 모션</span></h3>
+      <div class="presets" id="capPresetsNew"></div>
+      <h3>기본 스타일</h3>
       <div class="presets" id="capPresets"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px">
         <label class="f">하이라이트 방식<select id="capStyle" onchange="setCap('capStyle',this.value)"></select></label>
         <label class="f">글꼴<select id="capFont" onchange="setCap('capFont',this.value)"></select></label>
+        <label class="f">자막 느낌<select id="capLook" onchange="setCap('capLook',this.value)"><option value="classic">굵은 테두리 (예능)</option><option value="clean">세련된 그림자 (모던)</option></select></label>
+        <label class="f">제목·키워드 등장<select id="motionSel" onchange="setCap('motion',this.value)"><option value="playful">통통 튀게</option><option value="clean">부드럽게 (흐림→선명)</option></select></label>
+        <label class="f">제목 효과<select id="titleFx" onchange="setCap('titleFx',this.value)"><option value="blur">흐림에서 떠오름</option><option value="marker">강조어 마커 밑줄</option><option value="sweep">강조어 그라데이션</option><option value="outline">외곽선 → 채우기</option><option value="mask">줄마다 아래서 올라옴</option><option value="zoom">첫 단어 크게 → 제자리</option></select></label>
+        <label class="f">제목 글꼴<select id="punchFont" onchange="setCap('punchFont',this.value)"></select></label>
       </div>
       <div id="capColors"></div>
       <label class="f">자막 위치 <span id="capYv"></span><input type="range" id="capY" min="0.45" max="0.92" step="0.01" oninput="setCap('capY',+this.value,true)"></label>
       <label class="f">글자 크기 <span id="capSizev"></span><input type="range" id="capSize" min="44" max="110" step="1" oninput="setCap('capSize',+this.value,true)"></label>
       <div class="row"><button class="tiny" onclick="resetCap()">자막 디자인 기본값으로</button></div>
     </details>
-    <div class="row" style="justify-content:space-between;margin-top:6px"><h3>컷 (완성 순서) <span id="clipSum"></span></h3><span class="hint">끌어서 순서 바꾸기 · 썸네일 누르면 그 컷 재생</span></div>
+    <div class="row" style="justify-content:space-between;margin-top:6px"><h3>컷 (완성 순서) <span id="clipSum"></span></h3><span class="row" style="gap:4px"><input id="fitTarget" type="number" min="15" max="180" value="75" style="width:64px" title="목표 길이(초)">초로 <button class="tiny main" onclick="fitLength()" title="넘치면 배경·전환·증거 컷부터 빼요 (훅·마무리는 그대로)">길이 맞추기</button></span><span class="hint">끌어서 순서 바꾸기 · 썸네일 누르면 그 컷 재생</span></div>
     <div id="clips"></div>
     <h3>모션그래픽</h3>
     <div class="row" style="margin-bottom:8px">
-      <select id="newType"><option value="keyword">키워드 쾅</option><option value="card">전체 카드</option><option value="list">체크리스트</option><option value="chapter">챕터 태그</option><option value="emoji">이모지</option><option value="number">숫자 카운트</option><option value="versus">VS 비교</option><option value="hook">훅 제목</option><option value="cta">마무리 CTA</option><option value="split">위아래 나누기</option></select>
+      <select id="newType"><option value="keyword">키워드 쾅</option><option value="card">전체 카드</option><option value="list">체크리스트</option><option value="chapter">챕터 태그</option><option value="emoji">이모지</option><option value="number">숫자 카운트</option><option value="versus">VS 비교</option><option value="hook">훅 제목</option><option value="cta">마무리 CTA</option><option value="split">위아래 나누기</option><option value="bubble">말풍선</option></select>
       <button onclick="addBeat()">＋ 원본 현재 위치에</button>
     </div>
     <div id="beats"></div>
+    <div class="row" style="justify-content:space-between;margin-top:12px"><h3 style="margin:0">🔊 효과음 <span class="hint" id="sfxMode"></span></h3>
+      <span class="row" style="gap:4px"><select id="sfxNew"></select><button class="tiny" onclick="addSfx()">＋ 미리보기 현재 위치에</button><button class="tiny" id="sfxAutoBtn" onclick="sfxAuto()">자동으로 되돌리기</button></span></div>
+    <div id="sfxList"></div>
   </div>
   <div class="card scroll">
     <div class="row" style="justify-content:space-between"><h2>실시간 미리보기</h2><span class="hint" id="pvState"></span></div>
@@ -328,20 +610,77 @@ input[type=range]{width:100%}
     </details>
     <p class="hint">컷 글자를 고치면 자막이 그 글자로 바뀌고, 실제 말한 시각에 맞춰져요. 줌 auto = 점프컷마다 1.0↔1.16. 효과음은 모션 종류에 맞춰 자동.</p>
   </div>
+
+  <!-- 🧩 스킬·모션·기본 프리셋 — 설치된 것으로 직접 꾸미기 (평소엔 접어 둠) -->
+  <div class="card" id="flowEditCard" style="grid-column:1/-1;display:none">
+    <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">✨ Flow로 만든 자료 — 마음에 안 들면 여기서 다시</h3><span class="hint">내 Flow 크레딧 사용 · 새로 만든 건 편집안의 그 자리에 바로 바뀌어 들어가요</span></div>
+    <div id="flowEditList" class="flowlist"></div>
+    <div id="flowQ5"></div>
+  </div>
+  <div class="card" style="grid-column:1/-1"><div class="rbox" id="rbEdit" data-axes="자막,모션,전환,디자인,효과,효과음,음악" data-title="편집 레퍼런스 리서치 — 자막·모션·전환·디자인·효과·소리"></div></div>
+  <details class="card" id="toolsCard" style="grid-column:1/-1">
+    <summary><b>✨ 모션 부품 · 기본 프리셋</b> <span class="hint">— 직접 꾸미기 (눌러서 펼치기) · 🧩 스킬은 보관함의 내 위키 아래로 옮겼어요</span></summary>
+    <h3>✨ 모션 부품 — 원하는 순간에 하나씩</h3>
+    <div class="lib" id="libMotions"></div>
+    <h3>🎛 항목별 기본 프리셋 <span class="hint">— 별로면 ✕, 고르기 어려우면 ⚡</span></h3>
+    <div class="row" id="ax2Tabs" style="margin-bottom:8px"></div>
+    <div class="row axbar"><span class="hint" id="ax2Desc" style="flex:1"></span><button class="main" onclick="optimizeAxis()">⚡ 이 영상에 최적화</button></div>
+    <span class="hint" id="ax2Msg"></span>
+    <div class="lib" id="ax2Opts"></div>
+    <p class="hint" id="ax2Hidden" style="margin-top:6px"></p>
+  </details>
+</section>
+
+<!-- ④ 점검: 터지는 영상 체크 + Claude 종합 점검 -->
+<section class="page two" id="p8">
+  <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <h2 style="margin:0">④ 점검 — 터지는 영상 체크 <span id="ckScore" class="score"></span></h2>
+      <button onclick="loadCheck()">↻ 다시 보기</button>
+    </div>
+    <p class="hint" style="margin:6px 0 10px">빨간 항목만 <b>고치기</b>를 누르면 Claude가 고쳐요. 다 초록이면 ⑤ 완성으로.</p>
+    <div id="ckItems"></div>
+  </div>
+  <div class="card scroll">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <h2 style="margin:0">🧑‍⚖️ Claude 종합 점검</h2>
+      <button class="main" onclick="runQa()">종합 점검 받기</button>
+    </div>
+    <p class="hint" style="margin:6px 0 10px">장면을 직접 뽑아 보고 오탈자·가림·잘림·리듬·내 피드백까지 100점 만점으로 봐요 (몇 분).</p>
+    <div id="qaBody" class="md"></div>
+  </div>
 </section>
 
 <!-- 6. 마무리 -->
 <section class="page two" id="p6">
   <div class="card">
-    <h2>5. 최종 마무리</h2>
-    <div class="row"><button class="main" onclick="run('final')">최종 렌더 + 점검</button><button onclick="run('finish')">점검만 다시</button></div>
+    <h2>⑤ 완성 — 최종 영상 만들기</h2>
+    <div class="row"><button class="main" onclick="run('final')">최종 렌더 + 점검</button><button onclick="run('finish')">점검만 다시</button><button onclick="run('edl')" title="컷 순서(EDL) + 자막(SRT) — 프리미어·다빈치에서 이어서 편집">EDL·자막 내보내기</button></div>
+    <div id="edlLinks" class="hint" style="margin-top:6px"></div>
     <p class="hint">점검: 음량(-14 LUFS 안팎)·피크·길이 / 커버 이미지 / 업로드 문구 초안 / 자막 전체 텍스트</p>
     <video id="final" controls></video>
+  </div>
+  <!-- 📖 위키에 정리: 전 과정 / 고른 것만 (아무거나 자동으로 넣지 않음) -->
+  <div class="card" id="wikiSave" style="grid-column:1/-1">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <h2 style="margin:0">📖 이 영상, 위키에 남길까요? <span class="hint" id="wsState"></span></h2>
+      <div class="row" style="gap:6px">
+        <button class="main" onclick="saveToWiki('all')">전 과정 정리</button>
+        <button onclick="saveToWiki('picked')">고른 것만 정리</button>
+        <button id="wsRemove" style="display:none" onclick="removeFromWiki()">위키에서 빼기</button>
+      </div>
+    </div>
+    <div class="row" id="wsParts" style="flex-wrap:wrap;gap:6px;margin-top:10px"></div>
+    <div class="row" style="margin-top:10px;gap:6px">
+      <input id="wsFb" placeholder="💬 이번 영상 피드백 한 줄 (선택) — 예: 마커 자막 좋았다, 효과음 줄이자" style="flex:1;min-width:240px">
+    </div>
+    <span class="hint" id="wsMsg"></span>
   </div>
   <div class="card">
     <h2>커버 · 업로드 문구</h2>
     <img id="cover" class="prev" alt="">
     <h3>업로드 문구 (out/업로드문구.txt)</h3><pre id="upload">-</pre>
+    <h3>🎵 인스타 오디오 넣는 법</h3><pre id="igAudio">최종 렌더 + 점검을 하면 여기에 안내가 나와요.</pre>
     <h3>작업 로그</h3><pre class="log"></pre>
   </div>
 </section>
@@ -352,7 +691,7 @@ input[type=range]{width:100%}
   <div class="msgs" id="msgs"><div class="msg assistant">안녕하세요! 지금 프로젝트에 대해 편하게 말해 주세요.
 예) "훅을 더 세게 바꿔줘", "스토리텔링 OS 나올 때 카드 넣어줘", "효과음 좀 줄여줘", "이 주제로 대본 써줘: …"</div></div>
   <div class="chips" id="chips"></div>
-  <div class="compose"><textarea id="chatIn" placeholder="여기에 말하기 (Enter 보내기, Shift+Enter 줄바꿈)"></textarea><button class="main" onclick="sendChat()">보내기</button></div>
+  <div class="compose"><textarea id="chatIn" placeholder="여기에 말하기 (Enter 보내기, Shift+Enter 줄바꿈)"></textarea><button class="main" onclick="sendChat()">보내기</button><button id="chatStop" class="warn" style="display:none" onclick="stopChat()" title="지금 하던 작업을 멈춰요. 그때까지 고친 건 남아요">⏹ 멈추기</button></div>
 </aside>
 </div>
 <script src="/preview.js"></script>
@@ -365,10 +704,11 @@ const val = (id) => $(id).value.trim();
 const enc = encodeURIComponent;
 const api = (p, o) => fetch(`/api/p/${enc(P)}/${p}`, o);
 const ROLES = ["훅", "배경", "문제", "전환", "핵심", "반전", "증거", "질문", "메시지", "마무리", "-"];
-const FIELDS = { keyword: ["text"], card: ["text", "sub", "emoji"], list: ["title"], chapter: ["text"], emoji: ["text"], number: ["value", "prefix", "suffix", "label"], versus: ["left", "right", "leftSub", "rightSub"], hook: ["text", "sub"], cta: ["text", "sub"], split: ["title", "text", "emoji"] };
+const FIELDS = { keyword: ["text"], card: ["text", "sub", "emoji"], list: ["title"], chapter: ["text"], emoji: ["text"], number: ["value", "prefix", "suffix", "label"], versus: ["left", "right", "leftSub", "rightSub"], hook: ["text", "sub"], cta: ["text", "sub"], split: ["title", "text", "emoji"], bubble: ["text", "who", "side", "kind"], title: ["text", "sub"] };
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 
-$("nav").innerHTML = `<button data-t="0" onclick="go(0)">🏠 홈</button>` + STEPS.map((s, i) => i === 0 ? "" : `<button data-t="${i + 1}" onclick="go(${i + 1})">${i < 6 ? `<span class="n">${i}</span>` : ""}${s}</button>`).join("");   // 아바타(0번)는 홈의 "아바타로 만들기"를 눌렀을 때만
+const NAV = [[0, "촬영·소스"], [2, "기획"], [5, "편집"], [8, "점검"], [6, "완성"]];
+$("nav").innerHTML = NAV.map(([t, n], i) => `<button data-t="${t}" onclick="go(${t})"><span class="n">${i + 1}</span>${n}</button>`).join("") + `<button data-t="7" onclick="go(7)">📚 보관함</button>`;   // 아바타(0번)는 홈의 "아바타로 만들기"를 눌렀을 때만
 $("chips").innerHTML = CHIPS.map((c) => `<button onclick="sendChat(this.textContent)">${c}</button>`).join("");
 $("chatIn").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendChat(); } });
 
@@ -384,12 +724,43 @@ async function sendChat(text) {
 }
 async function pollChat() {
   const j = await (await fetch(`/api/chat/log?id=${enc(P || "_home")}`)).json();
-  const html = j.log.map((x) => `<div class="msg ${x.role}">${esc(x.text || (j.running ? "생각하는 중…" : ""))}${x.login ? loginHelp() : ""}</div>`).join("");
+  // 마지막 답에 번호로 된 추천(1. … / ① …)이 있으면 눌러서 바로 고르는 버튼으로
+  const last = j.log[j.log.length - 1];
+  const picks = !j.running && last?.role === "assistant" ? quickPicks(last.text || "") : [];
+  const html = j.log.map((x) => `<div class="msg ${x.role}">${esc(x.text || (j.running ? "생각하는 중…" : ""))}${x.login ? loginHelp() : ""}</div>`).join("")
+    + (picks.length ? `<div class="quick"><span class="hint">눌러서 고르기</span>${picks.map((p, i) => `<button class="qp" data-i="${i}">${esc(p.label)}</button>`).join("")}</div>` : "");
+  window._picks = picks;
   if (html !== chatShown) { $("msgs").innerHTML = (j.log.length ? "" : $("msgs").firstElementChild.outerHTML) + html; $("msgs").scrollTop = 1e9; chatShown = html; }
+  if ($("chatStop")) $("chatStop").style.display = j.running ? "" : "none";
   if (!j.log.length) return;
   if (j.running) setTimeout(pollChat, 1200); else refresh();
 }
+async function stopChat() {
+  if (!confirm("지금 Claude가 하던 작업을 멈출까요? 그때까지 고친 내용은 그대로 남아요.")) return;
+  await fetch(`/api/chat/stop?id=${enc(P || "_home")}`, { method: "POST" });
+  pollChat();
+}
 const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+// 답의 마지막 덩어리에서 번호 추천 찾기: "1. **문장**" · "① 문장" · "💡 ① [..] → .."
+function quickPicks(text) {
+  const CIRC = "①②③④⑤⑥⑦⑧⑨";
+  const lines = text.split("\n");
+  // 마지막 질문/목록 근처만 (앞쪽 설명 속 번호 목록은 빼려고 뒤에서부터 연속 묶음을 찾음)
+  const out = [];
+  for (let i = lines.length - 1; i >= 0 && out.length < 8; i--) {
+    const l = lines[i].trim();
+    const m = l.match(/^(?:💡\s*)?(\d{1,2})[.)]\s+(.+)$/) || l.match(new RegExp(`^(?:💡\\s*)?([${CIRC}])\\s*(.+)$`));
+    if (m) { const n = CIRC.includes(m[1]) ? CIRC.indexOf(m[1]) + 1 : +m[1]; out.unshift({ n, text: m[2] }); continue; }
+    if (out.length && l && !/^[-*>]/.test(l) && !/^\(/.test(l)) break;   // 목록 위의 다른 글이 나오면 멈춤
+  }
+  const clean = (t) => t.replace(/\*\*/g, "").replace(/`/g, "").replace(/\s*\((?:[^()]*)\)\s*$/, "").trim();
+  return out.filter((p) => p.n <= 9).map((p) => ({ n: p.n, text: clean(p.text), label: `${p.n}. ${clean(p.text).slice(0, 46)}${clean(p.text).length > 46 ? "…" : ""}` }));
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button.qp"); if (!b) return;
+  const p = (window._picks || [])[+b.dataset.i]; if (!p) return;
+  sendChat(`${p.n}번으로 할게요 — ${p.text}`);
+});
 const loginHelp = () => `<div style="margin-top:8px;padding:8px;border-radius:8px;background:var(--panel)"><b>처음 한 번만 로그인이 필요해요.</b> PowerShell 에 붙여넣고 실행 → 열린 창에서 <code>/login</code> 입력 → 브라우저에서 로그인 → 창 닫기:<pre style="margin-top:6px">& "${ENGINE}"</pre></div>`;
 
 // 📚 보관함
@@ -397,32 +768,68 @@ let LIBDATA = null;
 async function loadLibrary() {
   LIBDATA = await (await fetch("/api/library")).json();
   const vid = (v) => v ? `<video src="${v}" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()" onclick="this.muted=!this.muted;this.play()"></video>` : `<div class="ph">예시 영상 만드는 중…</div>`;
-  $("libRecipes").innerHTML = Object.entries(LIBDATA.recipes).map(([k, r]) => `<div class="item">${vid(r.video)}<div class="body"><b>${r.name}</b><span class="hint">${r.desc}</span><button class="main" onclick="applyRecipe('${k}')">이 스타일 적용</button></div></div>`).join("");
+  if ($("libRecipes")) $("libRecipes").innerHTML = Object.entries(LIBDATA.recipes).map(([k, r]) => `<div class="item">${vid(r.video)}<div class="body"><b>${r.name}</b><span class="hint">${r.desc}</span><button class="main" onclick="applyRecipe('${k}')">이 스타일 적용</button></div></div>`).join("");
   $("libMotions").innerHTML = Object.entries(LIBDATA.motions).map(([k, m]) => `<div class="item">${vid(m.video)}<div class="body"><b>${m.name}</b><span class="hint">언제: ${m.when}<br>효과음: ${m.sfx}</span>${m.script ? `<code style="font-size:11.5px">${esc(m.script)}</code>` : ""}<button class="main" onclick="addMotion('${k}')">＋ 넣기</button></div></div>`).join("");
-  const refs = Object.values(LIBDATA.recipes).flatMap((r) => r.ref || []);
-  $("libRefs").innerHTML = refs.map((r) => `<li><a href="${r.u}" target="_blank" rel="noopener">${r.t}</a></li>`).join("");
+
 }
 // 🧭 7축 (기획·컷·자막·모션·디자인·효과음·음악)
 let AXES = null, AX = "기획", APPLIED = {};
 async function loadAxes() {
   AXES = await (await fetch("/api/axes")).json();
   try { APPLIED = P ? ((await (await api("plan")).json()).applied || {}) : {}; } catch { APPLIED = {}; }
-  $("axTabs").innerHTML = Object.entries(AXES).map(([k, a]) => `<button class="${k === AX ? "main" : ""}" onclick="AX='${k}';drawAxis()">${a.icon} ${k}${APPLIED[k] ? " ✓" : ""}</button>`).join("");
-  drawAxis();
+  drawAxis(); drawRBoxes();
 }
+// 같은 항목(AX)을 두 곳에 그림: 보관함 = 🔎 리서치로 찾은 외부 레퍼런스(mine)만 · 직접편집 = 기본 프리셋(✕ 숨기기, ⚡ 최적화)
 function drawAxis() {
+  if (!AXES) return;
+  const tabs = (mine) => Object.entries(AXES).map(([k, a]) => {
+    const n = Object.values(a.options).filter((o) => !o.hidden && !!o.mine === mine).length;
+    return `<button class="${k === AX ? "main" : ""}" onclick="AX='${k}';drawAxis()">${a.icon} ${k}${APPLIED[k] ? " ✓" : ""}${mine && n ? ` <span class="pill">${n}</span>` : ""}</button>`;
+  }).join("");
   const a = AXES[AX];
-  $("axTabs").querySelectorAll("button").forEach((b) => b.classList.toggle("main", b.textContent.includes(AX)));
-  $("axDesc").textContent = a.desc;
-  $("axOpts").innerHTML = Object.entries(a.options).map(([k, o]) => {
-    const pv = o.preview ? (/\.(png|jpe?g)$/i.test(o.preview) ? `<img src="${o.preview}" style="width:100%;aspect-ratio:9/16;object-fit:cover">` : `<video src="${o.preview}" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()" onclick="this.muted=!this.muted;this.play()"></video>`)
+  const card = (k, o) => {
+    const pv = o.preview ? (/\.(png|jpe?g)$/i.test(o.preview) ? `<img src="${o.preview}" style="width:100%;aspect-ratio:9/16;object-fit:cover">` : `<video src="${o.preview}#t=1.2" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()" onclick="this.muted=!this.muted;this.play()"></video>`)
       : `<div class="ph" style="aspect-ratio:16/9;font-size:28px">${a.icon}</div>`;
     const au = o.audio ? `<audio src="${o.audio}" controls preload="none" style="width:100%"></audio>` : "";
     const refs = (o.ref || []).map((r) => r.u ? `<a href="${r.u}" target="_blank" rel="noopener">📎 ${r.t}</a>` : `📎 ${r.t}`).join("<br>");
     const on = APPLIED[AX] === k;
-    return `<div class="item" style="${on ? "border-color:var(--ink);border-width:2px" : ""}">${pv}<div class="body"><b>${on ? "✓ " : ""}${o.name}</b><span class="hint">${o.desc}</span>${au}<span style="font-size:11.5px;line-height:1.5">${refs}</span>
+    return `<div class="item" style="position:relative;${on ? "border-color:var(--ink);border-width:2px" : ""}"><button class="tiny axx" title="별로예요 — 숨기기" onclick="hideAxis('${AX}','${k}',true)">✕</button>${pv}<div class="body"><b>${on ? "✓ " : ""}${o.name}</b><span class="hint">${o.desc}</span>${au}<span style="font-size:11.5px;line-height:1.5">${refs}</span>
       <button class="main" onclick="applyAxis('${AX}','${k}')">${o.chat ? "Claude에게 적용 요청" : "적용"}</button></div></div>`;
-  }).join("");
+  };
+  const hiddenLine = (list) => !list.length ? "" : SHOW_HIDDEN
+    ? `숨긴 것: ${list.map(([k, o]) => `<button class="tiny" onclick="hideAxis('${AX}','${k}',false)">↩ ${esc(o.name)} 되살리기</button>`).join(" ")} <a href="#" onclick="SHOW_HIDDEN=false;drawAxis();return false">접기</a>`
+    : `<a href="#" onclick="SHOW_HIDDEN=true;drawAxis();return false">숨긴 것 ${list.length}개 보기</a>`;
+  const all = Object.entries(a.options);
+  for (const [mine, T, D, O, H] of [[true, "axTabs", "axDesc", "axOpts", "axHidden"], [false, "ax2Tabs", "ax2Desc", "ax2Opts", "ax2Hidden"]]) {
+    if (!$(T)) continue;
+    const mineList = all.filter(([, o]) => !!o.mine === mine);
+    $(T).innerHTML = tabs(mine);
+    $(D).textContent = a.desc;
+    const shown = mineList.filter(([, o]) => !o.hidden);
+    $(O).innerHTML = shown.map(([k, o]) => card(k, o)).join("") || (mine
+      ? `<p class="hint" style="grid-column:1/-1">아직 [${AX}]에서 찾은 레퍼런스가 없어요. 위 칸에 원하는 느낌을 적고 <b>🔎 레퍼런스 리서치</b>를 눌러 보세요.</p>`
+      : `<p class="hint" style="grid-column:1/-1">보이는 기본 프리셋이 없어요.</p>`);
+    $(H).innerHTML = hiddenLine(mineList.filter(([, o]) => o.hidden));
+  }
+}
+let SHOW_HIDDEN = false;
+async function hideAxis(ax, k, hidden) {
+  await fetch("/api/axes/hide", { method: "POST", body: JSON.stringify({ axis: ax, key: k, hidden }) });
+  loadAxes();
+}
+async function researchAxis() {
+  const q = $("axQ").value.trim();
+  const r = await fetch("/api/axes/research", { method: "POST", body: JSON.stringify({ axis: AX, query: q, project: P || "" }) });
+  const j = await r.json();
+  $("axMsg").textContent = r.ok ? `[${AX}] 레퍼런스를 찾는 중이에요 (몇 분). 오른쪽 채팅에서 과정을 보고, 끝나면 여기 새 카드(🔎)로 생겨요.` : "⚠ " + j.error;
+  if (r.ok) { $("axQ").value = ""; pollChat(); }
+}
+async function optimizeAxis() {
+  if (!P) return alert("위에서 프로젝트를 먼저 골라 주세요");
+  const r = await api("axis-optimize", { method: "POST", body: JSON.stringify({ axis: AX }) });
+  const j = await r.json();
+  $("ax2Msg").textContent = r.ok ? `[${AX}]을(를) 이 영상에 맞게 고르고 다듬는 중이에요. 끝나면 미리보기로 확인하세요.` : "⚠ " + j.error;
+  if (r.ok) pollChat();
 }
 async function applyAxis(ax, k) {
   if (!P) return alert("위에서 프로젝트를 먼저 골라 주세요");
@@ -489,12 +896,20 @@ async function init() {
   await loadProjects();
   const b = await (await fetch("/api/bgm")).json();
   $("bgm").innerHTML = `<option value="">(없음)</option>` + b.map((n) => `<option value="audio/${n}">${n}</option>`).join("");
-  $("proj").onchange = () => { P = $("proj").value; store.set("proj", P); refresh(); };
+  $("proj").onchange = () => switchProject($("proj").value);
   $("src").ontimeupdate = () => ($("now").textContent = $("src").currentTime.toFixed(2) + "초");
   $("script").oninput = countScript;
   loadAvatars();
-  go(startTab ? +startTab : 0);
+  const fromSkill = location.hash === "#lib";   // 스킬 자세히 보기 페이지에서 돌아옴 → 보관함
+  if (fromSkill) history.replaceState(null, "", "/");
+  go(startTab ? +startTab : fromSkill ? 7 : 0);
+  const pend = localStorage.getItem("pendingSkill");
+  if (pend) {
+    localStorage.removeItem("pendingSkill");
+    try { const s = JSON.parse(pend); useSkill(s.folder, s.effect); } catch {}
+  }
   setInterval(poll, 1500);
+  loadDraft();
 }
 async function loadProjects(sel) {
   const list = await (await fetch("/api/projects")).json();
@@ -504,18 +919,235 @@ async function loadProjects(sel) {
   P = $("proj").value || null;
 }
 async function refresh() {
-  if (tab === 7) { loadLibrary(); loadRefs(); loadAxes(); loadSkills(); }
+  setTimeout(applyDraft, 900); setTimeout(applyDraft, 2500);
+  if (tab === 7) { loadRules(); loadWiki(); loadRefs(); loadAxes(); loadSkills(); }
+  if (tab === 5) { loadLibrary(); loadAxes(); loadSfEditor(); loadMaterials(); }
+  if (tab === 8) loadCheck();
+  if (tab === 2) { loadPlanTools(); loadAxes(); }
   if (tab === 0) loadHome();
-  if (!P) return;
+  if (!P) { updateGuide({}, false); return; }
   if (!refresh.lastP || refresh.lastP !== P) { refresh.lastP = P; chatShown = ""; pollChat(); }
   const info = await (await api("info")).json();
+  window.INFO = info; updateNextButtons();
   const h = info.has;
+  const chatNow = await (await fetch(`/api/chat/log?id=${enc(P)}`)).json();
+  updateGuide(h, chatNow.running);
   $("stepState").innerHTML = [["대본", h["script.md"]], ["영상", h["src.mp4"]], ["받아쓰기", h["whisper.json"]], ["편집안", h["plan.json"]], ["빌드", h["talk.json"]], ["", false]].filter((x) => x[0]).map(([n, ok]) => `<div class="${ok ? "ok" : ""}">${ok ? "✓ " : ""}${n}</div>`).join("");
-  if (tab === 2) { $("script").value = h["script.md"] ? await (await api("script")).text() : "(이 프로젝트는 대본 없이 촬영한 영상이에요)"; countScript(); }
+  if (tab === 2) {
+    $("script").value = h["script.md"] ? await (await api("script")).text() : "(이 프로젝트는 대본 없이 촬영한 영상이에요)"; countScript();
+    loadInterview(); loadReco(h);
+  }
   if (tab === 3 && h["src.mp4"]) $("srcPrev").src = `/api/p/${enc(P)}/file/src.mp4`;
   if (tab === 5 && h["plan.json"]) loadEditor(h);
+  if (tab === 6) loadWikiSave();
+  if (tab === 0) loadShootGuide(h);
   loadOuts();
 }
+// 📌 지금 할 일: 처음 쓰는 사람도 다음에 뭘 누를지 바로 알게 (헤더 아래 노란 줄)
+function updateGuide(h, working) {
+  const el = $("todo");
+  const btn = (label, js, main) => `<button class="${main ? "main" : ""}" onclick="${js}">${label}</button>`;
+  let step, msg, act = "";
+  if (!P) { step = "1"; msg = "<b>찍은 영상을 넣어 주세요.</b> 아직 안 찍었으면 기획부터 해도 돼요."; act = btn("① 영상 넣기", "go(0)", true) + btn("② 기획부터 하기", "go(2)"); }
+  else if (working) { step = "…"; msg = "<b>Claude가 작업 중이에요.</b> 오른쪽 채팅에서 진행 상황을 볼 수 있어요."; }
+  else if (!h["whisper.json"] && !h["src.mp4"] && !h["기획추천.md"] && !h["인터뷰.json"]) { step = "1"; msg = "<b>찍은 영상을 넣어 주세요.</b> 아직 안 찍었으면 기획부터 해도 돼요."; act = btn("① 영상 넣기", "go(0)", true) + btn("🎤 ② 기획부터 하기", "go(2); setTimeout(startInterview, 300)"); }
+  else if (!h["whisper.json"] && !h["src.mp4"]) { step = "1"; msg = "<b>기획은 됐어요 — 찍을 차례예요.</b> 촬영 가이드를 받고 찍은 영상을 넣어 주세요."; act = btn("📋 촬영 가이드", "go(0); setTimeout(makeShootGuide, 300)", true) + btn("① 영상 넣기", "go(0)"); }
+  else if (!h["whisper.json"]) { step = "1"; msg = "<b>영상을 준비하는 중이에요</b> (편집용 변환·받아쓰기)."; act = btn("① 촬영·소스", "go(0)"); }
+  else if (!h["분석.md"]) { step = "1"; msg = "<b>영상 분석이 아직이에요.</b>"; act = btn("① 분석하기", "go(0)", true); }
+  else if (!h["기획추천.md"] && !h["인터뷰.json"]) { step = "2"; msg = "<b>기획할 차례예요.</b> 인터뷰로 방향을 정하거나, 통째로 맡겨도 돼요."; act = btn("🎤 기획 인터뷰 시작", "go(2); setTimeout(startInterview, 300)", true) + btn("🤖 다 맡기기", "go(2)"); }
+  else if (!h["기획추천.md"]) { step = "2"; msg = "<b>인터뷰를 마치고 추천을 받아 보세요.</b>"; act = btn("✨ 추천 받기", "go(2); setTimeout(recommendPlan, 300)", true); }
+  else if (!h["talk.json"]) { step = "3"; msg = "<b>AI 초안을 만들 차례예요.</b> 기획 추천을 반영해 컷·자막·모션을 짜요."; act = btn("🤖 AI 초안 만들기", "go(5); setTimeout(makeAiDraft, 300)", true); }
+  else if (!h["점검.md"]) { step = "3"; msg = "<b>미리보기로 다듬고</b>, 다 됐으면 점검으로 넘어가요."; act = btn("③ 편집", "go(5)", true) + btn("④ 점검", "go(8)"); }
+  else { step = "5"; msg = "<b>점검까지 끝났어요.</b> 완성에서 최종 영상을 만들어요."; act = btn("⑤ 완성", "go(6)", true) + btn("④ 점검 다시", "go(8)"); }
+  el.innerHTML = `<span class="stepno">${step === "…" ? "진행 중" : step + "단계"}</span><span>${msg}</span><span style="flex:1"></span>${act}`;
+  el.style.display = "flex";
+}
+
+// 🎤 기획 인터뷰 (말로 먼저) → ✨ 추천 받기
+const MOODS = ["차분한 인사이트", "빠른 정보형", "따뜻한 스토리", "유쾌한", "브랜드급 깔끔", "감성 시네마틱", "진지한 경고", "친근한 수다"];
+let IV = {};
+const ivList = (v) => Array.isArray(v) ? v : (v ? String(v).split(/\n|\s*\/\s*/).map((x) => x.trim()).filter(Boolean) : []);
+async function loadInterview() {
+  if (!P) return;
+  IV = await (await api("interview")).json();
+  const moods = ivList(IV.mood);
+  // 입력 중인 칸은 덮어쓰지 않음 (채팅이 끝나 새로고침될 때 지우지 않게)
+  const put = (id, v) => { if (document.activeElement !== $(id)) $(id).value = v || ""; };
+  put("ivValue", IV.value); put("ivAppeal", ivList(IV.appeal).join("\n")); put("ivTarget", IV.target);
+  put("ivCta", IV.cta); put("ivRefs", IV.refs); put("ivOwn", ivList(IV.own).join("\n"));
+  put("ivMoodEtc", moods.filter((m) => !MOODS.includes(m)).join(" / "));
+  $("ivMoods").innerHTML = MOODS.map((m) => `<button type="button" class="tiny mood ${moods.includes(m) ? "on" : ""}" onclick="this.classList.toggle('on')">${m}</button>`).join("");
+  const done = [IV.value, ivList(IV.appeal).length, IV.target, moods.length, IV.cta].filter(Boolean).length;
+  $("ivCount").textContent = `— 정해진 것 ${done}/5`;
+  applyDraft();
+}
+function readInterviewForm() {
+  const moods = [...document.querySelectorAll("#ivMoods .mood.on")].map((b) => b.textContent)
+    .concat($("ivMoodEtc").value.split("/").map((x) => x.trim()).filter(Boolean));
+  return { value: $("ivValue").value.trim(), appeal: ivList($("ivAppeal").value), target: $("ivTarget").value.trim(), mood: moods, cta: $("ivCta").value.trim(), refs: $("ivRefs").value.trim(), own: ivList($("ivOwn").value) };
+}
+async function saveInterview(quiet) {
+  if (!P) return alert("먼저 위에서 프로젝트를 골라 주세요.");
+  await api("interview", { method: "POST", body: JSON.stringify(readInterviewForm()) });
+  if (!quiet) $("ivMsg").textContent = "저장했어요 ✓";
+  loadInterview();
+}
+async function startInterview() {
+  if (!P) return alert("먼저 위에서 프로젝트를 골라 주세요.");
+  await saveInterview(true);
+  const r = await api("interview-chat", { method: "POST" });
+  const j = await r.json();
+  $("ivMsg").textContent = r.ok ? "오른쪽 채팅에서 질문이 시작돼요. 번호로 골라도 되고 말로 답해도 돼요." : "⚠ " + j.error;
+  if (r.ok) pollChat();
+}
+async function recommendPlan() {
+  if (!P) return alert("먼저 위에서 프로젝트를 골라 주세요.");
+  await saveInterview(true);
+  const r = await api("recommend", { method: "POST" });
+  const j = await r.json();
+  if (!r.ok) { $("ivMsg").textContent = "⚠ " + j.error; return; }
+  $("ivMsg").textContent = "추천을 만드는 중이에요 (1~3분). 끝나면 오른쪽에 떠요.";
+  $("recoState").textContent = "만드는 중…";
+  pollChat();
+}
+async function loadReco(h) {
+  $("autoUndo").style.display = h["plan.맡기기전.json"] ? "" : "none";
+  loadMaterials();
+  if (!h["기획추천.md"]) { $("recoState").textContent = ""; return; }
+  const pf = (n) => `/api/p/${enc(P)}/file/${enc(n)}?t=${Date.now()}`;
+  const t = await (await fetch(pf("기획추천.md"))).text();
+  const auto = h["맡기기결과.md"] ? `<div style="background:var(--bg);border-radius:10px;padding:10px 12px;margin-bottom:12px"><b>🤖 맡기기 결과</b>${mdToHtml(await (await fetch(pf("맡기기결과.md"))).text())}</div>` : "";
+  $("recoBody").innerHTML = auto + mdToHtml(t) + `<p class="hint" style="margin-top:12px">마음에 드는 번호를 오른쪽 채팅에 적으면 그것만 편집안에 적용해요. (예: "훅 2랑 연출 1, 3 적용해 줘")</p>`;
+  $("recoState").textContent = "";
+}
+
+// 🤖 다 맡기기
+async function autoAll() {
+  if (!P) return alert("먼저 위에서 프로젝트를 골라 주세요.");
+  const lv = $("autoLevel").value;
+  const say = { reco: "추천까지만", apply: "편집안 적용까지", preview: "미리보기 영상까지" }[lv];
+  if (!confirm(`"${say}" 맡길까요?\n\n· 인터뷰 빈 칸은 영상 분석으로 채우고, 이미 적은 칸은 그대로 둬요.\n· 돈·크레딧이 드는 생성은 하지 않아요.\n· 지금 편집안은 백업해 두고, "↩ 맡기기 전으로"로 되돌릴 수 있어요.`)) return;
+  await saveInterview(true);
+  const r = await api("auto", { method: "POST", body: JSON.stringify({ level: lv }) });
+  const j = await r.json();
+  if (!r.ok) return alert(j.error);
+  $("recoState").textContent = "맡기는 중… (몇 분)";
+  $("ivMsg").textContent = "Claude가 진행 중이에요. 오른쪽 채팅에서 과정을 볼 수 있어요.";
+  pollChat();
+}
+async function autoUndo() {
+  if (!confirm("맡기기 전 편집안·인터뷰로 되돌릴까요?")) return;
+  const r = await api("auto-undo", { method: "POST" });
+  const j = await r.json();
+  $("ivMsg").textContent = r.ok ? "맡기기 전으로 되돌렸어요 ✓" : "⚠ " + j.error;
+  refresh();
+}
+
+// 📎 자료
+const HOW = { upload: "📁 내 파일", capture: "📸 웹 캡처", ego: "🔐 ego로 가져오기", video: "🎬 영상 링크", make: "🧩 만들기", gen: "🎨 AI 생성", stock: "🎞 무료 스톡", skill: "✨ 스킬 효과" };
+// 방법마다 지금 할 일 (버튼·복사·바로가기)
+function howAction(r) {
+  if (r.file || r.status === "applied") return "";
+  const q = encodeURIComponent(r.query || r.need || "");
+  switch (r.how) {
+    case "upload": return `<span class="hint">왼쪽에 올려 주세요</span>`;
+    case "capture": return `<span class="hint">넣을 때 자동 캡처</span>`;
+    case "ego": return `<button class="tiny" onclick="egoMaterial(${r.id})">🔐 ego로 가져오기</button>`;
+    case "video": return `<button class="tiny" onclick="egoMaterial(${r.id})">🔐 그 장면 캡처</button><br><span class="hint">움직임이 필요하면 화면 녹화를 올려 주세요</span>`;
+    case "make": return `<span class="hint">넣을 때 Claude가 만들어요</span>`;
+    case "gen": return r.prompt ? `<button class="tiny main" onclick="flowFromRow(${r.id},'image')">✨ Flow 이미지</button> <button class="tiny" onclick="flowFromRow(${r.id},'video')">🎬 Flow 영상</button><br><button class="tiny" onclick='copyText(${JSON.stringify(r.prompt)})'>프롬프트 복사</button> <span class="hint">(직접 만들어 올려도 돼요)</span>` : "";
+    case "stock": return `<a class="hint" href="https://www.pexels.com/ko-kr/search/videos/${q}/" target="_blank">Pexels</a> · <a class="hint" href="https://pixabay.com/ko/videos/search/${q}/" target="_blank">Pixabay</a><br><span class="hint">검색어: ${esc(r.query || "")} — 고른 걸 올려 주세요</span>`;
+    case "skill": return `<span class="hint">넣을 때 효과 클립을 만들어요</span>`;
+  }
+  return "";
+}
+function copyText(t) { navigator.clipboard.writeText(t).then(() => ($("matMsg").textContent = "프롬프트를 복사했어요 — GPT·Gemini에 붙여넣고, 만든 그림을 여기에 올려 주세요")); }
+async function egoMaterial(id) {
+  if (!confirm(`${id}번 자료를 ego 브라우저(내 로그인 상태)로 열어서 화면만 찍어 올까요?\n클릭으로 무언가를 바꾸거나 보내지는 않아요.`)) return;
+  const r = await api("materials/ego", { method: "POST", body: JSON.stringify({ id }) });
+  const j = await r.json();
+  $("matMsg").textContent = r.ok ? "ego 브라우저로 가져오는 중이에요. 로그인이 필요하면 채팅에서 알려 줘요." : "⚠ " + j.error;
+  if (r.ok) pollChat();
+}
+let MAT = { items: [], plan: [] };
+const SHOW = { top: "위쪽 칸", pip: "얼굴 동그라미", full: "화면 전체" };
+const ST = { todo: "준비 전", ready: "준비됨", applied: "넣음" };
+async function loadMaterials() {
+  if (!P) return;
+  const j = await (await api("materials")).json();
+  MAT = j; drawFlowRef(); loadFlowQ();
+  const pf = (f) => `/api/p/${enc(P)}/file/` + f.split("/").map(enc).join("/");
+  const thumb = (f) => /\.(mp4|mov|webm)$/i.test(f) ? `<video src="${pf(f)}#t=0.5" muted preload="metadata"></video>` : `<img loading="lazy" src="${pf(f)}">`;
+  $("matItems").innerHTML = j.items.map((x) => `<div class="mi" title="${esc(x.note || x.src || x.file)}">${thumb(x.file)}
+    <div class="t">${x.kind === "capture" ? "📸 " : "📁 "}${esc(x.file.replace("자료/", ""))}</div><div class="t hint">${esc(x.credit || x.note || "")}</div>
+    <button onclick="delMaterial('${esc(x.file)}')">✕</button></div>`).join("");
+  if (j.plan?.length) {
+    $("matPlan").innerHTML = `<table class="mplan"><tr><th></th><th>언제</th><th>자료</th><th>방법</th><th>보여 주기</th><th></th></tr>` +
+      j.plan.map((r) => `<tr><td><input type="checkbox" class="mpick" value="${r.id}" ${r.status === "applied" ? "" : r.file || r.how === "capture" || r.how === "make" ? "checked" : ""}></td>
+        <td><b>${esc(String(r.at || ""))}</b>${r.t != null ? `<br><span class="hint">${(+r.t).toFixed(1)}초</span>` : ""}</td>
+        <td>${esc(r.need || "")}${r.why ? `<br><span class="hint">${esc(r.why)}</span>` : ""}${r.url ? `<br><a class="hint" href="${esc(r.url)}" target="_blank">${esc(r.url.slice(0, 40))}</a>` : ""}</td>
+        <td>${HOW[r.how] || esc(r.how || "")}${r.marks ? `<br><span class="hint">표시: ${esc(String(r.marks))}</span>` : ""}<br>${howAction(r)}</td>
+        <td>${SHOW[r.show] || esc(r.show || "")}${r.frame ? ` · ${r.frame === "phone" ? "폰 틀" : "브라우저 틀"}` : ""}<br><span class="st ${r.status}">${ST[r.status] || r.status || ""}</span></td>
+        <td>${r.file ? `<img src="${pf(r.file)}">` : ""}</td></tr>`).join("") + `</table>
+      <p class="hint" style="margin-top:6px">체크하고 <b>✅ 체크한 것 편집안에 넣기</b>를 누르면, 파일이 없는 캡처·만들기 자료는 Claude가 만들어서 넣어요. "내 파일"은 왼쪽에 올린 뒤에 넣어 주세요.</p>`;
+  }
+}
+async function uploadMaterials(files) {
+  if (!P) return alert("먼저 위에서 프로젝트를 골라 주세요.");
+  for (const f of files) {
+    $("matMsg").textContent = `올리는 중… ${f.name}`;
+    const r = await api("materials/upload", { method: "POST", headers: { "x-name": enc(f.name || `붙여넣기_${Date.now()}.png`) }, body: f });
+    const j = await r.json();
+    if (!r.ok) { $("matMsg").textContent = "⚠ " + j.error; return; }
+  }
+  $("matMsg").textContent = `올렸어요 ✓ (${files.length}개) — Claude가 자료 계획을 만들 때 같이 봐요`;
+  loadMaterials();
+}
+async function captureUrl() {
+  if (!P) return alert("먼저 위에서 프로젝트를 골라 주세요.");
+  const url = $("capUrl").value.trim(); if (!url) return;
+  $("matMsg").textContent = "캡처하는 중… (10~20초)";
+  const r = await api("materials/capture", { method: "POST", body: JSON.stringify({ url, view: $("capView").value, long: $("capLong").checked }) });
+  const j = await r.json();
+  $("matMsg").textContent = r.ok ? `캡처했어요 ✓ ${j.file} (출처 ${j.credit})` : "⚠ " + j.error;
+  if (r.ok) $("capUrl").value = "";
+  loadMaterials();
+}
+async function delMaterial(file) {
+  if (!confirm(`${file} 을(를) 뺄까요? (휴지통 폴더로 옮겨요)`)) return;
+  await api("materials/delete", { method: "POST", body: JSON.stringify({ file }) });
+  loadMaterials();
+}
+async function findMaterials() {
+  if (!P) return alert("먼저 위에서 프로젝트를 골라 주세요.");
+  await saveInterview(true);
+  const r = await api("materials/find", { method: "POST" });
+  const j = await r.json();
+  $("matMsg").textContent = r.ok ? "Claude가 자료가 필요한 순간을 찾고, 공개 웹페이지는 직접 캡처해 와요 (몇 분)." : "⚠ " + j.error;
+  if (r.ok) pollChat();
+}
+async function applyMaterials() {
+  const ids = [...document.querySelectorAll(".mpick:checked")].map((c) => +c.value);
+  if (!ids.length) return alert("넣을 자료를 체크해 주세요. (자료 계획이 없으면 먼저 🔎 Claude가 자료 찾기)");
+  const r = await api("materials/apply", { method: "POST", body: JSON.stringify({ ids }) });
+  const j = await r.json();
+  $("matMsg").textContent = r.ok ? `자료 ${ids.join(", ")}번을 넣는 중이에요. 끝나면 직접편집 미리보기에서 확인하세요.` : "⚠ " + j.error;
+  if (r.ok) pollChat();
+}
+(() => {
+  const dz = $("matDrop");
+  dz.onclick = () => $("matFile").click();
+  $("matFile").onchange = () => { uploadMaterials([...$("matFile").files]); $("matFile").value = ""; };
+  dz.ondragover = (e) => { e.preventDefault(); dz.classList.add("on"); };
+  dz.ondragleave = () => dz.classList.remove("on");
+  dz.ondrop = (e) => { e.preventDefault(); dz.classList.remove("on"); uploadMaterials([...e.dataTransfer.files]); };
+  // 기획 화면에서 스크린샷 붙여넣기 (입력칸에 글을 붙여넣을 땐 그대로)
+  document.addEventListener("paste", (e) => {
+    if (tab !== 2 || /INPUT|TEXTAREA/.test(document.activeElement?.tagName || "")) return;
+    const imgs = [...(e.clipboardData?.files || [])].filter((f) => /^image\//.test(f.type));
+    if (imgs.length) { e.preventDefault(); uploadMaterials(imgs.map((f, i) => new File([f], `스크린샷_${Date.now()}_${i + 1}.png`, { type: f.type }))); }
+  });
+})();
 function countScript() {
   const t = $("script").value.split("---").slice(1).join("---").replace(/\{[^}]*\}/g, "").replace(/\[[^\]]*\]/g, "").replace(/\s/g, "");
   $("chars").textContent = t.length; $("secs").textContent = Math.round(t.length / 6.5);
@@ -566,14 +1198,27 @@ async function loadOuts() {
   if (finals[0]) { $("final").src = f(finals[0]); if (!l.includes("draft.mp4")) $("out").src = f(finals[0]); }
   if (l.includes("cover.jpg")) $("cover").src = f("cover.jpg");
   if (l.includes("업로드문구.txt")) $("upload").textContent = await (await fetch(f("업로드문구.txt"))).text();
+  if (l.includes("인스타오디오_안내.txt")) $("igAudio").textContent = await (await fetch(f("인스타오디오_안내.txt"))).text();
+  const ex = await (await api("outs-all")).json().catch(() => []);
+  const ed = (Array.isArray(ex) ? ex : []).filter((n) => /\.(edl|srt)$/i.test(n));
+  if ($("edlLinks")) $("edlLinks").innerHTML = ed.length ? "내보낸 파일: " + ed.map((n) => `<a href="${f(n)}" download="${esc(n)}">${esc(n)}</a>`).join(" · ") + " — 편집 프로그램에서 EDL 을 열고 원본은 프로젝트의 src.mp4" : "";
 }
 
 // 5. 직접편집 — 실시간 미리보기 · 자막 디자인 · 컷 편집 · 되돌리기
 let talk = null, pvProj = null, hist = [], building = false, pending = false, tChange = null;
-const FONTS = [["NotoSansKR", "본고딕 (기본)"], ["BlackHanSans", "검은고딕 (굵게)"], ["Jua", "주아 (귀엽게)"], ["DoHyeon", "도현 (길쭉)"], ["NanumMyeongjo", "나눔명조 (감성)"], ["Gaegu", "개구 (손글씨)"], ["NanumPenScript", "나눔펜 (손글씨)"], ["GowunDodum", "고운돋움 (부드럽게)"], ["Sunflower", "해바라기"], ["SongMyung", "송명 (붓글씨)"]];
-const CAPSTYLES = [["box", "현재 단어에 색 박스"], ["color", "현재 단어만 색"], ["karaoke", "노래방 (읽은 단어만 밝게)"], ["plain", "강조 단어만 색"], ["boxline", "줄 전체 검정 박스"], ["single", "한 단어씩 크게"]];
+const FONTS = [["Pretendard", "★ 프리텐다드 (요즘 브랜드 표준)"], ["SUIT", "★ 수트 (단정한 고딕)"], ["WantedSans", "★ 원티드 산스 (또렷한 고딕)"], ["IBMPlexSansKR", "✨ IBM 플렉스 (모던 고딕)"], ["GothicA1", "✨ 고딕 A1 (깔끔·굵게)"], ["Hahmlet", "✨ 함렛 (모던 명조)"], ["GowunBatang", "✨ 고운바탕 (감성 명조)"], ["NotoSerifKR", "✨ 본명조 (에디토리얼)"], ["GasoekOne", "✨ 가석 (임팩트 제목용)"], ["BagelFatOne", "✨ 베이글 (둥근 제목용)"], ["Orbit", "✨ 오르빗 (테크)"], ["NotoSansKR", "본고딕 (기본)"], ["BlackHanSans", "검은고딕 (굵게)"], ["Jua", "주아 (귀엽게)"], ["DoHyeon", "도현 (길쭉)"], ["NanumMyeongjo", "나눔명조 (감성)"], ["Gaegu", "개구 (손글씨)"], ["NanumPenScript", "나눔펜 (손글씨)"], ["GowunDodum", "고운돋움 (부드럽게)"], ["Sunflower", "해바라기"], ["SongMyung", "송명 (붓글씨)"]];
+const CAPSTYLES = [["emblock", "📏 강조 단어만 색 블록 (내 규칙)"], ["box", "현재 단어에 색 박스"], ["color", "현재 단어만 색"], ["karaoke", "노래방 (읽은 단어만 밝게)"], ["plain", "강조 단어만 색"], ["boxline", "줄 전체 검정 박스"], ["single", "한 단어씩 크게"]];
 const PALETTE = ["#FFFFFF", "#FFE14D", "#FFC98B", "#FF8CC6", "#FF4D4D", "#FF5A36", "#C6FF3D", "#3EE0B5", "#4DA3FF", "#6B4CFF", "#111111"];
-const CAP_KEYS = ["capStyle", "capFont", "capSize", "capY", "accent", "capColor", "capStroke", "ink", "capWeight"];
+const CAP_KEYS = ["capStyle", "capFont", "capSize", "capY", "accent", "capColor", "capStroke", "ink", "capWeight", "capLook", "motion", "titleFx", "punchFont"];
+// ✨ 세련된 프리셋: 테두리 없는 그림자 자막(clean) + 부드러운 등장(motion clean) + 모던 글꼴
+const NEW_PRESETS = [
+  { n: "모던 미니멀", bg: "#F4F4F2", fg: "#111", o: { capLook: "clean", motion: "clean", titleFx: "blur", capStyle: "color", capFont: "Pretendard", punchFont: "Pretendard", capWeight: 700, accent: "#FFD84D", capColor: "#FFFFFF" } },
+  { n: "마커 하이라이트", bg: "#C6FF3D", fg: "#111", o: { capLook: "clean", motion: "clean", titleFx: "marker", capStyle: "plain", capFont: "SUIT", punchFont: "Pretendard", capWeight: 700, accent: "#C6FF3D", capColor: "#FFFFFF" } },
+  { n: "브랜드 블루", bg: "#2F6BFF", fg: "#fff", o: { capLook: "clean", motion: "clean", titleFx: "sweep", capStyle: "box", capFont: "WantedSans", punchFont: "WantedSans", capWeight: 800, accent: "#2F6BFF", accent2: "#7FD4FF", ink: "#FFFFFF", capColor: "#FFFFFF" } },
+  { n: "에디토리얼 명조", bg: "#F3EBDD", fg: "#5A3B22", o: { capLook: "clean", motion: "clean", titleFx: "mask", capStyle: "karaoke", capFont: "Hahmlet", punchFont: "NotoSerifKR", capWeight: 600, accent: "#FFC98B", capColor: "#FFFFFF" } },
+  { n: "임팩트 제목", bg: "#111", fg: "#FF5A36", o: { capLook: "clean", motion: "clean", titleFx: "zoom", capStyle: "color", capFont: "GothicA1", punchFont: "GasoekOne", capWeight: 800, accent: "#FF5A36", capColor: "#FFFFFF" } },
+  { n: "아웃라인 채우기", bg: "#1A1A1A", fg: "#fff", o: { capLook: "clean", motion: "clean", titleFx: "outline", capStyle: "color", capFont: "Pretendard", punchFont: "Pretendard", capWeight: 700, accent: "#7FD4FF", capColor: "#FFFFFF" } },
+];
 const COLOR_ROWS = [["capColor", "글자색", "#FFFFFF"], ["accent", "강조색", null], ["capStroke", "테두리", "#000000"], ["ink", "박스 글자", null]];
 const CAP_PRESETS = [
   { n: "노란 박스", bg: "#FFE14D", fg: "#111", o: { capStyle: "box", capFont: "NotoSansKR", accent: "#FFE14D", ink: "#111111", capColor: "#FFFFFF", capStroke: "#000000" } },
@@ -622,7 +1267,7 @@ async function liveUpdate() {
     talk = j.talk; mountPv();
     $("pvState").textContent = `✓ 반영됨 (${((performance.now() - t0) / 1000).toFixed(1)}초)`;
     $("saveState").textContent = "저장됨 " + new Date().toLocaleTimeString();
-    drawDesign(); drawClipMeta();
+    drawDesign(); drawClipMeta(); drawSfx();
   }
   if (pending) { pending = false; liveUpdate(); }
 }
@@ -648,9 +1293,9 @@ function undo() {
   plan = JSON.parse(hist.pop()); $("undoBtn").disabled = !hist.length;
   for (const k of ["title", "theme", "topTitle"]) $(k).value = plan[k] || "";
   $("emph").value = (plan.emph || []).join(", "); $("bgm").value = plan.bgm || "";
-  drawSents(); drawClips(); drawBeats(); drawDesign(); changed(0);
+  drawSents(); drawClips(); drawBeats(); drawDesign(); drawSfx(); changed(0);
 }
-function mutate(fn) { pushUndo(); fn(); drawSents(); drawClips(); drawBeats(); changed(); }
+function mutate(fn) { pushUndo(); fn(); drawSents(); drawClips(); drawBeats(); drawSfx(); changed(); }
 // 입력칸을 누르는 순간 지금 상태를 기억 → 바꾸면 자동 저장
 $("mid5").addEventListener("focusin", (e) => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) pushUndo(); });
 $("mid5").addEventListener("change", (e) => { if (e.target.type !== "range") changed(); });
@@ -673,6 +1318,14 @@ function applyCapPreset(i) {
   Object.assign(o, CAP_PRESETS[i].o);
   drawDesign(); changed(0);
 }
+function applyNewPreset(i) {
+  pushUndo();
+  const o = (plan.themeOverride ||= {});
+  CAP_KEYS.filter((k) => k !== "capY" && k !== "capSize").forEach((k) => delete o[k]);
+  delete o.accent2;
+  Object.assign(o, NEW_PRESETS[i].o);
+  drawDesign(); changed(0);
+}
 function resetCap() { pushUndo(); const o = plan.themeOverride || {}; CAP_KEYS.forEach((k) => delete o[k]); drawDesign(); changed(0); }
 function drawDesign() {
   if (!plan) return;
@@ -681,6 +1334,12 @@ function drawDesign() {
     const on = Object.entries(p.o).every(([k, v]) => String(th[k] ?? "") === String(v));
     return `<button class="${on ? "on" : ""}" style="background:${p.bg};color:${p.fg}" onclick="applyCapPreset(${i})">${p.n}</button>`;
   }).join("");
+  $("capPresetsNew").innerHTML = NEW_PRESETS.map((p, i) => {
+    const on = Object.entries(p.o).every(([k, v]) => String(th[k] ?? "") === String(v));
+    return `<button class="${on ? "on" : ""}" style="background:${p.bg};color:${p.fg}" onclick="applyNewPreset(${i})">${p.n}</button>`;
+  }).join("");
+  $("capLook").value = th.capLook || "classic"; $("motionSel").value = th.motion || "playful"; $("titleFx").value = th.titleFx || "blur";
+  $("punchFont").innerHTML = FONTS.map(([k, n]) => `<option value="${k}" ${th.punchFont === k ? "selected" : ""}>${n}</option>`).join("");
   $("capStyle").innerHTML = CAPSTYLES.map(([k, n]) => `<option value="${k}" ${(th.capStyle || "box") === k ? "selected" : ""}>${n}</option>`).join("");
   $("capFont").innerHTML = FONTS.map(([k, n]) => `<option value="${k}" ${th.capFont === k ? "selected" : ""}>${n}</option>`).join("");
   $("capColors").innerHTML = COLOR_ROWS.map(([k, label, def]) => {
@@ -775,7 +1434,7 @@ function drawBeats() {
     <label class="hint"><input type="checkbox" ${b.riser ? "checked" : ""} onchange="plan.beats[${i}].riser=this.checked"> 라이저</label>
     ${tv(b) != null ? `<button class="tiny" title="원본에서 보기" onclick="seek(${tv(b)})">▶</button>` : ""}<button class="tiny" onclick="mutate(()=>plan.beats.splice(${i},1))">✕</button>
   </div>
-  ${FIELDS[b.type].map((f) => `<input type="text" placeholder="${f}" value="${(b[f] ?? "").toString().replace(/"/g, "&quot;").replace(/\n/g, "/")}" onchange="setF(${i},'${f}',this.value)">`).join("")}
+  ${(FIELDS[b.type] || []).map((f) => `<input type="text" placeholder="${f}" value="${(b[f] ?? "").toString().replace(/"/g, "&quot;").replace(/\n/g, "/")}" onchange="setF(${i},'${f}',this.value)">`).join("")}
   ${(b.type === "list" || b.type === "split") ? `<textarea placeholder="항목: 위치|글자 (줄마다)" onchange="setItems(${i},this.value)">${(b.items || []).map((x) => (x.at ?? x.src) + "|" + x.text).join("\n")}</textarea>` : ""}
   </div>`).join("");
 }
@@ -783,7 +1442,7 @@ function setAt(i, v) { const b = plan.beats[i]; delete b.src; b.at = isNaN(+v) |
 function setF(i, f, v) { plan.beats[i][f] = f === "value" ? +v : v.replace(/\//g, "\n"); }
 function setItems(i, v) { plan.beats[i].items = v.split("\n").filter(Boolean).map((l) => { const [s, ...t] = l.split("|"); return { at: isNaN(+s) ? s : +s, text: t.join("|") }; }); }
 function addClip(i) { const s = sents[i]; mutate(() => plan.clips.push({ from: +s.s.toFixed(2), to: +s.e.toFixed(2), role: "핵심", zoom: "auto" })); }
-function addBeat() { const t = $("newType").value; const b = { type: t, at: +$("src").currentTime.toFixed(2), dur: t === "list" ? 4 : 1.6 }; FIELDS[t].forEach((f) => (b[f] = f === "value" ? 100 : "")); if (t === "list") b.items = []; mutate(() => plan.beats.push(b)); }
+function addBeat() { const t = $("newType").value; const b = { type: t, at: +$("src").currentTime.toFixed(2), dur: t === "list" ? 4 : 1.6 }; FIELDS[t].forEach((f) => (b[f] = f === "value" ? 100 : "")); if (t === "list") b.items = []; if (t === "bubble") { b.side = "left"; b.kind = "say"; b.dur = 2.2; } mutate(() => plan.beats.push(b)); }
 function mv(i, d) { const j = i + d; if (j < 0 || j >= plan.clips.length) return; mutate(() => { [plan.clips[i], plan.clips[j]] = [plan.clips[j], plan.clips[i]]; }); }
 function seek(t) { $("src").currentTime = t; $("src").play(); }
 let stopAt = null, queue = [];
@@ -823,14 +1482,17 @@ function uploadVideo() {
     $("upState").textContent = "✓ 넣었어요 → 편집용 변환 · 받아쓰기 중 (영상 길이의 1~3배 걸려요). 끝나면 Claude가 자동으로 분석해요.";
     vFile = null; $("vfile").value = ""; $("dropTxt").innerHTML = `<b>여기로 영상을 끌어다 놓거나, 눌러서 고르기</b><br><span class="hint">MP4 · MOV</span>`;
     $("vTitle").value = ""; $("vMemo").value = "";
-    await loadProjects(j.name); store.set("proj", j.name); refresh();
+    await switchProject(j.name, 0);
   };
   x.onerror = () => { $("upState").textContent = "⚠ 넣기 실패 (서버가 꺼졌는지 확인)"; $("vGo").disabled = false; };
   x.send(vFile);
 }
 const mdToHtml = (md) => {
   let out = "", inList = false, inTable = false;
-  const inline = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const inline = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img alt="$1" src="$2">')                       // 그림
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank">$1</a>')             // 링크
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank">$2</a>');    // 맨 주소
   for (const ln of md.split("\n")) {
     // 표: | 칸 | 칸 |  (두 번째 줄 |---|---| 은 건너뜀)
     if (/^\s*\|.*\|\s*$/.test(ln)) {
@@ -864,6 +1526,7 @@ async function loadHome() {
   $("anaProj").textContent = "— " + P;
   const me = list.find((p) => p.name === P);
   const f = (n) => `/api/p/${enc(P)}/file/${enc(n)}?t=${Date.now()}`;
+  $("nextStep").style.display = me?.analyzed && !me?.working ? "flex" : "none";
   if (me?.analyzed) $("anaBody").innerHTML = mdToHtml(await (await fetch(f("분석.md"))).text());
   else {
     // 마지막 Claude 답이 "로그인 필요"였으면 그 안내를 보여 줌
@@ -881,7 +1544,7 @@ async function loadHome() {
   clearTimeout(homeTimer);
   if (tab === 0 && list.some((p) => p.working)) homeTimer = setTimeout(() => { pollChat(); loadHome(); }, 4000);
 }
-function openProject(n) { $("proj").value = n; P = n; store.set("proj", n); refresh(); }
+function openProject(n) { switchProject(n); }
 async function reanalyze() {
   if (!P) return alert("위에서 프로젝트를 먼저 골라 주세요");
   const memo = prompt("특히 봐 줬으면 하는 것이 있으면 적어 주세요 (없으면 그냥 확인)", "") ?? null;
@@ -937,6 +1600,108 @@ async function applyRec(i) {
   if (j.chat) sendChat(j.chat);
 }
 
+// 📖 마무리: 위키에 담기 (전 과정 / 고른 것만)
+const WIKI_PARTS = [["summary", "영상 요약·분석"], ["interview", "기획 인터뷰"], ["plan", "기획 추천·맡기기 결과"], ["design", "쓴 디자인 (글꼴·자막)"], ["motion", "쓴 모션·훅"], ["materials", "자료·출처"], ["refs", "추천받은 레퍼런스"], ["feedback", "이 영상 피드백"], ["thumb", "장면 썸네일"]];
+async function loadWikiSave() {
+  if (!P) return;
+  const j = await (await api("wiki")).json();
+  const cur = j.saved?.parts || [];
+  $("wsParts").innerHTML = WIKI_PARTS.map(([k, n]) => `<label class="pill wsp" style="cursor:pointer;font-size:13.5px;padding:5px 12px"><input type="checkbox" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${n}</label>`).join("");
+  $("wsState").textContent = j.saved ? `— 위키에 있어요 (${j.saved.saved}, ${cur.length}개 항목)` : "— 아직 안 넣었어요";
+  $("wsRemove").style.display = j.saved ? "" : "none";
+}
+async function saveToWiki(mode) {
+  const parts = mode === "all" ? "all" : [...document.querySelectorAll("#wsParts input:checked")].map((c) => c.value);
+  if (mode !== "all" && !parts.length) return alert("담을 항목을 하나 이상 체크해 주세요.");
+  $("wsMsg").textContent = "위키에 정리하고 GitHub에 올리는 중…";
+  const fb = $("wsFb").value.trim();
+  if (fb) await fetch("/api/wiki/feedback", { method: "POST", body: JSON.stringify({ text: fb, project: P }) });
+  const r = await api("wiki", { method: "POST", body: JSON.stringify({ parts }) });
+  const j = await r.json();
+  $("wsMsg").textContent = r.ok ? "위키에 정리했어요 ✓ 보관함 → 📖 내 위키에서 볼 수 있어요" : "⚠ " + (j.error || j.log || "실패");
+  if (r.ok) $("wsFb").value = "";
+  loadWikiSave();
+}
+async function removeFromWiki() {
+  if (!confirm("이 영상을 위키에서 뺄까요? (GitHub 기록에는 남아 있어요)")) return;
+  const r = await api("wiki", { method: "DELETE" });
+  $("wsMsg").textContent = r.ok ? "위키에서 뺐어요" : "⚠ 실패";
+  loadWikiSave();
+}
+
+// 📏 내 편집 규칙
+async function loadRules() {
+  const d = await (await fetch("/api/rules")).json();
+  const rs = d.rules || [];
+  $("rulesStat").textContent = `— ${rs.filter((r) => r.on).length}개 켜짐`;
+  $("rulesList").innerHTML = rs.map((r) => `<div class="rule ${r.on ? "" : "off"}">
+    <label style="display:flex;gap:6px;align-items:center;margin-top:2px"><input type="checkbox" ${r.on ? "checked" : ""} onchange="toggleRule('${r.id}',this.checked)"></label>
+    <div class="t"><b>${esc(r.text)}</b><span class="hint">${esc(r.how || "")}</span></div>
+    ${r.id.startsWith("my") ? `<button class="tiny" onclick="removeRule('${r.id}')">✕</button>` : ""}</div>`).join("");
+}
+async function saveRules(body) { await fetch("/api/rules", { method: "POST", body: JSON.stringify(body) }); loadRules(); }
+function toggleRule(id, on) { if (!on && !confirm("이 규칙을 끌까요? 다음 빌드부터 적용 안 돼요.")) return loadRules(); saveRules({ id, on }); }
+function addRule() { const t = $("ruleAdd").value.trim(); if (!t) return; $("ruleAdd").value = ""; saveRules({ add: t }); }
+function removeRule(id) { if (confirm("이 규칙을 지울까요?")) saveRules({ remove: id }); }
+
+// 📖 내 위키
+let WIKIDATA = { pages: [] }, wikiCur = "";
+async function loadWiki() {
+  WIKIDATA = await (await fetch("/api/wiki")).json();
+  $("wikiStat").textContent = `— 문서 ${WIKIDATA.pages.length}개 · 피드백 ${WIKIDATA.feedback}개${WIKIDATA.last ? " · 마지막 정리 " + WIKIDATA.last : ""}${WIKIDATA.running ? " · 정리 중…" : ""}`;
+  if (WIKIDATA.repo) { $("wikiRepo").href = WIKIDATA.repo; $("wikiRepo").style.display = ""; }
+  drawWikiList();
+  if (!wikiCur && WIKIDATA.pages.length && $("wikiCard").open) openWiki("README.md");
+}
+function drawWikiList() {
+  const q = $("wikiQ").value.trim().toLowerCase();
+  const list = WIKIDATA.pages.filter((p) => !q || (p.title + " " + p.path + " " + p.text).toLowerCase().includes(q));
+  const sec = (p) => p.path.includes("/") ? p.path.split("/")[0] : "처음";
+  let last = "";
+  $("wikiList").innerHTML = list.map((p) => {
+    const s = sec(p), head = s !== last ? `<div class="sec">${esc(s)}</div>` : ""; last = s;
+    const label = p.path.startsWith("영상/") ? p.path.split("/")[1] + (p.path.endsWith("README.md") ? "" : " · " + p.path.split("/").pop().replace(".md", "")) : p.title;
+    return head + `<button class="${p.path === wikiCur ? "on" : ""}" onclick="openWiki('${p.path.replace(/'/g, "\'")}')">${esc(label)}</button>`;
+  }).join("") || `<p class="hint">찾는 문서가 없어요.</p>`;
+}
+async function openWiki(p) {
+  wikiCur = p;
+  const base = p.includes("/") ? p.slice(0, p.lastIndexOf("/") + 1) : "";
+  const furl = (rel) => "/api/wiki/file/" + (base + rel).split("/").reduce((a, x) => { if (x === "..") a.pop(); else if (x && x !== ".") a.push(x); return a; }, []).map(enc).join("/");
+  const t = await (await fetch("/api/wiki/file/" + p.split("/").map(enc).join("/"))).text();
+  let html = mdToHtml(t);
+  // 문서 안 링크·그림을 위키 안에서 열리게
+  html = html.replace(/<img([^>]*?)src="([^"]+)"/g, (m, a, u) => /^https?:/.test(u) ? m : `<img${a}src="${furl(u)}"`)
+             .replace(/<a([^>]*?)href="([^"]+\.md)"/g, (m, a, u) => /^https?:/.test(u) ? m : `<a${a}href="#" onclick="openWiki('${(base + u).split("/").reduce((acc, x) => { if (x === "..") acc.pop(); else if (x && x !== ".") acc.push(x); return acc; }, []).join("/").replace(/'/g, "")}');return false"`);
+  $("wikiView").innerHTML = html;
+  drawWikiList();
+}
+async function syncWiki() {
+  $("wikiMsg").textContent = "정리하고 GitHub에 올리는 중…";
+  const r = await fetch("/api/wiki/sync", { method: "POST" }); const j = await r.json();
+  $("wikiMsg").textContent = r.ok ? "정리했어요 ✓" : "⚠ " + (j.log || "실패");
+  loadWiki(); if (wikiCur) openWiki(wikiCur);
+}
+async function addFeedback() {
+  const text = $("fbText").value.trim(); if (!text) return;
+  $("wikiMsg").textContent = "피드백 저장 중…";
+  const r = await fetch("/api/wiki/feedback", { method: "POST", body: JSON.stringify({ text, tag: $("fbTag").value, project: P || "" }) });
+  const j = await r.json();
+  $("wikiMsg").textContent = r.ok ? "피드백 저장했어요 ✓ 다음 기획·편집부터 반영돼요" : "⚠ " + (j.log || j.error || "실패");
+  if (r.ok) { $("fbText").value = ""; loadWiki(); openWiki("피드백/피드백.md"); }
+}
+$("wikiQ").oninput = drawWikiList;
+$("wikiCard").addEventListener("toggle", () => { if ($("wikiCard").open && !wikiCur && WIKIDATA.pages.length) openWiki("README.md"); });
+
+// 🧩 기획 화면: 쓸 수 있는 스킬·모션 (짧게)
+async function loadPlanTools() {
+  const [sk, lib] = await Promise.all([fetch("/api/skills").then((r) => r.ok ? r.json() : { installed: [] }), fetch("/api/library").then((r) => r.json())]);
+  const list = (sk.installed || []).filter((s) => !["ego-browser", "synced", "my-shortform-feedback", "remotion-best-practices"].includes(s.folder));
+  $("planSkills").innerHTML = list.map((s) => `<div class="skill"><b>🧩 ${esc(s.name)}</b><span class="hint" style="font-size:12.5px">${esc((s.description || "").slice(0, 90))}${(s.description || "").length > 90 ? "…" : ""}</span>
+    <div class="row"><a href="/skill/${enc(s.folder)}"><button class="tiny">예시 보기 →</button></a><button class="tiny main" onclick="useSkill('${esc(s.folder)}')">이 스킬로 기획</button></div></div>`).join("");
+  $("planMotions").innerHTML = "스튜디오 모션 부품: " + Object.values(lib.motions || {}).map((m) => `<span class="pill">${esc(m.name)}</span>`).join(" ") + ` <span class="hint">— 직접편집 맨 아래에서 넣을 수 있어요</span>`;
+}
+
 // 🧩 스킬 설치함
 let SKD = { files: [], installed: [] };
 async function loadSkills() {
@@ -944,7 +1709,8 @@ async function loadSkills() {
   if (!r.ok) { $("skFiles").innerHTML = `<p class="hint">⚠ ${esc(j.error || "불러오기 실패")}</p>`; return; }
   SKD = j;
   const kb = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + "MB" : Math.round(n / 1024) + "KB";
-  $("skFiles").innerHTML = SKD.files.length ? SKD.files.map((f, i) => `<div class="skill">
+  const detail = (folder) => `/skill/${encodeURIComponent(folder)}`;
+  $("skFiles").innerHTML = SKD.files.length ? SKD.files.map((f, i) => `<div class="skill"${f.installed ? ` style="cursor:pointer" onclick="if(!event.target.closest('button,summary,details,a'))location.href='${detail(f.folder)}'"` : ""}>
     <div class="row" style="justify-content:space-between"><b>🧩 ${esc(f.name || f.fileName)}</b>${f.installed ? `<span class="pill" style="color:var(--ok)">✓ 설치됨</span>` : ""}</div>
     <span class="hint" style="font-size:12px">${esc(f.fileName)} · 파일 ${f.count}개 · ${kb(f.size || 0)}${f.scriptCount ? ` · <b>실행 코드 ${f.scriptCount}개</b>` : ""}</span>
     <span style="font-size:12.5px">${esc((f.description || "(설명 없음)").slice(0, 220))}${(f.description || "").length > 220 ? "…" : ""}</span>
@@ -953,11 +1719,11 @@ async function loadSkills() {
     <div class="row">${f.ok ? (f.installed
       ? `<button class="tiny" onclick="installSkill(${i},true)">다시 설치(덮어쓰기)</button>`
       : `<button class="tiny main" onclick="installSkill(${i},false)">설치</button>`) : ""}
-      ${f.installed ? `<button class="tiny" onclick="useSkill('${esc(f.folder)}')">이 스킬로 해줘 (채팅에 적기)</button>` : ""}</div>
+      ${f.installed ? `<a href="${detail(f.folder)}"><button class="tiny main">자세히 보기 · 적용 예시 →</button></a><button class="tiny" onclick="useSkill('${esc(f.folder)}')">이 스킬로 해줘 (채팅에 적기)</button>` : `<span class="hint" style="font-size:12px">설치하면 적용 예시를 볼 수 있어요</span>`}</div>
   </div>`).join("") : `<p class="hint">아직 스킬 파일이 없어요. 위에서 .skill 파일을 올려 주세요.</p>`;
   const fromFile = new Set(SKD.files.map((f) => f.folder));
-  $("skInstalled").innerHTML = SKD.installed.map((s) => `<div class="prow"><span class="nm" title="${esc(s.description)}">🧩 <b>${esc(s.name)}</b> <span class="hint">${esc((s.description || "").slice(0, 70))}${(s.description || "").length > 70 ? "…" : ""}</span></span>
-    ${s.protected ? `<span class="pill">앱이 사용 중</span>` : `<button class="tiny" onclick="useSkill('${esc(s.folder)}')">이 스킬로 해줘</button><button class="tiny" onclick="removeSkill('${esc(s.folder)}')">제거</button>`}</div>`).join("") || `<p class="hint">없어요.</p>`;
+  $("skInstalled").innerHTML = SKD.installed.map((s) => `<div class="prow"><span class="nm" title="${esc(s.description)}">🧩 <a href="${detail(s.folder)}"><b>${esc(s.name)}</b></a> <span class="hint">${esc((s.description || "").slice(0, 70))}${(s.description || "").length > 70 ? "…" : ""}</span></span>
+    <a href="${detail(s.folder)}"><button class="tiny">자세히 →</button></a>${s.protected ? `<span class="pill">앱이 사용 중</span>` : `<button class="tiny" onclick="useSkill('${esc(s.folder)}')">이 스킬로 해줘</button><button class="tiny" onclick="removeSkill('${esc(s.folder)}')">제거</button>`}</div>`).join("") || `<p class="hint">없어요.</p>`;
 }
 async function installSkill(i, overwrite) {
   const f = SKD.files[i];
@@ -976,8 +1742,8 @@ async function removeSkill(folder) {
   loadSkills();
 }
 // 스킬은 영상을 새로 만드는 경우가 많아서 바로 보내지 않고 채팅 입력칸에만 적어 둠 → 고쳐서 보내기
-function useSkill(folder) {
-  $("chatIn").value = `${folder} 스킬을 써서 ` + (P ? `지금 프로젝트("${P}")에 ` : "") + `…(하고 싶은 걸 적어 주세요). 영상 렌더나 돈이 드는 작업은 하기 전에 먼저 물어봐 줘.`;
+function useSkill(folder, effect) {
+  $("chatIn").value = `${folder} 스킬${effect ? `의 "${effect}" 효과를` : "을"} 써서 ` + (P ? `지금 프로젝트("${P}")에 ` : "") + `…(하고 싶은 걸 적어 주세요). 영상 렌더나 돈이 드는 작업은 하기 전에 먼저 물어봐 줘.`;
   $("chatIn").focus();
   $("skMsg").textContent = "오른쪽 채팅 입력칸에 적어 뒀어요. 하고 싶은 걸 채워서 보내세요.";
 }
@@ -989,6 +1755,423 @@ $("skFile").onchange = async () => {
   $("skMsg").textContent = r.ok ? "올렸어요 — 아래 목록에서 내용을 보고 설치하세요" : "⚠ " + j.error;
   loadSkills();
 };
+// 맨 위 ＋ 새로 만들기: 날짜는 자동, 제목만 적기
+function toggleNewPop() {
+  const el = $("newPop"); const show = el.style.display === "none";
+  el.style.display = show ? "block" : "none";
+  if (show) { const d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); $("newDate").textContent = `폴더 이름: ${d}_(제목)`; $("newTitle").value = ""; $("newTitle").focus(); }
+}
+async function createProject() {
+  const name = $("newTitle").value.trim(); if (!name) return $("newTitle").focus();
+  const r = await fetch("/api/new", { method: "POST", body: JSON.stringify({ name, mode: "film" }) });
+  const j = await r.json(); if (!r.ok) return alert(j.error || "실패");
+  $("newPop").style.display = "none";
+  await switchProject(j.name, 0);   // 깨끗한 화면으로 ① 촬영·소스부터
+}
+document.addEventListener("click", (e) => { const pop = $("newPop"); if (pop && pop.style.display !== "none" && !e.target.closest("#newPop") && !e.target.closest("[onclick='toggleNewPop()']")) pop.style.display = "none"; });
+
+// ① 새 프로젝트 (찍기 전 기획부터)
+async function newPlanProject() {
+  const name = $("npName").value.trim(); if (!name) return alert("새 영상 이름을 적어 주세요.");
+  const r = await fetch("/api/new", { method: "POST", body: JSON.stringify({ name, mode: "film" }) });
+  const j = await r.json(); if (!r.ok) return alert(j.error || "실패");
+  $("npName").value = ""; await switchProject(j.name, 2);
+}
+// ② 촬영 가이드
+async function makeShootGuide() {
+  if (!P) return alert("맨 위 ＋ 새로 만들기로 프로젝트를 먼저 만들어 주세요.");
+  const r = await api("shoot-guide", { method: "POST" }); const j = await r.json();
+  if (!r.ok) return alert(j.error);
+  $("shootGuide").innerHTML = `<p class="hint">촬영 가이드를 만드는 중이에요 (1~2분). 오른쪽 채팅에서 보여요.</p>`; pollChat();
+}
+async function loadShootGuide(h) {
+  if (!h || !h["촬영가이드.md"]) { $("shootGuide").innerHTML = ""; return; }
+  $("shootGuide").innerHTML = mdToHtml(await (await fetch(`/api/p/${enc(P)}/file/${enc("촬영가이드.md")}?t=${Date.now()}`)).text());
+}
+// ③ AI 초안
+async function makeAiDraft() {
+  if (!P) return;
+  if (!confirm("기획 추천을 반영해서 편집 초안(컷·자막·모션)을 새로 짤까요?\n지금 편집안은 plan.json.bak 으로 백업돼요.")) return;
+  const r = await api("ai-draft", { method: "POST" }); const j = await r.json();
+  if (!r.ok) return alert(j.error);
+  $("draftState").textContent = "— AI가 초안을 짜는 중이에요 (몇 분). 끝나면 미리보기에 바로 보여요."; pollChat();
+}
+// ④ 점검
+async function loadCheck() {
+  if (!P) return;
+  const j = await (await api("check")).json();
+  if (j.error) { $("ckItems").innerHTML = `<p class="hint">${esc(j.error)}</p>`; $("ckScore").textContent = ""; return; }
+  $("ckScore").textContent = `${j.score}점`;
+  window._ck = j.items;
+  $("ckItems").innerHTML = j.items.map((it, i) => `<div class="ck ${it.ok ? "ok" : "no"}"><span class="dot"></span><div class="t"><b>${esc(it.title)}</b><span class="hint">${esc(it.detail || "")}</span></div>${it.ok ? "" : `<button class="tiny main" onclick="fixCheck(${i})">고치기</button>`}</div>`).join("");
+  $("qaBody").innerHTML = j.qa ? mdToHtml(j.qa) : `<p class="hint">아직 종합 점검을 안 받았어요.</p>`;
+}
+function fixCheck(i) { const it = window._ck[i]; sendChat(`[④ 점검 — ${it.title}] ${it.fix}\n(지금: ${it.detail})`); }
+async function runQa() {
+  if (!P) return;
+  const r = await api("qa", { method: "POST" }); const j = await r.json();
+  if (!r.ok) return alert(j.error);
+  $("qaBody").innerHTML = `<p class="hint">점검 중이에요 (몇 분). 오른쪽 채팅에서 진행이 보여요.</p>`; pollChat();
+}
+
+// 🖤 편집점 편집기
+let sfTimer = null;
+async function loadSfEditor() {
+  if (!P) return;
+  const j = await (await api("sfeditor")).json();
+  $("sfState").textContent = j.preparing ? "— 편집기용 영상을 만드는 중… (1분 안팎)" : j.running ? `— 열려 있어요 (${j.url}) · 고친 내용은 편집기에서 자동 저장돼요` : j.exists ? "— 준비돼 있어요. 열기를 누르세요" : "— 처음 열 때 점프컷 영상을 만들어요 (1분 안팎)";
+  $("sfOff").style.display = j.imported ? "" : "none";
+  if (j.imported && !j.preparing && !j.running) $("sfState").textContent = `— 편집기에서 가져온 편집 사용 중 (${j.imported})`;
+  $("sfRenders").innerHTML = (j.renders || []).slice(0, 3).map((f) => `<a class="hint" href="/api/p/${enc(P)}/file/${enc("편집기")}/renders/${enc(f)}" target="_blank">🎬 ${esc(f)}</a>`).join(" · ");
+  return j;
+}
+async function openSfEditor(refresh) {
+  if (!P) return alert("먼저 위에서 프로젝트를 골라 주세요.");
+  if (refresh && !confirm("스튜디오의 지금 편집안으로 편집기를 새로 만들까요?\n편집기에서 고친 내용은 백업 파일(edit.*.bak.json)로 남아요.")) return;
+  const r = await api("sfeditor", { method: "POST", body: JSON.stringify({ refresh }) });
+  let j = await r.json();
+  if (!r.ok) return alert(j.error);
+  clearInterval(sfTimer);
+  const go2 = (j) => { if (j?.running && j.url) { clearInterval(sfTimer); window.open(j.url, "_blank"); loadSfEditor(); return true; } return false; };
+  if (go2(j)) return;
+  $("sfState").textContent = "— 편집기용 영상을 만드는 중… (1분 안팎)";
+  sfTimer = setInterval(async () => { const k = await loadSfEditor(); if (k && !k.preparing && !k.running && k.exists) { const r2 = await api("sfeditor", { method: "POST", body: "{}" }); go2(await r2.json()); } else go2(k); }, 2500);
+}
+
+async function importSfEditor(off) {
+  if (!P) return;
+  if (!off && !confirm("편집기에서 고친 자막·위 글자·줌·효과음을 스튜디오 편집안으로 가져올까요?\n지금 편집안은 plan.json.bak 으로 백업돼요.")) return;
+  const r = await api("sfeditor/import", { method: "POST", body: JSON.stringify({ off }) });
+  const j = await r.json(); if (!r.ok) return alert(j.error);
+  $("sfState").textContent = off ? "— 가져온 편집을 끄는 중…" : "— 편집기 수정을 가져오는 중…";
+  const t = setInterval(async () => {
+    const k = await (await api("sfeditor")).json();
+    if (k.preparing) return;
+    clearInterval(t);
+    const msg = (k.log || "").split("\n").filter((l) => /가져왔|자막|위 글자|카메라|건너뛴|껐어요|⚠/.test(l)).join("\n");
+    alert((off ? "가져온 편집을 껐어요." : "편집기 수정을 가져왔어요.") + (msg ? "\n\n" + msg : "") + "\n\n미리보기에 바로 반영돼요.");
+    loadSfEditor(); refresh();
+  }, 1500);
+}
+
+// 💬 단계마다: 제안 → 내 대답 (영상에 대한 의견 + 편집 피드백). 필요할 때만 쓰고, 아니면 다음 단계로
+const STEP_INFO = {
+  0: { name: "촬영·소스", ask: "분석 내용 중 맞지 않거나 더 봐 줬으면 하는 것 (예: 이 영상은 사실 ○○ 얘기가 핵심이야)" },
+  2: { name: "기획", ask: "추천에 대한 의견 (예: 훅 2번이 좋은데 더 짧게 / 이 분위기는 아니야)" },
+  3: { name: "렌더링", ask: "아바타 영상에 대한 의견 (예: 말이 너무 빨라 / 표정이 어색해)" },
+  4: { name: "AI 자체편집", ask: "자동 편집 결과 의견 (예: 앞부분 늘어져 / 자막이 너무 커)" },
+  5: { name: "편집", ask: "미리보기 보고 느낀 점 (예: 23초 효과음 빼 줘 / 이 장면에 자료 띄워 줘)" },
+  6: { name: "완성", ask: "완성본에 대한 의견 (예: 전체적으로 좋아, 다음엔 BGM 더 작게)" },
+  8: { name: "점검", ask: "점검 결과에 대한 의견 (예: 이 자막은 일부러 길게 둔 거야 / 23초 가림은 괜찮아)" },
+};
+// ① 촬영·소스 (영상 넣고 분석) → ② 기획 (아직 안 찍었으면 기획 먼저 → 다시 ①) → ③ 편집 → ④ 점검 → ⑤ 완성
+const hasSrc = () => !!(window.INFO?.has?.["src.mp4"] || window.INFO?.has?.["whisper.json"]);
+const nextTab = (t) => t === 2 ? (hasSrc() ? 5 : 0) : t === 0 ? (window.INFO?.has?.["기획추천.md"] || window.INFO?.has?.["인터뷰.json"] ? 5 : 2) : t === 3 || t === 4 ? 5 : t === 5 ? 8 : t === 8 ? 6 : null;
+const TAB_NAME = { 0: "① 촬영·소스", 2: "② 기획", 5: "③ 편집", 8: "④ 점검", 6: "⑤ 완성" };
+function buildOpinionBars() {
+  for (const [t, info] of Object.entries(STEP_INFO)) {
+    const sec = $("p" + t); if (!sec || sec.querySelector(".opbar")) continue;
+    const el = document.createElement("div");
+    el.className = "card opbar"; el.style.gridColumn = "1/-1";
+    el.innerHTML = `<div class="row" style="justify-content:space-between;align-items:center;gap:8px">
+        <b>💬 내 의견 <span class="hint" style="font-weight:400">— ${info.name} 단계, 필요할 때만 (안 써도 돼요)</span></b>
+        <button class="main big" id="next${t}" onclick="goNext(${t})"></button></div>
+      <textarea id="op${t}" rows="2" placeholder="${info.ask}" style="margin-top:8px"></textarea>
+      <div class="row" style="gap:10px;margin-top:6px">
+        <label class="hint" style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="opKeep${t}"> 다음 영상에도 기억 (피드백으로 저장)</label>
+        <span style="flex:1"></span><span class="hint" id="opMsg${t}"></span>
+        <button onclick="sendOpinion(${t})">의견 보내기 → 반영</button></div>`;
+    sec.appendChild(el);
+  }
+  updateNextButtons();
+}
+function updateNextButtons() {
+  for (const t of Object.keys(STEP_INFO).map(Number)) {
+    const b = $("next" + t); if (!b) continue;
+    const n = nextTab(t);
+    b.textContent = n == null ? "✓ 끝 — 위키에 남기기" : `다음 단계: ${TAB_NAME[n]} →`;
+  }
+}
+function goNext(t) {
+  const n = nextTab(t);
+  if (n == null) { $("wikiSave")?.scrollIntoView({ behavior: "smooth" }); return; }
+  go(n); window.scrollTo(0, 0);
+}
+async function sendOpinion(t) {
+  const text = $("op" + t).value.trim();
+  if (!text) return alert("의견을 적어 주세요. 없으면 '다음 단계'를 누르면 돼요.");
+  if (!P) return alert("먼저 위에서 프로젝트를 골라 주세요.");
+  const info = STEP_INFO[t];
+  if ($("opKeep" + t).checked) {
+    const tag = { 0: "기획", 2: "기획", 3: "앱", 4: "디자인", 5: "디자인", 6: "디자인" }[t];
+    await fetch("/api/wiki/feedback", { method: "POST", body: JSON.stringify({ text, project: P, tag }) });
+  }
+  sendChat(`[${info.name} 단계 — 내 의견]\n${text}\n\n→ 영상 내용에 대한 의견과 편집 피드백을 나눠서 이해하고, 지금 단계(${info.name})에 반영해 줘. 고친 게 있으면 무엇을 바꿨는지 짧게 알려 줘.`);
+  $("op" + t).value = "";
+  $("opMsg" + t).textContent = "보냈어요 → 오른쪽 채팅에서 반영돼요" + ($("opKeep" + t).checked ? " · 피드백 저장 ✓" : "");
+}
+buildOpinionBars();
+
+// 📏 목표 길이 맞추기 — 넘치면 덜 중요한 역할 컷부터 뺌 (talk/fit_length.py). plan.json.bak 이 남아 "적용 취소" 가능
+async function fitLength() {
+  const t = +$("fitTarget").value || 75;
+  if (!talk) return;
+  if (talk.total <= t) { $("saveState").textContent = `이미 ${talk.total.toFixed(1)}초 — 목표(${t}초) 안이에요`; return; }
+  if (!confirm(`지금 ${talk.total.toFixed(1)}초 → ${t}초 안으로 맞출까요?\n\n배경 → 전환 → 증거 → 질문 → 문제 → 반전 → 핵심 순서로 컷을 빼요. 훅·마무리·메시지는 그대로.\n뺀 뒤 마음에 안 들면 '적용 취소'로 돌아와요.`)) return;
+  collect(); await api("plan", { method: "POST", body: JSON.stringify(plan, null, 1) });
+  $("saveState").innerHTML = `길이 맞추는 중… <button class="tiny" onclick="undoFit()">적용 취소</button>`;
+  await run("fit", { target: t });
+}
+async function undoFit() {
+  const r = await api("undo-apply", { method: "POST" }); const j = await r.json();
+  $("saveState").textContent = r.ok ? "↶ 길이 맞추기 전으로 되돌렸어요" : "⚠ " + j.error;
+}
+
+// 🔊 효과음 — 평소엔 모션에 맞춰 자동. "직접 고치기"를 시작하면 plan.sfxManual(완성 영상 기준 초) 로 바꿔 하나씩 조절
+const SFX_NAMES = { whoosh: "휙 (전환)", swipe: "슥", pop: "톡", click: "딸깍", tick: "틱", ding: "띵 (정답)", coin: "띠링 (동전)", cash: "찰랑 (돈)", riser: "올라가는 소리", impact: "쿵" };
+const sfxName = (src) => (src.split("/").pop() || "").replace(/\.wav$/, "");
+function sfxManualStart() {
+  if (plan.sfxManual) return;
+  pushUndo();
+  plan.sfxManual = (talk?.audio?.sfx || []).map((x) => ({ name: sfxName(x.src), at: x.at, vol: x.vol }));
+}
+function drawSfx() {
+  if (!plan || !$("sfxList")) return;
+  if (!$("sfxNew").options.length) $("sfxNew").innerHTML = Object.entries(SFX_NAMES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  const man = plan.sfxManual;
+  const list = man || (talk?.audio?.sfx || []).map((x) => ({ name: sfxName(x.src), at: x.at, vol: x.vol }));
+  $("sfxMode").textContent = man ? `— 직접 고친 ${man.length}개 (모션을 바꿔도 자동으로 안 바뀌어요)` : `— 자동 ${list.length}개 (모션에 맞춰 붙음 · 고치면 직접 모드로)`;
+  $("sfxAutoBtn").style.display = man ? "" : "none";
+  const opts = (cur) => Object.entries(SFX_NAMES).map(([k, v]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${v}</option>`).join("");
+  $("sfxList").innerHTML = list.map((x, i) => `<div class="row" style="gap:4px;padding:3px 0;border-bottom:1px solid var(--line)">
+    <select onchange="sfxSet(${i},'name',this.value)">${opts(x.name)}</select>
+    <span class="nudge"><button onclick="sfxNudge(${i},-0.05)">−</button><input type="number" step="0.05" style="width:70px" value="${(+x.at).toFixed(2)}" onchange="sfxSet(${i},'at',+this.value)">초<button onclick="sfxNudge(${i},0.05)">+</button></span>
+    <span class="hint">크기</span><input type="range" min="0" max="1" step="0.05" value="${x.vol ?? 0.45}" style="width:80px" onchange="sfxSet(${i},'vol',+this.value)">
+    <button class="tiny" title="이 효과음 조금 앞부터 듣기" onclick="StudioPreview && StudioPreview.seek(Math.max(0, ${x.at} - 0.6))">▶</button>
+    <button class="tiny" onclick="sfxDel(${i})">✕</button></div>`).join("") || `<p class="hint">효과음이 없어요.</p>`;
+}
+function sfxSet(i, k, v) { sfxManualStart(); plan.sfxManual[i][k] = v; plan.sfxManual.sort((a, b) => a.at - b.at); drawSfx(); changed(150); }
+function sfxNudge(i, d) { sfxManualStart(); const x = plan.sfxManual[i]; x.at = Math.max(0, +(x.at + d).toFixed(2)); drawSfx(); changed(150); }
+function sfxDel(i) { sfxManualStart(); plan.sfxManual.splice(i, 1); drawSfx(); changed(150); }
+function addSfx() {
+  sfxManualStart();
+  const at = window.StudioPreview ? +StudioPreview.time().toFixed(2) : 0;
+  plan.sfxManual.push({ name: $("sfxNew").value, at, vol: 0.45 }); plan.sfxManual.sort((a, b) => a.at - b.at);
+  drawSfx(); changed(0);
+  $("saveState").textContent = `효과음 "${SFX_NAMES[$("sfxNew").value]}" 을(를) ${at}초에 넣었어요`;
+}
+function sfxAuto() { if (!confirm("직접 고친 효과음을 버리고 자동(모션에 맞춰)으로 되돌릴까요?")) return; pushUndo(); delete plan.sfxManual; drawSfx(); changed(0); }
+
+// ✍️ 예시 문장 그대로 쓰기 — 칸에 회색으로 보이는 "예: …"를 눌러서 채우고, 그다음 자유롭게 고치기
+// (모든 입력칸에 자동 적용 · 주소처럼 예시를 그대로 쓰면 안 되는 칸은 제외)
+(() => {
+  const pop = document.createElement("div");
+  pop.id = "exPop";
+  pop.style.display = "none";
+  document.body.appendChild(pop);
+  let target = null;
+  const SKIP = /주소|https?:/;
+  const examplesOf = (el) => {
+    const ph = el.getAttribute("placeholder") || "";
+    if (SKIP.test(ph)) return [];
+    const m = ph.match(/(\(?)예\s*[:)]\s*([\s\S]+)$/);
+    if (!m) return [];
+    let body = m[2].trim();
+    if (m[1] === "(") body = body.replace(/\)\s*$/, "");
+    const whole = body.replace(/\s+\/\s+/g, " / ");
+    let parts = body.split(/\s+\/\s+|\n/).map((x) => x.trim()).filter(Boolean);
+    if (m[1] === "(" && parts.length === 1) parts = body.split(/\s*,\s*/).filter(Boolean);   // (예: A, B, C) 는 하나씩
+    const list = parts.length > 1 ? [...(body.includes("\n") ? [body] : []), ...parts] : [whole];
+    return [...new Set(list)].slice(0, 6);
+  };
+  // 칸 바로 아래에 끼워 넣음 (떠 있지 않아서 아래 칸을 가리지 않음)
+  const place = () => { if (target && pop.previousElementSibling !== target) target.insertAdjacentElement("afterend", pop); };
+  const hide = () => { pop.style.display = "none"; target = null; };
+  const show = (el) => {
+    const ex = examplesOf(el);
+    if (!ex.length || el.value.trim()) return hide();
+    target = el;
+    pop.innerHTML = `<span class="exlab">예시 그대로 쓰기</span>` + ex.map((x, i) => `<button type="button" data-i="${i}" title="눌러서 칸에 넣고, 그다음 고쳐 쓰세요">${esc(x).replace(/\n/g, " ↵ ")}</button>`).join("");
+    pop._ex = ex;
+    pop.style.display = "flex";
+    place();
+  };
+  // 버튼을 눌러도 칸에서 포커스가 빠지지 않게
+  pop.addEventListener("mousedown", (e) => e.preventDefault());
+  pop.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-i]"); if (!b || !target) return;
+    const el = target, v = pop._ex[+b.dataset.i];
+    el.value = v;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    hide();
+    el.focus();
+    try { el.setSelectionRange(v.length, v.length); } catch {}   // 커서를 끝에 — 바로 이어서 고치기
+  });
+  document.addEventListener("focusin", (e) => {
+    const el = e.target;
+    if (el.matches && el.matches("input:not([type]), input[type=text], input[type=search], textarea")) show(el); else if (!pop.contains(el)) hide();
+  });
+  document.addEventListener("input", (e) => { if (e.target === target && target.value.trim()) hide(); else if (e.target.matches?.("input, textarea") && !e.target.value.trim() && document.activeElement === e.target) show(e.target); });
+  document.addEventListener("focusout", (e) => { if (e.target === target) setTimeout(() => { if (document.activeElement !== target) hide(); }, 120); });
+})();
+
+// 🔎 단계별 레퍼런스 리서치 — 그 단계의 항목만 골라서 찾고(보관함 리서치와 같은 기능), 찾은 것·기본 선택지를 그 자리에서 적용
+const RB = {};
+const RB_EX = { 기획: "결론부터 말하는 정보형 / 경험담으로 끌고 가는 스토리", 컷: "토스처럼 깔끔하고 빠른 컷", 자료스타일: "앱 화면을 폰 틀에 넣어 보여 주기",
+  자막: "애플처럼 미니멀한 자막", 모션: "숫자가 착착 올라가는 그래픽", 전환: "단락마다 부드럽게 다가가는 줌", 디자인: "흰 배경 + 형광 노랑 포인트",
+  효과: "따뜻한 필름 느낌", 효과음: "돈 이야기에 동전 소리", 음악: "잔잔한 로파이 피아노" };
+(() => {   // ① 기획 화면 맨 아래에 기획·컷·자료스타일 상자
+  const p2 = document.getElementById("p2");
+  if (p2 && !document.getElementById("rbPlan")) p2.insertAdjacentHTML("beforeend", '<div class="card" style="grid-column:1/-1"><div class="rbox" id="rbPlan" data-axes="기획,컷,자료스타일" data-title="기획 레퍼런스 리서치 — 이야기 순서·컷·자료 보여 주기"></div></div>');
+})();
+function drawRBoxes() {
+  if (!AXES) return;
+  document.querySelectorAll(".rbox").forEach((box) => {
+    const id = box.id, list = box.dataset.axes.split(",").filter((a) => AXES[a]);
+    if (!list.length) return;
+    const ax = list.includes(RB[id]) ? RB[id] : list[0]; RB[id] = ax;
+    const a = AXES[ax], q = $(id + "_q")?.value || "";
+    const opts = Object.entries(a.options).filter(([, o]) => !o.hidden).sort(([, x], [, y]) => (y.mine ? 1 : 0) - (x.mine ? 1 : 0));
+    box.innerHTML = `<div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">🔎 ${esc(box.dataset.title)}</h3><span class="hint">찾은 건 보관함에도 쌓여요</span></div>
+      <div class="row rtabs">${list.map((k) => `<button class="tiny ${k === ax ? "main" : ""}" onclick="RB['${id}']='${k}';drawRBoxes()">${AXES[k].icon} ${k}${APPLIED[k] ? " ✓" : ""}</button>`).join("")}</div>
+      <div class="hint">${esc(a.desc || "")}</div>
+      <div class="row"><input id="${id}_q" value="${esc(q)}" placeholder="원하는 느낌 (예: ${esc(RB_EX[ax] || "…")})" style="flex:1;min-width:220px"><button class="main" onclick="researchIn('${id}')">🔎 레퍼런스 찾기</button></div>
+      <span class="hint" id="${id}_msg"></span>
+      <div class="rlist">${opts.map(([k, o]) => {
+        const on = APPLIED[ax] === k;
+        const ref = (o.ref || []).find((r) => r.u);
+        return `<div class="ropt ${on ? "on" : ""} ${o.mine ? "mine" : ""}"><b>${o.mine ? "🔎 " : ""}${esc(o.name)}</b><span class="hint">${esc(o.desc || "")}</span>
+          ${ref ? `<a class="hint" href="${ref.u}" target="_blank" rel="noopener">📎 ${esc(ref.t)}</a>` : ""}
+          ${o.audio ? `<audio src="${o.audio}" controls preload="none" style="width:100%;height:30px"></audio>` : ""}
+          <button class="tiny ${on ? "" : "main"}" onclick="applyAxis('${ax}','${k}')">${on ? "✓ 적용됨 (다시 적용)" : o.chat ? "Claude에게 요청" : "적용"}</button></div>`;
+      }).join("")}</div>`;
+  });
+}
+async function researchIn(id) {
+  const ax = RB[id], q = ($(id + "_q").value || "").trim();
+  const r = await fetch("/api/axes/research", { method: "POST", body: JSON.stringify({ axis: ax, query: q, project: P || "" }) });
+  const j = await r.json();
+  $(id + "_msg").textContent = r.ok ? `[${ax}] 레퍼런스를 찾는 중이에요 (몇 분). 오른쪽 채팅에서 과정이 보여요 — 끝나면 여기 🔎 카드로 생겨요.` : "⚠ " + (j.error || "실패");
+  if (r.ok) pollChat();
+}
+
+// 🔄 프로젝트 바꾸기·새로 만들기 = 지금 것 임시저장 → 화면을 통째로 다시 열기 (이전 프로젝트 칸·미리보기가 남지 않게)
+async function switchProject(name, toTab) {
+  if (P && name !== P) await saveDraft(true);
+  store.set("proj", name || "");
+  location.href = `/?proj=${enc(name || "")}&tab=${toTab ?? tab ?? 0}`;
+}
+// 💾 임시저장 — 적어 둔 칸을 프로젝트 폴더의 임시저장.json 에. 다시 열면 그 칸들에 돌려놓음
+const DRAFT_SKIP = /^(newTitle|vfile|skFile|axQ|chatIn)$/;
+function draftFields() {
+  return [...document.querySelectorAll(".page input[id]:not([type]), .page input[id][type=text], .page input[id][type=search], .page input[id][type=number], .page textarea[id]")]
+    .filter((el) => !DRAFT_SKIP.test(el.id));
+}
+async function saveDraft(quiet) {
+  if (!P) { if (!quiet) alert("저장할 프로젝트가 없어요. 맨 위에서 프로젝트를 고르거나 새로 만들어 주세요."); return; }
+  const fields = {};
+  for (const el of draftFields()) if (el.value && el.value.trim() && el.value !== el.defaultValue) fields[el.id] = el.value;
+  const moods = [...document.querySelectorAll("#ivMoods .mood.on")].map((b) => b.textContent);
+  const r = await api("draft", { method: "POST", body: JSON.stringify({ at: new Date().toISOString(), tab, fields, moods }) });
+  const b = $("draftBtn");
+  if (r.ok && b) { b.textContent = "✓ 저장됨 " + new Date().toLocaleTimeString().replace(/:\d\d$/, ""); setTimeout(() => (b.textContent = "💾 임시저장"), 2500); }
+  if (!r.ok && !quiet) alert("임시저장 실패");
+}
+let DRAFT = null;
+async function loadDraft() {
+  if (!P) return;
+  try { DRAFT = await (await api("draft")).json(); } catch { DRAFT = null; }
+  applyDraft();
+}
+// 서버 값으로 칸이 채워진 뒤에 돌려놓음: 빈 칸은 임시저장 글로, 대본처럼 이미 차 있는 칸은 한 번만 덮어씀 (그 뒤 고친 건 안 건드림)
+const DRAFT_DONE = new Set();
+function applyDraft() {
+  if (!DRAFT || !DRAFT.fields) return;
+  for (const [id, v] of Object.entries(DRAFT.fields)) {
+    const el = $(id); if (!el || document.activeElement === el || el.value === v) continue;
+    if (!el.closest(".page.on")) continue;   // 지금 보이는 단계의 칸만 (안 열린 단계는 열 때 채움)
+    if (el.value.trim() && DRAFT_DONE.has(id)) continue;
+    el.value = v; DRAFT_DONE.add(id);
+  }
+  if (DRAFT.moods?.length && $("ivMoods")?.closest(".page.on") && !DRAFT_DONE.has("_moods")) {
+    document.querySelectorAll("#ivMoods .mood").forEach((b) => { if (DRAFT.moods.includes(b.textContent)) b.classList.add("on"); });
+    DRAFT_DONE.add("_moods");
+  }
+}
+
+// ✨ Google Flow 생성 대기열 — 버튼을 누른 것만 만들어요 (ego 브라우저 + 내 Google 로그인, 내 Flow 크레딧)
+const FQ_ST = { wait: "⏳ 대기", running: "🎨 만드는 중", done: "✓ 완료", fail: "⚠ 실패", noCredit: "💳 크레딧 부족", needLogin: "🔐 로그인 필요" };
+const pfile = (f) => `/api/p/${enc(P)}/file/` + f.split("/").map(enc).join("/");
+function drawFlowRef() {
+  const sel = $("flowRef"); if (!sel) return;
+  const keep = sel.value;
+  sel.innerHTML = `<option value="">참고 이미지 없음</option>` + (MAT.items || []).filter((x) => /\.(png|jpe?g|webp)$/i.test(x.file)).map((x) => `<option value="${esc(x.file)}">${esc(x.file.replace("자료/", ""))}</option>`).join("");
+  sel.value = keep;
+}
+async function flowAdd(items, what) {
+  if (!P) return alert("먼저 위에서 프로젝트를 골라 주세요.");
+  const n = items.reduce((a, x) => a + (+x.n || 1), 0), vids = items.filter((x) => x.kind === "video").length;
+  if (!confirm(`Google Flow에서 ${what || ""}${n}개를 만들어요.\n· 내 Flow 구독 크레딧이 쓰여요${vids ? " (영상은 이미지보다 많이 들어요)" : ""}\n· ego 브라우저가 Flow를 열어 만들고, 다 되면 📎 자료로 가져와요\n· 로그인·인증·크레딧 부족이면 멈추고 알려 줘요\n진행할까요?`)) return;
+  const r = await api("flow", { method: "POST", body: JSON.stringify({ items }) });
+  const j = await r.json();
+  const msg = r.ok ? (j.started ? "✨ Flow에서 만드는 중이에요 — 오른쪽 채팅에서 과정이 보여요." : "✨ 대기열에 넣었어요 — 지금 Claude 작업이 끝나면 바로 이어서 만들어요.") : "⚠ " + (j.error || "실패");
+  for (const id of ["matMsg", "flowMsg5"]) if ($(id)) $(id).textContent = msg;
+  if (r.ok) { pollChat(); loadFlowQ(); }
+}
+function flowAddFree() {
+  const prompt = $("flowPrompt").value.trim(); if (!prompt) return $("flowPrompt").focus();
+  flowAdd([{ kind: $("flowKind").value, prompt, n: +$("flowN").value, ref: $("flowRef").value || null }]).then(() => {});
+}
+function flowFromRow(id, kind) {
+  const r = (MAT.plan || []).find((x) => x.id === id); if (!r?.prompt) return;
+  flowAdd([{ kind, prompt: r.prompt, rowId: id }], `${id}번 자료 — `);
+}
+function flowFromPlan() {
+  const ids = [...document.querySelectorAll(".mpick:checked")].map((c) => +c.value);
+  const rows = (MAT.plan || []).filter((r) => ids.includes(r.id) && r.prompt && !r.file);
+  if (!rows.length) return alert("체크한 것 중에 Flow로 만들 'AI 생성' 행이 없어요.\n(자료 계획에서 방법이 🎨 AI 생성이고 아직 파일이 없는 행을 체크해 주세요)");
+  flowAdd(rows.map((r) => ({ kind: r.genKind === "video" ? "video" : "image", prompt: r.prompt, rowId: r.id })), `자료 ${rows.map((r) => r.id).join("·")}번 — `);
+}
+// ③ 편집에서 다시 만들기
+function flowRedo(file, how) {
+  const it = (MAT.items || []).find((x) => x.file === file); if (!it) return;
+  let prompt = it.prompt || "";
+  if (how === "edit") { const np = window.prompt("프롬프트를 고쳐 주세요", prompt); if (!np || !np.trim()) return; prompt = np.trim(); }
+  if (!prompt) return alert("이 자료엔 저장된 프롬프트가 없어요 — '프롬프트 고쳐서'로 적어 주세요.");
+  const isVid = /\.(mp4|mov|webm)$/i.test(file);
+  if (how === "video") return flowAdd([{ kind: "video", prompt: prompt + " — subtle slow camera push-in, natural motion", ref: file, replaces: file }], "이 이미지를 영상으로 — ");
+  if (how === "similar") return flowAdd([{ kind: isVid ? "video" : "image", prompt, n: 3 }], "비슷한 버전 — ");
+  flowAdd([{ kind: isVid ? "video" : "image", prompt, replaces: file }], how === "edit" ? "고친 프롬프트로 — " : "다시 — ");
+}
+let flowTimer = null;
+async function loadFlowQ() {
+  if (!P) return;
+  let q; try { q = await (await api("flow")).json(); } catch { return; }
+  const items = (q.items || []).slice(-12).reverse();
+  const html = !items.length ? "" : `<div class="flowq"><span class="hint">Flow 대기열${q.engineBusy ? " · Claude 작업 중" : ""}</span>` + items.map((x) => `<div class="fq"><b>${x.id}</b><span>${x.kind === "video" ? "🎬" : "🖼"}${x.n > 1 ? "×" + x.n : ""}</span><span>${FQ_ST[x.status] || x.status}</span>
+      <span class="p" title="${esc(x.prompt)}">${esc(x.prompt)}${x.error ? " — " + esc(x.error) : ""}</span>
+      ${(x.files || []).slice(0, 1).map((f) => `<a class="hint" href="${pfile(f)}" target="_blank">열기</a>`).join("")}
+      ${["needLogin", "noCredit", "fail"].includes(x.status) ? `<button class="tiny" onclick="flowRetry(${x.id})">▶ 다시 시작</button>` : ""}
+      ${["wait", "fail", "noCredit", "needLogin"].includes(x.status) ? `<button class="tiny" onclick="flowCancel(${x.id})">✕</button>` : ""}</div>`).join("") + `</div>`;
+  for (const id of ["flowQ", "flowQ5"]) if ($(id)) $(id).innerHTML = html + (id === "flowQ5" ? `<span class="hint" id="flowMsg5"></span>` : "");
+  // ③ 편집: Flow로 만든 자료 카드
+  const made = (MAT.items || []).filter((x) => x.kind === "flow");
+  if ($("flowEditCard")) {
+    $("flowEditCard").style.display = made.length || items.length ? "" : "none";
+    $("flowEditList").innerHTML = made.map((x) => {
+      const vid = /\.(mp4|mov|webm)$/i.test(x.file);
+      return `<div class="fi">${vid ? `<video src="${pfile(x.file)}" muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause()"></video>` : `<img loading="lazy" src="${pfile(x.file)}">`}
+        <span class="hint" title="${esc(x.prompt || "")}">${esc(x.file.replace("자료/", ""))}</span>
+        <div class="row"><button class="tiny" onclick="flowRedo('${esc(x.file)}','again')">🔁 다시 생성</button><button class="tiny" onclick="flowRedo('${esc(x.file)}','similar')">🎲 비슷한 3개</button>
+        ${vid ? "" : `<button class="tiny" onclick="flowRedo('${esc(x.file)}','video')">🎬 영상으로</button>`}<button class="tiny" onclick="flowRedo('${esc(x.file)}','edit')">✏ 프롬프트 고쳐서</button></div></div>`;
+    }).join("");
+  }
+  clearTimeout(flowTimer);
+  if (items.some((x) => x.status === "wait" || x.status === "running")) flowTimer = setTimeout(async () => { await loadMaterials(); }, 6000);
+}
+async function flowRetry(id) { await api("flow/retry", { method: "POST", body: JSON.stringify({ id }) }); pollChat(); loadFlowQ(); }
+async function flowCancel(id) { await api("flow/cancel", { method: "POST", body: JSON.stringify({ id }) }); loadFlowQ(); }
 init();
 </script>
 </body>

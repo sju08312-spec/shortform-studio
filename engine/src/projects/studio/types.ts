@@ -7,7 +7,11 @@ export type Trans = "cut" | "fade" | "white" | "black" | "zoom" | "blur" | "slid
 export type SubFx = "none" | "pop" | "rise" | "drop" | "typing" | "bounce" | "grow" | "blurIn";
 export type FontKey =
   | "NotoSansKR" | "BlackHanSans" | "Jua" | "DoHyeon" | "NanumMyeongjo" | "Gaegu"
-  | "NanumPenScript" | "GowunDodum" | "Sunflower" | "SongMyung";
+  | "NanumPenScript" | "GowunDodum" | "Sunflower" | "SongMyung"
+  // 2026-11-30 세련된 글꼴 (구글 폰트, 상업적 무료 OFL)
+  | "IBMPlexSansKR" | "GothicA1" | "Hahmlet" | "GowunBatang" | "NotoSerifKR" | "GasoekOne" | "BagelFatOne" | "Orbit"
+  // 내려받은 글꼴 (숏폼스튜디오/글꼴 → 프로젝트 fonts/)
+  | "Pretendard" | "SUIT" | "WantedSans";
 
 export type Cut = {
   id: string;

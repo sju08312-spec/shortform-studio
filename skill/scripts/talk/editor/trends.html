@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>요즘 터지는 릴스 TOP10</title>
+<title>요즘 터지는 릴스 TOP50</title>
 <style>
 :root{--bg:#F6F5F2;--panel:#fff;--ink:#1b1b1b;--mute:#777;--line:#e6e3dc;--acc:#FFD43B;--hot:#FF5A36}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--panel:#1f1f1f;--ink:#eee;--mute:#9a9a9a;--line:#333}}
@@ -41,8 +41,9 @@ ol.flow{margin:0;padding-left:18px}
 </head>
 <body>
 <header>
-  <h1>🔥 요즘 터지는 정보형·스토리텔링형 릴스 TOP10</h1>
+  <h1>🔥 요즘 터지는 정보형·스토리텔링형 릴스 TOP50</h1>
   <span class="hint" id="updated"></span>
+  <span class="badge" id="crit"></span>
   <div class="filters" id="filters"><button class="on" data-f="all">전체</button><button data-f="정보형">정보형</button><button data-f="스토리텔링형">스토리텔링형</button></div>
   <span style="flex:1"></span>
   <a href="/"><button>← 숏폼 편집기로</button></a>
@@ -61,7 +62,7 @@ ol.flow{margin:0;padding-left:18px}
 <script>
 const AXN = ["기획", "컷", "자막", "모션", "디자인", "효과음", "음악"];
 const AXI = { 기획: "🧭", 컷: "✂️", 자막: "💬", 모션: "✨", 디자인: "🎨", 효과음: "🔊", 음악: "🎵" };
-let DATA = { items: [] }, AXES = {}, FILTER = "all", CUR = null;
+let DATA = { items: [] }, AXES = {}, FILTER = "all", CUR = null, CRIT = {};
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = (n) => n >= 10000 ? (n / 10000).toFixed(n >= 100000 ? 0 : 1) + "만" : (n ?? 0).toLocaleString();
@@ -69,12 +70,19 @@ const fmt = (n) => n >= 10000 ? (n / 10000).toFixed(n >= 100000 ? 0 : 1) + "만"
 async function init() {
   [DATA, AXES] = await Promise.all([fetch("/api/trends").then((r) => r.json()), fetch("/api/axes").then((r) => r.json())]);
   $("updated").textContent = DATA.updated ? `조사일 ${DATA.updated} · ${DATA.method || ""}` : "";
+  // 기준: 최근 3개월 · 조회 1만+ · 좋아요 100+ (trends.json 의 criteria 로 바꿀 수 있음), 최대 50개
+  CRIT = { days: 90, minViews: 10000, minLikes: 100, max: 50, ...(DATA.criteria || {}) };
+  $("crit").textContent = `기준: 최근 ${Math.round(CRIT.days / 30)}개월 · 조회 ${fmt(CRIT.minViews)}+ · 좋아요 ${CRIT.minLikes}+ · 최대 ${CRIT.max}개`;
   document.querySelectorAll("#filters button").forEach((b) => (b.onclick = () => { FILTER = b.dataset.f; document.querySelectorAll("#filters button").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
   draw();
 }
 function optName(ax, key) { return AXES[ax]?.options?.[key]?.name || key; }
 function draw() {
-  const items = DATA.items.filter((x) => FILTER === "all" || x.type === FILTER);
+  const since = new Date(Date.now() - CRIT.days * 864e5).toISOString().slice(0, 10);
+  const pass = (x) => (x.views ?? 0) >= CRIT.minViews && (x.likes ?? 0) >= CRIT.minLikes && (!x.date || x.date >= since);
+  const ok = DATA.items.filter(pass), out = DATA.items.length - ok.length;
+  const items = ok.filter((x) => FILTER === "all" || x.type === FILTER).slice(0, CRIT.max);
+  $("crit").textContent += ` · 지금 ${ok.length}개` + (out ? ` (기준 밖 ${out}개 숨김)` : "") + (ok.length < CRIT.max ? " — 더 모으는 중" : "");
   if (!items.length) { $("list").innerHTML = `<div class="empty"><b>아직 조사 결과가 없어요.</b><br><span class="hint">Claude가 인스타그램에서 정보형·스토리텔링형 릴스를 모아 분석하면 여기에 채워져요.</span></div>`; return; }
   $("list").innerHTML = items.map((x) => `
   <article class="reel">

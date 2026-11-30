@@ -13,8 +13,8 @@
 
 ## 처음 설치
 1. 이 저장소를 받기
-   - GitHub Desktop: *Clone repository* → 이 저장소
-   - 또는 PowerShell: `git clone https://github.com/<소유자>/shortform-studio.git`
+   - GitHub Desktop: *Clone repository* → URL 에 `sju08312-spec/shortform-studio`
+   - 또는 PowerShell: `git clone https://github.com/sju08312-spec/shortform-studio.git`
 2. 받은 폴더에서 **`설치.bat`** 더블클릭 → 안내대로 (처음엔 10~20분)
    - 데이터 폴더를 물어보면 그냥 Enter (기본: `문서\숏폼스튜디오`)
 3. 끝에 "로그인이 필요해요"가 나오면 **`로그인.bat`** 더블클릭 → `/login` → 자기 Claude 구독으로 로그인

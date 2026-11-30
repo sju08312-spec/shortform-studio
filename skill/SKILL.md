@@ -96,7 +96,12 @@ edit.json 하나에 컷·자막·소리를 적고, Remotion으로 렌더해 영�
 ## 토킹헤드 모드 + 6단계 앱 (내가 말하는 영상 / 아바타 영상) — 2026-11-27 추가
 
 말하는 사람이 나오는 영상(촬영본·HeyGen 아바타)은 아래 "내 영상 편집 모드" 대신 이 모드를 쓴다. 스크립트는 `scripts/talk/`, 엔진은 Remotion `talk` 컴포지션.
-앱: `node scripts/talk/editor/server.mjs` → http://localhost:5178 (🏠 홈 · 1 기획 · 2 렌더링 · 3 AI 자체편집 · 4 직접편집 · 5 마무리 · 보관함. 아바타는 위 단계에 없고, 홈의 "🧑 아바타로 만들기 (선택)"을 눌렀을 때만 열림).
+앱: `node scripts/talk/editor/server.mjs` → http://localhost:5178
+**2026-11-30 5단계로 개편**: ① 기획(p2, 처음 화면 · 새 프로젝트 · 인터뷰 · 추천 · 자료 · 다 맡기기) → ② 촬영·소스(p0, 영상 넣기·분석 · 📋 촬영 가이드 `촬영가이드.md` · 아바타는 버튼으로 p3/p1) → ③ 편집(p5, 🤖 AI 초안 · 미리보기·디자인 · 🖤 편집기 · 대본 자동 편집 p4) → ④ 점검(p8, 터지는 영상 체크 `/api/p/<p>/check` 9항목 + 🧑‍⚖️ 종합 점검 `점검.md`) → ⑤ 완성(p6, 렌더 · 커버 · 위키) + 📚 보관함(p7). 단계마다 맨 아래 💬 내 의견 / 다음 단계 →.
+**📏 내 편집 규칙 (항상 적용, 2026-11-30)**: `위키/규칙/편집규칙.json` (+ 편집규칙.md, 스킬 `my-shortform-rules`) · `talk/rules.py [--off id|--on id]` — 끄기는 사용자가 말할 때만. build_talk.py 가 code 규칙을 지킴: 머뭇거림·반복(앞뒤가 쉼으로 떨어진 0.7초 이하 소리 덩어리만) 제거, 줌 1.10↔1.25, 브랜드 자막(형광 노랑 #EEFF41·검정, Pretendard, capStyle `emblock` = 강조어만 색 블록), 3초 넘는 화면은 소리 이어 둔 채(`cont`/`contNext`) 확대만 바꿈. 테마 순서: 기본 → 레시피 → 규칙 → 프로젝트 themeOverride(이게 이김). 앱 채팅·AI 초안·추천·다 맡기기에 규칙이 들어가고, 점검은 훅 2초·CTA 를 규칙 기준으로 봄. 보관함 맨 위 📏 카드에서 보기·끄기·내 규칙 추가.
+**렌더 디스크 정리**: render_talk.py 는 필요한 파일만 하드링크한 `.render_public` 을 public 으로 쓰고, 끝나면 자기가 만든 `%TEMP%/remotion-*` 를 지움 (예전엔 렌더마다 프로젝트 전체를 복사해 C: 가 찼음).
+**맨 위 ＋ 새로 만들기**: 제목만 적으면 `날짜_제목` 프로젝트(같은 날 같은 제목이면 -2) → ① 기획으로.
+**컷은 소리 기준 (2026-11-30)**: 받아쓰기 단어 시각은 쉼이 단어에 묻혀 부정확 → build_talk.py 가 원본 소리 크기(10ms, `_speech.npz` 캐시)로 말/쉼을 찾아 구간 시작·끝을 실제 말 시작·끝(여유 앞 0.08 · 뒤 0.14초)에 붙이고, 0.45초 넘는 쉼만 잘라 냄. 근처에 쉼이 없으면 음절 사이 가장 조용한 순간에서 자름. 예전 방식은 plan.json `"cutBy": "words"`.
 🏠 홈(앱 첫 화면) = 영상 넣기 → prep_talk.py(편집용 변환·받아쓰기·plan 뼈대) → 앱 안 Claude가 **내용 분석** → 프로젝트의 `분석.md` + **추천 레퍼런스 3개 `추천.json`** (후보 `_레퍼런스후보.json` = TOP10 릴스·레시피·7축·내 레퍼런스에서만 고름 → 홈 카드의 "적용"은 apply-pack/recipe/axis, "적용 취소"는 plan.json.bak 복원). 영상 생성·렌더·업로드는 안 함. 앱 안 Claude는 처음 한 번 `/login` 필요. 보관함의 🧩 스킬 = 데이터 폴더의 상위 폴더·`<데이터 폴더>/스킬/`의 .skill 파일 목록(내용·실행 코드 수 표시) → 설치(`talk/skill_tool.py`, ~/.claude/skills) · 제거(휴지통으로, shortform-studio·ego-browser·synced 는 보호) · "이 스킬로 해줘"(채팅 입력칸에만 적음). 프로젝트 "지우기" = `숏폼스튜디오/휴지통/<이름>__지운시각…` 으로 옮기기(되살리기 가능).
 직접편집(4단계) = **실시간 미리보기**(Remotion Player, 렌더 없이 재생) + **자막 디자인 패널**(프리셋 12종·하이라이트 방식·글꼴·글자/강조/테두리/박스 글자색·위치·크기 → `plan.themeOverride`) + **컷 편집**(썸네일·끌어서 순서·시작/끝 ±0.1초·빼기·재생 중 컷 표시) + 되돌리기(Ctrl+Z). 고치면 자동 저장 → `POST /api/p/<p>/build` 가 build_talk.py 를 돌려 talk.json 을 돌려줌(0.3초 안팎).
 미리보기 파일은 `editor/preview.js` — `workflowB_remotion/src/projects/talk/*` 이나 `src/preview/entry.tsx` 를 고치면 workflowB_remotion 에서 `npm run preview:build` 로 다시 만든다 (안 하면 미리보기와 실제 렌더가 달라짐).
@@ -113,6 +118,33 @@ edit.json 하나에 컷·자막·소리를 적고, Remotion으로 렌더해 영�
 **대본이 있는 영상(아바타 등)**: 프로젝트 `script.md`(모션 표시 문법은 script_to_plan.py 맨 위) → 영상 → `prep_talk.py <영상> x --dir <폴더>` → `script_to_plan.py <폴더>` → build → render. 대본도 위 구조로 쓴다.
 **아바타**: `캐릭터보관함/<이름>/avatar.json` {avatar_id, voice_id, engine}. `avatar_render.py <폴더> --avatar <이름>` 은 비용 안내만, `--yes` 는 사용자 확인 후에만(HeyGen 크레딧). 키: 환경변수 HEYGEN_API_KEY.
 **효과음**: `숏폼스튜디오/소리/synth/*.wav` (make_sfx.py 합성, 저작권 없음). 모션 종류별 자동 배치.
+
+**다른 스킬 효과 자동 제안 (2026-11-30)**: 기획·편집안·훅·모션 얘기가 나오면 설치된 스킬(~/.claude/skills)과 스튜디오 기본 모션에서 어울리는 효과를 1~3개 **먼저 제안**한다(이름을 몰라도 됨). 사용자가 고르기 전엔 적용하지 않는다. 앱 채팅은 시작할 때 스킬 목록·대표 효과를 받는다(server.mjs `skillCatalogText`). 사용자용 예시 페이지 = 앱 `/skill/<폴더>`.
+- 적용: 그 스킬 방법대로 장면 길이의 1080x1920 클립/이미지를 `프로젝트/fx/` 에 만들고 → 아래 media 로 넣기 → build. 렌더가 길거나 패키지 설치·유료 생성이 필요하면 먼저 묻는다.
+
+**📎 자료 넣기 · 🤖 다 맡기기 (2026-11-30)** — 앱 1단계 기획 화면
+- 기획 화면 순서: 🤖 다 맡기기 바(추천까지 / 편집안 적용까지 / 미리보기까지, `plan.맡기기전.json` 백업 → "↩ 맡기기 전으로") → 🎤 인터뷰(`인터뷰.json`: value·appeal·target·mood·cta·refs) → ✨ 추천(`기획추천.md`) → 📎 자료 → ⚙️ 옵션(새 주제·대본).
+- 자료 파일: `프로젝트/자료/` + `자료/목록.json`(file·kind·src·credit), 계획: `자료계획.json` 행 = {id, at, t, say, need, how, url, prompt, query, show, frame, marks, why, status(todo|ready|applied), file}.
+- how 7가지: upload(내 파일) · capture(공개 웹 → `talk/capture_web.py <폴더> <주소> [--view phone|desktop] [--long]`, 크롬 개발자 도구로 찍음) · ego(로그인 화면, 사용자가 버튼을 눌렀을 때만 ego 브라우저로 찍기만) · video(남의 영상은 내려받지 않음 → 정지 화면 ego 캡처 또는 사용자 화면 녹화) · make(코드로 표·도식) · gen(GPT·Gemini 웹용 프롬프트 → 사용자가 만들어 올림) · stock(Pexels·Pixabay 검색어) · skill.
+- media 비트: `{"type":"media","at":"말한 단어","dur":초,"file":"자료/x.png","mode":"top|pip|full","frame":"phone|browser","scroll":true,"zoom":[1,1.08],"focus":[x,y],"marks":[{"kind":"circle|box|underline|highlight|arrow","x","y","w","h","at"}],"credit":"출처","vol":0}`. `pip` = 자료 가득 + 얼굴 오른쪽 동그라미(theme.pipScale·pipY), `top` = 위쪽 칸(영상이 아래로 내려감), `full` = 화면 통째로.
+- 자료 출처 원칙: 내 자료 → 공식·공공기관·언론·공식 통계 → 직접 만든 표. 위키·블로그·커뮤니티 금지. 인터뷰 ⑦ = 직접 가진 자료(own).
+
+**✨ 세련된 디자인 (2026-11-30)** — 직접편집 🎨 자막 디자인의 "세련된 스타일" 6종(모던 미니멀·마커 하이라이트·브랜드 블루·에디토리얼 명조·임팩트 제목·아웃라인 채우기)
+- themeOverride: `capLook:"clean"`(테두리 없는 그림자 자막, 단어별 흐림→선명) · `motion:"clean"`(훅·키워드를 TitleText 로) · `titleFx: blur|marker|sweep|outline|mask|zoom` · `punchFont` · `capFont` · `capWeight`.
+- 글꼴 추가(구글, OFL): IBMPlexSansKR · GothicA1 · Hahmlet · GowunBatang · NotoSerifKR · GasoekOne · BagelFatOne · Orbit (`engine/src/projects/studio/fonts.ts`).
+- 내려받은 글꼴(OFL, 공식 GitHub): Pretendard · SUIT · WantedSans (600·700·800) → `숏폼스튜디오/글꼴/` 에 원본+라이선스. 쓰면 build_talk.py 가 `프로젝트/fonts/` 로 복사, 엔진은 FontFace+delayRender 로 불러옴 (없으면 Noto Sans KR 로 대체).
+- 큰 제목 비트 `{"type":"title","at","dur","text":"줄\n*강조*","sub","fx","dim"}` — 엔진 `talk/Type.tsx`(video-shotcraft 타이포 수법: 같은 진행값으로 위치·흐림·투명도, expo-out, 마커 밑줄, 그라데이션 스윕).
+- 엔진을 고치면 engine 에서 `npm run preview:build` (미리보기 = 실제 렌더 맞추기).
+
+**📖 나만의 위키 · 피드백 스킬 (2026-11-30)** — `숏폼스튜디오/위키` (git — 원하면 각자 비공개 GitHub 저장소를 remote 로 연결)
+- `talk/wiki_sync.py`: 영상은 **마무리에서 사용자가 고른 것만**(`위키/영상목록.json`, `--save-project 이름 --parts all|summary,interview,plan,design,motion,materials,refs,feedback,thumb` / `--remove-project`). 자동으로 아무거나 넣지 않는다. 바뀐 게 있을 때만 커밋·푸시.
+- 피드백: `--feedback "내용" --project 이름 --tag 디자인|자막|모션|기획|자료|음악|앱` → `위키/피드백/피드백.md` + 스킬 `~/.claude/skills/my-shortform-feedback` 재생성. 앱 채팅에는 최근 피드백 30줄이 매번 들어간다.
+- 앱: 보관함 맨 위 📖 내 위키(평소 접힘, 검색·문서 보기·피드백 남기기) · 마무리의 "📖 이 영상, 위키에 남길까요?"(전 과정 / 고른 것만 / 빼기).
+- 편집 스타일(레시피)은 앱에서 없앰 → 위키 `디자인/편집스타일.md` 에만 보관. 추천 후보에서도 뺌.
+
+**🖤 편집점 편집기 (직접편집 맨 위)**: selfish-shortform-edit 의 검은 타임라인 편집기를 연결. `talk/to_shortform_editor.py <폴더> [--refresh]` 가 talk.json → `<프로젝트>/편집기/video/main/`(media/cut.mp4 점프컷 · edit.json 자막·위 글자·카메라 줌·효과음 · Pretendard) 를 만들고, 앱이 `server.ts --project <프로젝트>/편집기 --port 4317~` 를 켬. 편집기 안 수정은 그 edit.json 에 저장되고, 「⬅ 편집기 수정 가져오기」= `talk/from_shortform_editor.py <폴더> [--off]` 가 `편집기/보낸편집안.json`(없으면 지금 talk.json 으로 다시 계산)과 비교해 plan.json `editorImport`(완성 기준 초: captions·beats·camera·sfx)에 저장 → build_talk.py 가 우선 사용 (안 바뀐 위 글자는 스튜디오 원래 모션 유지, 글자 바뀐 건 title 비트, 편집기 전용 요소는 건너뜀). 렌더는 편집기의 「렌더」(HyperFrames, 처음엔 npx 로 받음) → `편집기/renders/`. "다시 가져오기" = 스튜디오 편집안으로 새로 (기존 edit.json 은 edit.*.bak.json).
+
+**🧭 항목별로 고르기 (보관함)**: 선택지 = `library/axes.json` + `보관함/축추가.json`(🔎 리서치로 찾은 것, mine) − `보관함/축숨김.json`(✕). 탭마다 🔎 레퍼런스 리서치(`/api/axes/research`, 조회수 1만+·공식 출처만) · ⚡ 이 영상에 최적화(`/api/p/<p>/axis-optimize`, plan.json.bak 백업).
 
 ## 내 영상 편집 모드 (이미지 컷 위주, 예전 방식)
 
