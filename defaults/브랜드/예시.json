@@ -1,0 +1,10 @@
+{
+  "name": "예시 계정 (복사해서 내 계정 이름으로 바꿔 쓰세요)",
+  "persona": "누가, 어떤 말투로 말하는 계정인지 한두 줄. 예: 귀여운 걸 먼저 알려 주는 친구. 전문가 말투·과장 금지",
+  "voice": {"voice": "SunHi", "rate": "+5%"},
+  "style": {"preset": "tongtong", "accent": "#FFE14D"},
+  "label": {"text": "추천템", "color": "#FF9FC8", "textColor": "#4B3544"},
+  "colors": {"main": "#FF9FC8", "bg": "#FFF9F3", "text": "#4B3544"},
+  "footer": "",
+  "bgm": null
+}

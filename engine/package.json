@@ -1,0 +1,26 @@
+{
+  "name": "shortform-studio-engine",
+  "version": "1.0.0",
+  "description": "숏폼 스튜디오 렌더 엔진 (Remotion)",
+  "main": "index.js",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "preview:build": "esbuild src/preview/entry.tsx --bundle --format=iife --platform=browser --target=es2020 --jsx=automatic --minify --define:process.env.NODE_ENV=\\\"production\\\" --outfile=../skill/scripts/talk/editor/preview.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@remotion/cli": "^4.0.545",
+    "@remotion/google-fonts": "^4.0.545",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.31",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}

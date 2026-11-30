@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>요즘 터지는 릴스 TOP10</title>
+<style>
+:root{--bg:#F6F5F2;--panel:#fff;--ink:#1b1b1b;--mute:#777;--line:#e6e3dc;--acc:#FFD43B;--hot:#FF5A36}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--panel:#1f1f1f;--ink:#eee;--mute:#9a9a9a;--line:#333}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Pretendard","Noto Sans KR",system-ui,sans-serif}
+header{display:flex;gap:12px;align-items:center;padding:12px 18px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header h1{font-size:17px;margin:0}
+button,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#111;font-weight:700}
+button.hot{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}
+.hint{color:var(--mute);font-size:12.5px}
+.filters button.on{background:var(--ink);color:var(--panel)}
+main{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:18px}
+.reel{background:var(--panel);border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:340px 1fr;overflow:hidden}
+@media (max-width:900px){.reel{grid-template-columns:1fr}}
+.player{background:#000;position:relative;min-height:560px}
+.player iframe{width:100%;height:100%;min-height:600px;border:0;background:#fff}
+.player .frames{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.player .frames img{width:100%;aspect-ratio:9/16;object-fit:cover}
+.info{padding:16px 18px;display:grid;gap:10px;align-content:start}
+.rank{font-size:30px;font-weight:900;line-height:1}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--bg);margin-right:6px}
+.badge.t1{background:#FFE9A8;color:#5a4300}.badge.t2{background:#E3D7FF;color:#3a2380}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.stats b{font-size:16px}
+.axes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.ax{background:var(--bg);border-radius:10px;padding:9px 11px}
+.ax h4{margin:0 0 4px;font-size:13px}
+.ax .pick{font-size:11.5px;color:var(--mute);margin-top:4px}
+ol.flow{margin:0;padding-left:18px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:20}
+.modal.on{display:flex}
+.modal .box{background:var(--panel);border-radius:16px;padding:18px;width:min(520px,92vw);display:grid;gap:10px}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:30px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>🔥 요즘 터지는 정보형·스토리텔링형 릴스 TOP10</h1>
+  <span class="hint" id="updated"></span>
+  <div class="filters" id="filters"><button class="on" data-f="all">전체</button><button data-f="정보형">정보형</button><button data-f="스토리텔링형">스토리텔링형</button></div>
+  <span style="flex:1"></span>
+  <a href="/"><button>← 숏폼 편집기로</button></a>
+</header>
+<main id="list"></main>
+
+<div class="modal" id="modal"><div class="box">
+  <h3 style="margin:0" id="mTitle">바로 적용하기</h3>
+  <p class="hint" id="mDesc" style="margin:0"></p>
+  <label class="hint">어디에 적용할까요?</label>
+  <select id="mProj"></select>
+  <label class="hint"><input type="checkbox" id="mStruct" checked> 기획(이야기 구조)까지 따라 하기 — Claude가 컷 순서를 다시 짜요</label>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button onclick="closeM()">취소</button><button class="main" onclick="doApply()">적용하고 편집기 열기</button></div>
+</div></div>
+
+<script>
+const AXN = ["기획", "컷", "자막", "모션", "디자인", "효과음", "음악"];
+const AXI = { 기획: "🧭", 컷: "✂️", 자막: "💬", 모션: "✨", 디자인: "🎨", 효과음: "🔊", 음악: "🎵" };
+let DATA = { items: [] }, AXES = {}, FILTER = "all", CUR = null;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (n) => n >= 10000 ? (n / 10000).toFixed(n >= 100000 ? 0 : 1) + "만" : (n ?? 0).toLocaleString();
+
+async function init() {
+  [DATA, AXES] = await Promise.all([fetch("/api/trends").then((r) => r.json()), fetch("/api/axes").then((r) => r.json())]);
+  $("updated").textContent = DATA.updated ? `조사일 ${DATA.updated} · ${DATA.method || ""}` : "";
+  document.querySelectorAll("#filters button").forEach((b) => (b.onclick = () => { FILTER = b.dataset.f; document.querySelectorAll("#filters button").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
+  draw();
+}
+function optName(ax, key) { return AXES[ax]?.options?.[key]?.name || key; }
+function draw() {
+  const items = DATA.items.filter((x) => FILTER === "all" || x.type === FILTER);
+  if (!items.length) { $("list").innerHTML = `<div class="empty"><b>아직 조사 결과가 없어요.</b><br><span class="hint">Claude가 인스타그램에서 정보형·스토리텔링형 릴스를 모아 분석하면 여기에 채워져요.</span></div>`; return; }
+  $("list").innerHTML = items.map((x) => `
+  <article class="reel">
+    <div class="player" id="pl_${x.code}">
+      <div style="position:relative;cursor:pointer" onclick="play('${x.code}')">
+        <img src="${(x.frames || [])[0] || ""}" alt="" style="width:100%;display:block;aspect-ratio:9/16;object-fit:cover">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><span style="background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:14px 22px;font-weight:800">▶ 원본 재생</span></div>
+      </div>
+      ${(x.frames || []).length > 1 ? `<div class="hint" style="background:var(--panel);padding:6px 10px">주요 장면 (처음 · 4초 · 14초 무렵)</div><div class="frames">${x.frames.map((f) => `<img src="${f}" alt="" loading="lazy">`).join("")}</div>` : ""}
+    </div>
+    <div class="info">
+      <div style="display:flex;gap:12px;align-items:center"><div class="rank">${x.rank}</div>
+        <div><span class="badge ${x.type === "정보형" ? "t1" : "t2"}">${x.type}</span><b>${esc(x.title)}</b><br>
+        <a href="https://www.instagram.com/reel/${x.code}/" target="_blank" rel="noopener" class="hint">@${esc(x.account)}${x.followers ? " · 팔로워 " + esc(x.followers) : ""} · ${esc(x.date || "")} ↗</a></div></div>
+      <div class="stats">${x.views ? `<span>조회 <b>${fmt(x.views)}</b></span>` : ""}${x.likes ? `<span>좋아요 <b>${fmt(x.likes)}</b></span>` : ""}${x.comments ? `<span>댓글 <b>${fmt(x.comments)}</b></span>` : ""}${x.multiple ? `<span>평소 대비 <b>${x.multiple}배</b></span>` : ""}${x.length ? `<span>길이 <b>${esc(x.length)}</b></span>` : ""}</div>
+      ${x.why ? `<div><b>왜 터졌나</b> — ${esc(x.why)}</div>` : ""}
+      <div class="axes">${AXN.map((ax) => {
+        const a = x.analysis?.[ax]; if (!a) return "";
+        const body = Array.isArray(a.flow) ? `<ol class="flow">${a.flow.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : "";
+        return `<div class="ax"><h4>${AXI[ax]} ${ax}</h4><div>${esc(a.summary)}</div>${body}${x.pack?.[ax] ? `<div class="pick">→ 보관함: ${esc(optName(ax, x.pack[ax]))}</div>` : ""}</div>`;
+      }).join("")}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="hot" onclick="openM('${x.code}')">⚡ 바로 적용하기</button>
+        <button onclick="newFromThis('${x.code}')">이 구조로 새 대본 만들기 (아바타용)</button></div>
+      ${x.note ? `<div class="hint">${esc(x.note)}</div>` : ""}
+    </div>
+  </article>`).join("");
+}
+function play(code) {   // 원본 재생: 인스타 공식 임베드로 교체 (재생이 안 되면 인스타에서 열기)
+  const el = $("pl_" + code);
+  el.innerHTML = `<iframe src="https://www.instagram.com/reel/${code}/embed/" allowtransparency="true" allow="encrypted-media; autoplay" title="원본 릴스"></iframe>
+    <div style="background:var(--panel);padding:6px 10px" class="hint">재생이 안 보이면 → <a href="https://www.instagram.com/reel/${code}/" target="_blank" rel="noopener">인스타그램에서 열기 ↗</a></div>`;
+}
+async function openM(code) {
+  CUR = DATA.items.find((x) => x.code === code);
+  const projs = await (await fetch("/api/projects")).json();
+  $("mProj").innerHTML = projs.map((p) => `<option>${p}</option>`).join("");
+  try { const last = localStorage.getItem("proj"); if (last && projs.includes(last)) $("mProj").value = last; } catch {}
+  $("mTitle").textContent = `⚡ "${CUR.title}" 스타일 적용`;
+  $("mDesc").textContent = AXN.filter((a) => CUR.pack?.[a]).map((a) => `${a}: ${optName(a, CUR.pack[a])}`).join(" · ");
+  $("modal").classList.add("on");
+}
+const closeM = () => $("modal").classList.remove("on");
+function structChat(x) {
+  const flow = x.analysis?.기획?.flow?.map((s, i) => `${i + 1}. ${s}`).join("\n") || x.analysis?.기획?.summary || "";
+  return `레퍼런스 릴스 @${x.account} "${x.title}" 의 기획 구조를 따라 지금 프로젝트 컷 순서를 다시 짜줘.\n${flow}\n모션은 이 레퍼런스처럼: ${x.analysis?.모션?.summary || ""}`;
+}
+async function doApply() {
+  const proj = $("mProj").value, x = CUR;
+  const pack = { ...x.pack }; if (!$("mStruct").checked) delete pack.기획;
+  const r = await fetch(`/api/p/${encodeURIComponent(proj)}/apply-pack`, { method: "POST", body: JSON.stringify({ pack: Object.fromEntries(Object.entries(pack).filter(([k]) => k !== "기획")), extraChat: $("mStruct").checked ? structChat(x) : null }) });
+  const j = await r.json(); if (!r.ok) return alert(j.error);
+  try { localStorage.setItem("proj", proj); } catch {}
+  location.href = `/?proj=${encodeURIComponent(proj)}&tab=5${j.chat ? "&say=" + encodeURIComponent(j.chat) : ""}`;
+}
+async function newFromThis(code) {
+  const x = DATA.items.find((i) => i.code === code);
+  const name = prompt("새 영상 주제 이름 (예: AI로_보고서_10분컷)"); if (!name) return;
+  const r = await (await fetch("/api/new", { method: "POST", body: JSON.stringify({ name, mode: "avatar", pack: x.pack, ref: { code: x.code, account: x.account, title: x.title } }) })).json();
+  const say = `프로젝트 "${r.name}" 의 script.md 를 써줘. 주제: ${name}.\n레퍼런스 @${x.account} "${x.title}" 구조를 따라:\n${(x.analysis?.기획?.flow || []).map((s, i) => `${i + 1}. ${s}`).join("\n")}\n모션: ${x.analysis?.모션?.summary || ""}\n60초 안쪽, 모션 표시까지.`;
+  location.href = `/?proj=${encodeURIComponent(r.name)}&tab=2&say=${encodeURIComponent(say)}`;
+}
+init();
+</script>
+</body>
+</html>

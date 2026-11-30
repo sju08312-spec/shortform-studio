@@ -1,0 +1,14 @@
+{
+ "hook": {"name": "훅 큰 제목", "when": "첫 2~3초. 결론·역발상 한 줄", "sfx": "impact", "script": "{hook 있는 놈들이/더한다 | 작은 태그}", "beat": {"type": "hook", "dur": 2.8, "text": "있는 놈들이\n더한다", "sub": "AI 교육 250명 해보고 알게 된 것"}},
+ "keyword": {"name": "키워드 쾅", "when": "핵심 단어가 나올 때 (한 화면에 하나)", "sfx": "pop", "script": "{keyword 차별성?}", "beat": {"type": "keyword", "dur": 1.6, "text": "차별성?"}},
+ "card": {"name": "전체 화면 카드", "when": "전환점·개념 이름 소개 (패턴 인터럽트)", "sfx": "riser → whoosh", "script": "{card 스토리텔링 OS|내 코어를 찾는 시스템|🧠 riser}", "beat": {"type": "card", "dur": 2.6, "text": "스토리텔링 OS", "sub": "내 코어를 찾는 시스템", "emoji": "🧠"}},
+ "list": {"name": "체크리스트", "when": "1·2·3 나열. 말할 때마다 하나씩 체크", "sfx": "click", "script": "{list 나의 코어 3} … {item 주체성} …", "beat": {"type": "list", "dur": 4, "title": "나의 코어 3", "items": [{"text": "주체성"}, {"text": "실무 기반 AX 교육"}, {"text": "이기적 공유"}]}},
+ "number": {"name": "숫자 카운트업", "when": "숫자 근거 (250명, 20년차)", "sfx": "tick ×3 → ding", "script": "{number 250 명+ | 함께한 비개발자}", "beat": {"type": "number", "dur": 2.3, "value": 250, "suffix": "명+", "label": "함께한 비개발자"}},
+ "versus": {"name": "VS 비교", "when": "딜레마·생각 vs 실제·전 vs 후", "sfx": "whoosh → impact", "script": "{versus 안 하면|도달 ❌|하면|남들과 똑같음}", "beat": {"type": "versus", "dur": 3, "left": "안 하면", "leftSub": "도달 ❌", "right": "하면", "rightSub": "남들과 똑같음"}},
+ "chapter": {"name": "챕터 태그", "when": "주제·고유명사 소개, 파트 구분", "sfx": "swipe", "script": "{chapter 🧽 스펀지 클럽}", "beat": {"type": "chapter", "dur": 2.2, "text": "🧽 스펀지 클럽"}},
+ "emoji": {"name": "이모지 리액션", "when": "질문·감정 포인트 (🤔🙄😮)", "sfx": "pop", "script": "{emoji 🤔}", "beat": {"type": "emoji", "dur": 1.5, "text": "🤔", "x": 0.8, "y": 0.2}},
+ "cta": {"name": "마무리 CTA", "when": "마지막 할 일 (댓글·저장·팔로우)", "sfx": "ding", "script": "{cta 댓글 남기면/DM으로 보내드려요 | 힌트 💌}", "beat": {"type": "cta", "dur": 3, "text": "댓글 남기면\nDM으로 보내드려요", "sub": "스토리텔링 OS 만드는 힌트 💌"}},
+ "t_zoom": {"name": "전환: 줌 펀치", "when": "강조 문장 시작", "sfx": "whoosh", "trans": "zoom"},
+ "t_flash": {"name": "전환: 흰 번쩍", "when": "반전·의외의 사실", "sfx": "swipe", "trans": "flash"},
+ "t_whip": {"name": "전환: 휙 밀기", "when": "장면·주제 바뀔 때, CTA 직전", "sfx": "whoosh", "trans": "whip"}
+}

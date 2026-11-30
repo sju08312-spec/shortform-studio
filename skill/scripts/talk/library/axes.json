@@ -1,0 +1,528 @@
+{
+ "기획": {
+  "icon": "🧭",
+  "desc": "이야기 순서. 컷을 다시 배열해야 해서 Claude가 편집안을 다시 짜요 (대본 프로젝트는 대본 틀이 들어가요).",
+  "options": {
+   "coldopen": {
+    "name": "결론 먼저 (콜드 오픈)",
+    "desc": "영상 중간의 가장 센 한 줄을 맨 앞 2초로. 그다음 배경→근거→CTA.",
+    "ref": [
+     {
+      "t": "TOP10 예시: ez.ai.sheep 'GPT 결제했다면 반드시 해야 할 설정' (평소 대비 1671배)",
+      "u": "https://www.instagram.com/reel/Ddl6EaCDZuZ/"
+     },
+     {
+      "t": "Opus: 바이럴 영상이 첫 3초에 하는 8가지",
+      "u": "https://www.opus.pro/blog/viral-tiktoks-first-3-seconds-2026"
+     },
+     {
+      "t": "Choppity: Hormozi — 인트로 없이 강한 주장부터",
+      "u": "https://www.choppity.com/tools/recreate-video-editing-style/alex-hormozi/"
+     }
+    ],
+    "chat": "기획을 '결론 먼저(콜드 오픈)' 구조로 다시 짜줘: 영상에서 가장 센 한 문장을 맨 앞 2~3초 훅으로 옮기고, 배경→근거→CTA 순서로 컷을 재배열. hook 모션도 그 문장으로.",
+    "example": "/lib/trends/Ddl6EaCDZuZ_1.jpg"
+   },
+   "persuade": {
+    "name": "문제 → 해결 → 예시 → CTA",
+    "desc": "30초 설득 구조. 시청자 고민을 먼저 건드리고 해결책 제시.",
+    "ref": [
+     {
+      "t": "TOP10 예시: deki_lab '클로드와 챗GPT 한 번에' (17.6배)",
+      "u": "https://www.instagram.com/reel/DdaOXIyx6CN/"
+     },
+     {
+      "t": "틸노트: 블로그→숏폼 대본·훅·장면 구조",
+      "u": "https://tilnote.io/pages/69e618aca67a7484f0a6a97f.md"
+     }
+    ],
+    "chat": "기획을 '문제→해결→예시→CTA' 구조로 다시 짜줘. 문제 부분엔 versus, 해결 이름엔 card, 마지막엔 cta. 60초 안쪽.",
+    "example": "/lib/trends/DdaOXIyx6CN_1.jpg"
+   },
+   "list3": {
+    "name": "핵심 3가지 리스트",
+    "desc": "정보는 3개 이하. 하나씩 체크되는 리스트로 기억에 남게.",
+    "ref": [
+     {
+      "t": "TOP10 예시: kimppopp_ '클로드 처음 깔면 딱 이 6개만' (69배)",
+      "u": "https://www.instagram.com/reel/DfKFaR-ilzy/"
+     },
+     {
+      "t": "틸노트: 60초 기준 정보 3개 이하",
+      "u": "https://tilnote.io/pages/69e618aca67a7484f0a6a97f.md"
+     }
+    ],
+    "chat": "기획을 '핵심 3가지 리스트' 구조로 다시 짜줘: 훅 → '3가지' 숫자 → list/item 3개(각 항목 설명 컷 하나씩) → 정리 → CTA. 군더더기 컷은 빼줘.",
+    "example": "/lib/trends/DfKFaR-ilzy_1.jpg"
+   },
+   "twist": {
+    "name": "반전형 (생각 vs 실제)",
+    "desc": "'~인 줄 알았는데 사실은' — 기대를 깨는 지점에 flash + VS.",
+    "ref": [
+     {
+      "t": "TOP10 예시: tto.ddanjit '퇴근 맹구' — 반전 엔딩 (60배)",
+      "u": "https://www.instagram.com/reel/Dfjj174pL-f/"
+     },
+     {
+      "t": "하이아웃풋클럽: 카테고리별 릴스 훅 전략",
+      "u": "https://blog.highoutputclub.com/reels-viral-hook-strategy-by-category/"
+     }
+    ],
+    "chat": "기획을 '반전형' 구조로 다시 짜줘: 흔한 생각 제시 → '의외였던 건' 반전(flash 전환 + riser + keyword) → 생각 vs 실제 versus → 그래서 어떻게 → CTA.",
+    "example": "/lib/trends/Dfjj174pL-f_1.jpg"
+   },
+   "story": {
+    "name": "경험담 스토리 (상황→갈등→깨달음)",
+    "desc": "스토리텔링형. 내 경험 한 장면으로 시작해 깨달음·제안으로 끝.",
+    "ref": [
+     {
+      "t": "TOP10 예시: re_cognizee_ai 'GPT 펫' — 1인칭 스토리 (226배)",
+      "u": "https://www.instagram.com/reel/DeRPvY4qdHd/"
+     },
+     {
+      "t": "하이아웃풋클럽: 작은 브랜드의 릴스 스토리텔링",
+      "u": "https://blog.highoutputclub.com/reels-storytelling-for-small-brands/"
+     },
+     {
+      "t": "캡틴훅: 스토리와 스토리텔링의 차이",
+      "u": "https://maily.so/captainhook/posts/92zewnwpzep"
+     }
+    ],
+    "chat": "기획을 '경험담 스토리' 구조로 다시 짜줘: 상황(구체적 장면) → 갈등/고민 → 시도 → 깨달음(card) → 시청자에게 질문 → CTA. 여백을 조금 남기고 모션은 꼭 필요한 곳만.",
+    "example": "/lib/trends/DeRPvY4qdHd_1.jpg"
+   }
+  }
+ },
+ "컷": {
+  "icon": "✂️",
+  "desc": "말 사이 쉼을 얼마나 자를지, 점프컷마다 얼마나 확대할지.",
+  "options": {
+   "fast": {
+    "name": "빠른 점프컷",
+    "desc": "쉼 0.28초부터 삭제, 줌 1.0↔1.2. 숨 쉴 틈 없이.",
+    "ref": [
+     {
+      "t": "Choppity: Hormozi 1~3초 점프컷·10~20% 펀치인",
+      "u": "https://www.choppity.com/tools/recreate-video-editing-style/alex-hormozi/"
+     }
+    ],
+    "patch": {
+     "recipeOverride": {
+      "gap": 0.28,
+      "zoomPair": [
+       1.0,
+       1.2
+      ]
+     }
+    }
+   },
+   "normal": {
+    "name": "보통 (3~4초 리듬)",
+    "desc": "쉼 0.35초부터 삭제, 줌 1.0↔1.16. 기본값.",
+    "ref": [
+     {
+      "t": "BlitzCut: 토킹헤드 3초 규칙",
+      "u": "https://blitzcutai.com/blog/3-second-rule-tiktok-jump-cuts"
+     }
+    ],
+    "patch": {
+     "recipeOverride": {
+      "gap": 0.35,
+      "zoomPair": [
+       1.0,
+       1.16
+      ]
+     }
+    }
+   },
+   "calm": {
+    "name": "여유 있게",
+    "desc": "쉼 0.6초부터 삭제, 줌 작게. 생각을 전하는 영상.",
+    "ref": [
+     {
+      "t": "Choppity: Ali Abdaal 2~5초 컷",
+      "u": "https://www.choppity.com/tools/recreate-video-editing-style/ali-abdaal/"
+     }
+    ],
+    "patch": {
+     "recipeOverride": {
+      "gap": 0.6,
+      "zoomPair": [
+       1.0,
+       1.08
+      ]
+     }
+    }
+   },
+   "nozoom": {
+    "name": "줌 없이 컷만",
+    "desc": "확대 없이 쉼만 자름. 화면이 흔들리는 게 싫을 때.",
+    "ref": [
+     {
+      "t": "Opus: 속도보다 일정한 리듬이 중요",
+      "u": "https://www.opus.pro/blog/video-editing-tips"
+     }
+    ],
+    "patch": {
+     "recipeOverride": {
+      "gap": 0.35,
+      "zoomPair": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "자막": {
+  "icon": "💬",
+  "desc": "말하는 단어를 어떻게 보여 줄지.",
+  "options": {
+   "box": {
+    "name": "노란 박스 (현재 단어)",
+    "desc": "지금 말하는 단어에 색 박스. 가장 눈에 띔.",
+    "ref": [
+     {
+      "t": "Submagic: Hormozi 자막 만드는 법",
+      "u": "https://www.submagic.co/blog/how-to-make-alex-hormozi-captions"
+     }
+    ],
+    "patch": {
+     "themeOverride": {
+      "capStyle": "box"
+     }
+    }
+   },
+   "color": {
+    "name": "현재 단어 색만",
+    "desc": "박스 없이 글자 색만 바뀜. 깔끔.",
+    "ref": [
+     {
+      "t": "Remotion: 단어 하이라이트 자막",
+      "u": "https://www.remotion.dev/docs/captions/displaying"
+     }
+    ],
+    "patch": {
+     "themeOverride": {
+      "capStyle": "color"
+     }
+    }
+   },
+   "karaoke": {
+    "name": "노래방식 (읽은 만큼 진하게)",
+    "desc": "아직 안 읽은 단어는 흐리게. 스토리에 잘 맞음.",
+    "ref": [
+     {
+      "t": "Submagic: Ali Abdaal 단어 색 애니메이션",
+      "u": "https://www.submagic.co/blog/make-captions-like-ali-abdaal"
+     }
+    ],
+    "patch": {
+     "themeOverride": {
+      "capStyle": "karaoke"
+     }
+    }
+   },
+   "plain": {
+    "name": "차분한 흰 자막",
+    "desc": "강조어만 색. 움직임 최소.",
+    "ref": [
+     {
+      "t": "Choppity: Ali Abdaal 문구 단위 자막",
+      "u": "https://www.choppity.com/tools/recreate-video-editing-style/ali-abdaal/"
+     }
+    ],
+    "patch": {
+     "themeOverride": {
+      "capStyle": "plain"
+     }
+    }
+   },
+   "boxline": {
+    "name": "뉴스형 검정 띠",
+    "desc": "줄 전체를 검정 반투명 박스로. 정보·팩트형.",
+    "ref": [
+     {
+      "t": "Kapwing: 소셜 자막 스타일 가이드",
+      "u": "https://www.kapwing.com/resources/social-media-captions-styles-a-complete-guide/"
+     }
+    ],
+    "patch": {
+     "themeOverride": {
+      "capStyle": "boxline"
+     }
+    }
+   },
+   "single": {
+    "name": "한 단어씩 크게",
+    "desc": "한 번에 한 단어만 크게 팝. 템포 빠른 영상.",
+    "ref": [
+     {
+      "t": "Choppity: Tom Noske 단어 단위 자막",
+      "u": "https://www.choppity.com/tools/recreate-video-editing-style/tom-noske/"
+     }
+    ],
+    "patch": {
+     "themeOverride": {
+      "capStyle": "single"
+     }
+    }
+   }
+  }
+ },
+ "모션": {
+  "icon": "✨",
+  "desc": "모션그래픽을 얼마나 많이 넣을지 (개별 부품은 아래 '모션 부품'에서 하나씩).",
+  "options": {
+   "rich": {
+    "name": "많이 (도파민형)",
+    "desc": "핵심 단어마다 keyword·emoji, 문단마다 card/list. 5초에 하나꼴.",
+    "ref": [
+     {
+      "t": "TOP10 예시: __hyewonk '마케팅 사이트 5개' (59배)",
+      "u": "https://www.instagram.com/reel/DfqIk55PbYN/"
+     },
+     {
+      "t": "Opus: 2026 숏폼 편집 미학 11가지",
+      "u": "https://www.opus.pro/blog/editing-aesthetics-dominating-short-form-2026"
+     }
+    ],
+    "chat": "모션그래픽을 '많이(도파민형)'로 늘려줘: 대략 5초에 하나꼴로 keyword·emoji·number를 추가하되, 얼굴과 겹치지 않게 gfxY 영역만 쓰고 가운데 그래픽끼리는 겹치지 않게.",
+    "example": "/lib/trends/DfqIk55PbYN_1.jpg"
+   },
+   "balanced": {
+    "name": "적당히 (구조 강조)",
+    "desc": "훅·전환·리스트·반전·CTA 같은 구조 지점에만.",
+    "ref": [
+     {
+      "t": "TOP10 예시: 5__generation '출근한 사이 블로그' (14.7배)",
+      "u": "https://www.instagram.com/reel/Dfx5N8mBK-6/"
+     },
+     {
+      "t": "Iman Gadzhi 계열 — 미니멀 UI 애니메이션",
+      "u": "https://recapio.com/digest/the-complete-guide-to-editing-like-iman-gadzhi-in-2025-masterclass-by-joseph-video-editing"
+     }
+    ],
+    "chat": "모션그래픽을 '적당히(구조 강조)'로 정리해줘: hook·card(전환)·list·versus·cta 같은 구조 지점만 남기고 나머지 keyword·emoji는 빼줘.",
+    "example": "/lib/trends/Dfx5N8mBK-6_1.jpg"
+   },
+   "minimal": {
+    "name": "최소 (자막 중심)",
+    "desc": "훅과 CTA만. 진지한 이야기·인터뷰.",
+    "ref": [
+     {
+      "t": "TOP10 예시: jay.ai.gtm '미친 퀄리티 PPT' (24.8배)",
+      "u": "https://www.instagram.com/reel/DejKkxLuAND/"
+     },
+     {
+      "t": "Choppity: Leila Hormozi — 미니멀",
+      "u": "https://www.choppity.com/tools/recreate-video-editing-style/leila-hormozi/"
+     }
+    ],
+    "chat": "모션그래픽을 '최소'로 줄여줘: hook과 cta만 남기고 나머지 beats는 빼줘.",
+    "example": "/lib/trends/DejKkxLuAND_1.jpg"
+   }
+  }
+ },
+ "디자인": {
+  "icon": "🎨",
+  "desc": "색·글꼴 한 세트. 모든 그래픽이 같이 바뀜.",
+  "options": {
+   "info-yellow": {
+    "name": "노랑 정보형",
+    "desc": "노랑·주황·검정, 블랙한산스. 가장 무난한 정보형.",
+    "ref": [
+     {
+      "t": "Choppity: Hormozi 노랑 하이라이트",
+      "u": "https://www.choppity.com/tools/recreate-video-editing-style/alex-hormozi/"
+     }
+    ],
+    "patch": {
+     "theme": "info-yellow"
+    }
+   },
+   "mono-red": {
+    "name": "뉴스·팩트 (검정·빨강)",
+    "desc": "검정 띠 자막 + 빨간 강조. 신뢰감.",
+    "ref": [
+     {
+      "t": "Kapwing: 자막 스타일 가이드",
+      "u": "https://www.kapwing.com/resources/social-media-captions-styles-a-complete-guide/"
+     }
+    ],
+    "patch": {
+     "theme": "mono-red"
+    }
+   },
+   "warm-story": {
+    "name": "따뜻한 스토리 (베이지)",
+    "desc": "베이지·브라운, 둥근 고딕, 노래방식 자막.",
+    "ref": [
+     {
+      "t": "하이아웃풋클럽: 스토리텔링 가이드",
+      "u": "https://blog.highoutputclub.com/instagram-viral-storytelling-guide.md"
+     }
+    ],
+    "patch": {
+     "theme": "warm-story"
+    }
+   },
+   "cute-pink": {
+    "name": "귀여운 핑크·민트",
+    "desc": "주아체, 통통 튀는 느낌. 라이프·제품.",
+    "ref": [
+     {
+      "t": "귀여운 제품·라이프 계정 스타일",
+      "u": ""
+     }
+    ],
+    "patch": {
+     "theme": "cute-pink"
+    }
+   },
+   "bold-lime": {
+    "name": "다크 라임",
+    "desc": "라임·퍼플, 도현체. 테크·트렌디.",
+    "ref": [
+     {
+      "t": "Choppity: Tom Noske 컬러 자막",
+      "u": "https://www.choppity.com/tools/recreate-video-editing-style/tom-noske/"
+     }
+    ],
+    "patch": {
+     "theme": "bold-lime"
+    }
+   }
+  }
+ },
+ "효과음": {
+  "icon": "🔊",
+  "desc": "모션이 나올 때 자동으로 붙는 효과음 세기 (종류는 모션별 규칙표대로).",
+  "options": {
+   "strong": {
+    "name": "또렷하게",
+    "desc": "whoosh·pop·ding 모두 선명. 도파민형.",
+    "ref": [
+     {
+      "t": "Uppbeat: 유튜버들이 쓰는 효과음",
+      "u": "https://uppbeat.io/blog/sound-effects/sound-effects-youtubers-use"
+     }
+    ],
+    "patch": {
+     "recipeOverride": {
+      "sfxVol": 1.0,
+      "sfx": "on"
+     }
+    },
+    "audio": "/lib/소리미리듣기/strong.wav"
+   },
+   "soft": {
+    "name": "은은하게",
+    "desc": "절반 크기. 말이 많은 영상.",
+    "ref": [
+     {
+      "t": "fish.audio: 말 위에는 짧고 작게",
+      "u": "https://fish.audio/blog/using-sound-effects-for-short-form-content"
+     }
+    ],
+    "patch": {
+     "recipeOverride": {
+      "sfxVol": 0.5,
+      "sfx": "on"
+     }
+    },
+    "audio": "/lib/소리미리듣기/soft.wav"
+   },
+   "off": {
+    "name": "없음",
+    "desc": "효과음 끔.",
+    "ref": [
+     {
+      "t": "NemoVideo: 모든 동작에 whoosh는 역효과",
+      "u": "https://www.nemovideo.com/blog/ai-sound-effect-generator-short-videos"
+     }
+    ],
+    "patch": {
+     "recipeOverride": {
+      "sfx": "off"
+     }
+    }
+   }
+  }
+ },
+ "음악": {
+  "icon": "🎵",
+  "desc": "배경음악. 토킹헤드는 아주 작게(5~8%) 깔아요. 전부 직접 만든 곡이라 저작권 걱정 없음.",
+  "options": {
+   "lofi": {
+    "name": "로파이 정보형",
+    "desc": "82bpm, 부드러운 드럼. 정보형 기본.",
+    "ref": [
+     {
+      "t": "Choppity: 낮은 에너지 BGM을 아주 작게",
+      "u": "https://www.choppity.com/tools/recreate-video-editing-style/alex-hormozi/"
+     }
+    ],
+    "patch": {
+     "bgm": "audio/bgm_로파이정보.wav",
+     "bgmVol": 0.07
+    },
+    "audio": "/sound/bgm_로파이정보.wav"
+   },
+   "bright": {
+    "name": "밝은 정보형",
+    "desc": "112bpm 경쾌. 팁·리스트형.",
+    "ref": [
+     {
+      "t": "Opus: 빠른 정보형 쇼츠 편집 팁",
+      "u": "https://www.opus.pro/blog/video-editing-tips"
+     }
+    ],
+    "patch": {
+     "bgm": "audio/bgm_밝은정보.wav",
+     "bgmVol": 0.06
+    },
+    "audio": "/sound/bgm_밝은정보.wav"
+   },
+   "story": {
+    "name": "잔잔한 스토리",
+    "desc": "68bpm 패드·피아노, 드럼 없음. 경험담.",
+    "ref": [
+     {
+      "t": "Choppity: Ali Abdaal 잔잔한 앰비언트",
+      "u": "https://www.choppity.com/tools/recreate-video-editing-style/ali-abdaal/"
+     }
+    ],
+    "patch": {
+     "bgm": "audio/bgm_잔잔스토리.wav",
+     "bgmVol": 0.08
+    },
+    "audio": "/sound/bgm_잔잔스토리.wav"
+   },
+   "cute": {
+    "name": "귀여운 로파이",
+    "desc": "기존 곡. 라이프·제품.",
+    "ref": [
+     {
+      "t": "Pixabay 음악 라이선스",
+      "u": "https://pixabay.com/service/terms/"
+     }
+    ],
+    "patch": {
+     "bgm": "audio/bgm_귀여운로파이.mp3",
+     "bgmVol": 0.06
+    },
+    "audio": "/sound/bgm_귀여운로파이.mp3"
+   },
+   "none": {
+    "name": "음악 없음",
+    "desc": "목소리만. 인스타에서 음악 따로 넣을 때.",
+    "ref": [],
+    "patch": {
+     "bgm": null
+    }
+   }
+  }
+ }
+}

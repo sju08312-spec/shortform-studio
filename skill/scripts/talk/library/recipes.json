@@ -1,0 +1,32 @@
+{
+ "hormozi": {
+  "name": "빠른 정보형 (Hormozi 계열)",
+  "desc": "1~3초마다 점프컷, 펀치인 크게, 노란 현재 단어, 효과음 또렷. 정보·주장형에.",
+  "ref": [{"t": "Choppity: Alex Hormozi 편집 분석", "u": "https://www.choppity.com/tools/recreate-video-editing-style/alex-hormozi/"}, {"t": "Submagic: Hormozi 자막", "u": "https://www.submagic.co/blog/how-to-make-alex-hormozi-captions"}],
+  "settings": {"theme": "info-yellow", "gap": 0.28, "zoomPair": [1.0, 1.2], "maxch": 10, "sfxVol": 1.0, "bgmVol": 0.05}
+ },
+ "calm": {
+  "name": "차분한 인사이트형 (Ali Abdaal 계열)",
+  "desc": "컷 2~5초, 줌 작게, 효과음 절반, 자막 조금 길게. 생각·경험 공유형에.",
+  "ref": [{"t": "Choppity: Ali Abdaal 편집 분석", "u": "https://www.choppity.com/tools/recreate-video-editing-style/ali-abdaal/"}],
+  "settings": {"theme": "bold-lime", "gap": 0.5, "zoomPair": [1.0, 1.08], "maxch": 13, "sfxVol": 0.5, "bgmVol": 0.08}
+ },
+ "cute": {
+  "name": "귀여운 라이프형",
+  "desc": "핑크·민트, 통통한 주아체, 팝 효과음. 제품·일상 계정에.",
+  "ref": [{"t": "Uppbeat: 유튜버들이 쓰는 효과음", "u": "https://uppbeat.io/blog/sound-effects/sound-effects-youtubers-use"}],
+  "settings": {"theme": "cute-pink", "gap": 0.35, "zoomPair": [1.0, 1.14], "maxch": 11, "sfxVol": 0.9, "bgmVol": 0.08, "bgm": "audio/bgm_귀여운로파이.mp3"}
+ },
+ "story": {
+  "name": "스토리텔링 몰입형",
+  "desc": "말 사이 여백을 조금 남기고, 줌은 반전·질문에서만 크게. 경험담·후기에.",
+  "ref": [{"t": "틸노트: 블로그→숏폼 대본·훅·장면 구조", "u": "https://tilnote.io/pages/69e618aca67a7484f0a6a97f.md"}, {"t": "하이아웃풋클럽: 릴스 훅 전략", "u": "https://blog.highoutputclub.com/reels-viral-hook-strategy-by-category/"}],
+  "settings": {"theme": "info-yellow", "gap": 0.6, "zoomPair": [1.0, 1.1], "maxch": 12, "sfxVol": 0.7, "bgmVol": 0.07}
+ },
+ "nosfx": {
+  "name": "미니멀 (효과음 없이)",
+  "desc": "자막·모션만, 효과음 끔. 진지한 주제·인터뷰에.",
+  "ref": [{"t": "NemoVideo: 효과음은 적게, 목적 있게", "u": "https://www.nemovideo.com/blog/ai-sound-effect-generator-short-videos"}],
+  "settings": {"theme": "info-yellow", "gap": 0.4, "zoomPair": [1.0, 1.1], "maxch": 12, "sfx": "off", "bgmVol": 0.06}
+ }
+}
