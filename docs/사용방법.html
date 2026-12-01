@@ -60,7 +60,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 
 <div class="wrap">
   <header>
-    <p class="eyebrow">Windows · 무료 오픈소스 · 각자 PC에서 실행</p>
+    <p class="eyebrow">Windows · Mac · 무료 오픈소스 · 각자 컴퓨터에서 실행</p>
     <h1 style="margin-top:8px">말하는 영상을 넣으면 <em>숏폼으로</em> 편집해 주는 숏폼 스튜디오</h1>
     <p class="lead">찍은 영상을 받아쓰기한 뒤 말 끊긴 곳을 자르고, 자막·모션·효과음을 넣어 9:16 릴스·쇼츠 mp4로 만들어요. 편집기 안의 Claude에게 말로 시켜서 고칠 수도 있어요.</p>
   </header>
@@ -74,8 +74,11 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
     </div>
     <div>
       <h3>업데이트까지 받으려면 (추천)</h3>
-      <p class="note" style="margin:4px 0 8px">PowerShell에 붙여 넣으면 바탕화면에 폴더가 생겨요. 이렇게 받아야 나중에 <span class="file">업데이트.bat</span>이 돼요.</p>
-      <div class="cmd"><code id="clone">git clone https://github.com/sju08312-spec/shortform-studio.git "$HOME\Desktop\shortform-studio"</code><button type="button" id="copyBtn" data-target="clone">복사</button></div>
+      <p class="note" style="margin:4px 0 8px">붙여 넣으면 바탕화면에 폴더가 생겨요. 이렇게 받아야 나중에 업데이트 파일이 돼요.</p>
+      <p class="note" style="margin-bottom:4px"><b>Windows</b> · PowerShell</p>
+      <div class="cmd"><code id="clone">git clone https://github.com/sju08312-spec/shortform-studio.git "$HOME\Desktop\shortform-studio"</code><button type="button" class="copy" data-target="clone">복사</button></div>
+      <p class="note" style="margin:10px 0 4px"><b>Mac</b> · 터미널</p>
+      <div class="cmd"><code id="cloneMac">git clone https://github.com/sju08312-spec/shortform-studio.git ~/Desktop/shortform-studio</code><button type="button" class="copy" data-target="cloneMac">복사</button></div>
       <p class="note" style="margin-top:8px">Git이 없으면 ZIP으로 받아도 돼요. ZIP은 압축을 풀어서 쓰고, 새 버전이 나오면 ZIP을 다시 받아요.</p>
     </div>
   </section>
@@ -83,15 +86,16 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   <section aria-labelledby="need-h">
     <h2 id="need-h">필요한 것</h2>
     <div class="need">
-      <div><h3>Windows 10 / 11</h3><p>Mac은 아직 안 돼요.</p></div>
+      <div><h3>Windows 10·11 또는 Mac</h3><p>Mac은 macOS 13 이상 권장, Apple 칩·Intel 둘 다 돼요.</p></div>
       <div><h3>Claude 유료 구독</h3><p>Pro 또는 Max. 편집기 안 Claude가 <b>본인 계정</b>으로 돌아요.</p></div>
       <div><h3>Claude 데스크톱 앱</h3><p>로그인에 필요해요. 위 버튼으로 받으세요.</p></div>
-      <div><h3>나머지는 자동</h3><p>Node.js · Python · ffmpeg · Git은 없으면 설치.bat이 깔아요.</p></div>
+      <div><h3>나머지는 자동</h3><p>Node.js · Python · ffmpeg · Git은 없으면 설치 파일이 깔아요 (Mac은 Homebrew로).</p></div>
     </div>
   </section>
 
   <section aria-labelledby="install-h">
     <h2 id="install-h">처음 설치 (한 번만, 10~20분)</h2>
+    <p class="note" style="margin:-6px 0 14px"><b>Windows</b> · 파일 이름이 <span class="file">.bat</span>으로 끝나요</p>
     <ol class="steps">
       <li><div><h3>받은 폴더에서 <span class="file">설치.bat</span> 더블클릭</h3>
         <p>프로그램 설치 창이 뜨면 허락해 주세요. 데이터 폴더 위치를 물으면 그냥 Enter를 누르면 돼요 (기본: <code class="i">문서\숏폼스튜디오</code>).</p></div></li>
@@ -100,6 +104,16 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
       <li><div><h3><span class="file">실행.bat</span> 더블클릭</h3>
         <p>브라우저에 <code class="i">http://localhost:5178</code>이 열려요. 검은 창을 닫으면 앱도 꺼지니 쓰는 동안 열어 두세요.</p></div></li>
     </ol>
+    <p class="note" style="margin:26px 0 14px"><b>Mac</b> · 같은 이름의 <span class="file">.command</span> 파일을 써요</p>
+    <ol class="steps">
+      <li><div><h3><span class="file">설치.command</span> 더블클릭</h3>
+        <p>Homebrew가 없으면 설치할지 물어요. 맥 비밀번호를 물으면 입력해요 (입력해도 화면에 안 보이는 게 정상이에요). 파이썬 패키지는 앱 전용 공간(<code class="i">~/.shortform-studio</code>)에 깔려요.</p></div></li>
+      <li><div><h3>"로그인이 필요해요"가 나오면 <span class="file">로그인.command</span></h3>
+        <p>Windows와 같아요. 코드는 Cmd+V로 붙여 넣어요.</p></div></li>
+      <li><div><h3><span class="file">실행.command</span> 더블클릭</h3>
+        <p>브라우저에 <code class="i">http://localhost:5178</code>이 열려요. 터미널 창을 닫으면 앱도 꺼져요.</p></div></li>
+    </ol>
+    <p class="note" style="margin-top:14px">"확인되지 않은 개발자" 경고가 뜨면 파일을 <b>오른쪽 클릭 → 열기 → 열기</b> (처음 한 번). ZIP으로 받았다면 터미널에서 <code class="i">xattr -dr com.apple.quarantine ~/Downloads/shortform-studio-main</code>을 한 번 실행해도 돼요.</p>
   </section>
 
   <section aria-labelledby="use-h">
@@ -120,7 +134,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 
   <section aria-labelledby="up-h">
     <h2 id="up-h">업데이트</h2>
-    <p><span class="file">업데이트.bat</span>을 더블클릭한 뒤 실행.bat으로 다시 열어요. git clone으로 받은 폴더에서만 돼요.</p>
+    <p><span class="file">업데이트.bat</span> (Mac은 <span class="file">업데이트.command</span>)을 더블클릭한 뒤 실행 파일로 다시 열어요. git clone으로 받은 폴더에서만 돼요.</p>
   </section>
 
   <section aria-labelledby="mod-h">
@@ -142,6 +156,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
         <tr><td>로그인.bat</td><td>편집기 안 Claude를 내 구독 계정에 로그인 (처음 한 번)</td></tr>
         <tr><td>실행.bat</td><td>편집기를 켜고 브라우저로 열기 (쓸 때마다)</td></tr>
         <tr><td>업데이트.bat</td><td>새 버전 받기 (git clone으로 받은 경우)</td></tr>
+        <tr><td>.command 4개</td><td>Mac용. 설치·로그인·실행·업데이트 (위 .bat과 같은 역할)</td></tr>
         <tr><td>skill/</td><td>편집기 화면·서버와 편집 스크립트</td></tr>
         <tr><td>engine/</td><td>영상 렌더 엔진 (Remotion)</td></tr>
         <tr><td>defaults/</td><td>처음 설치 때 데이터 폴더에 복사하는 예시 설정</td></tr>
@@ -153,7 +168,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
     <h2 id="help-h">막히면</h2>
     <div class="table"><table>
       <tbody>
-        <tr><td>실행.bat 창이 바로 닫혀요</td><td>설치.bat을 다시 실행해요.</td></tr>
+        <tr><td>실행 창이 바로 닫혀요</td><td>설치 파일(설치.bat / 설치.command)을 다시 실행해요.</td></tr>
+        <tr><td>Mac "확인되지 않은 개발자"</td><td>파일을 오른쪽 클릭 → 열기 → 열기.</td></tr>
         <tr><td>렌더 중 "Timed out"</td><td>한 번 더 실행하면 대부분 돼요.</td></tr>
         <tr><td>렌더가 끝났는데 영상이 안 바뀌어요</td><td>예전 영상을 재생 중인 창을 닫고 다시 렌더해요. 열려 있으면 덮어쓰지 못해요.</td></tr>
         <tr><td>채팅이 "로그인이 필요해요"</td><td>로그인.bat을 다시 실행해요.</td></tr>
@@ -175,11 +191,13 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 </div>
 
 <script>
-document.getElementById("copyBtn").addEventListener("click", function () {
-  var btn = this, el = document.getElementById(btn.dataset.target);
-  function selectIt() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "선택됨 · Ctrl+C"; }
-  try {
-    navigator.clipboard.writeText(el.textContent).then(function () { btn.textContent = "복사됨"; setTimeout(function () { btn.textContent = "복사"; }, 1600); }, selectIt);
-  } catch (e) { selectIt(); }
+document.querySelectorAll("button.copy").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var el = document.getElementById(btn.dataset.target);
+    function selectIt() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "선택됨 · 복사하세요"; }
+    try {
+      navigator.clipboard.writeText(el.textContent).then(function () { btn.textContent = "복사됨"; setTimeout(function () { btn.textContent = "복사"; }, 1600); }, selectIt);
+    } catch (e) { selectIt(); }
+  });
 });
 </script>

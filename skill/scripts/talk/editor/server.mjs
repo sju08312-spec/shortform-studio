@@ -3,6 +3,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -15,26 +16,40 @@ const ROOT = STUDIO + "/프로젝트";
 const CHAR = STUDIO + "/캐릭터보관함";
 const SOUND = STUDIO + "/소리";
 const PORT = +process.env.PORT || 5178;
-const PY = process.platform === "win32" ? "python" : "python3";
+// Mac: 설치 프로그램이 만든 파이썬 가상환경(whisper 등 패키지가 든 곳)을 먼저 쓰게 PATH 앞에 붙임 → 채팅 Claude 도 그냥 "python" 으로 부름
+const VENV_BIN = path.join(os.homedir(), ".shortform-studio", "venv", "bin");
+if (process.platform !== "win32" && fs.existsSync(VENV_BIN)) process.env.PATH = VENV_BIN + path.delimiter + process.env.PATH;
+const PY = process.platform === "win32" || fs.existsSync(VENV_BIN) ? "python" : "python3";
 const LIB = STUDIO + "/보관함";
 const LIBDEF = path.resolve(HERE, "..", "library");
 
-// ── Claude Code 엔진 찾기 (데스크톱 앱에 들어 있는 것 → 없으면 PATH 의 claude)
+// ── Claude Code 엔진 찾기 (데스크톱 앱에 들어 있는 것 → 없으면 따로 설치한 claude → PATH 의 claude)
 function findClaude() {
-  const base = path.join(process.env.LOCALAPPDATA || "", "Claude-Data");
+  const win = process.platform === "win32";
+  const exe = win ? "claude.exe" : "claude";
+  const bases = win
+    ? [path.join(process.env.LOCALAPPDATA || "", "Claude-Data")]
+    : [path.join(os.homedir(), "Library", "Application Support")];   // Mac: Claude 데스크톱 앱 데이터
   const hits = [];
-  try {
-    for (const a of fs.readdirSync(base)) {
-      const cc = path.join(base, a, "claude-code");
-      if (!fs.existsSync(cc)) continue;
-      for (const v of fs.readdirSync(cc)) for (const h of fs.readdirSync(path.join(cc, v))) {
-        const f = path.join(cc, v, h, "claude.exe");
-        if (fs.existsSync(f)) hits.push({ f, t: fs.statSync(f).mtimeMs });
+  // claude-code 폴더 아래(버전 폴더 1~3단계)에서 실행 파일 찾기
+  const scan = (dir, depth, inCC) => {
+    let list = [];
+    try { list = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+    for (const e of list) {
+      const f = path.join(dir, e.name);
+      if (inCC && e.name === exe && !e.isDirectory()) { try { hits.push({ f, t: fs.statSync(f).mtimeMs }); } catch {} }
+      else if (e.isDirectory() && depth > 0) {
+        if (!win && !inCC && depth === 4 && !/^claude/i.test(e.name)) continue;   // Mac: Application Support 안에선 Claude* 폴더만
+        scan(f, depth - 1, inCC || e.name === "claude-code");
       }
     }
-  } catch {}
+  };
+  for (const b of bases) scan(b, 4, false);
   hits.sort((a, b) => b.t - a.t);
-  return hits[0]?.f || "claude";
+  if (hits[0]) return hits[0].f;
+  if (!win) for (const f of [path.join(os.homedir(), ".local", "bin", "claude"), path.join(os.homedir(), ".claude", "local", "claude"), "/opt/homebrew/bin/claude", "/usr/local/bin/claude"])
+    if (fs.existsSync(f)) return f;
+  return "claude";
 }
 const CLAUDE = findClaude();
 // 채팅은 프로젝트 폴더의 채팅기록.json 에도 남김 → 앱을 다시 켜도 대화·이어 말하기(sid)가 그대로
@@ -436,7 +451,7 @@ function chatRun(id, proj, message, shown) {   // shown: 채팅창에 대신 보
   const args = ["-p", message, "--output-format", "stream-json", "--verbose",
     "--append-system-prompt", SYS(proj),
     "--permission-mode", "acceptEdits",
-    "--allowedTools", "Skill", "Bash(ego-browser:*)", "Read", "Edit", "Write", "Glob", "Grep", "Bash(python:*)", "Bash(ffmpeg:*)", "Bash(ffprobe:*)", "Bash(node:*)", "Bash(npx:*)", "Bash(npm run:*)",   // Skill = 설치된 스킬 불러오기. Node 로 도는 스킬(Remotion·Three.js 렌더 등)용. npm install 은 빼 둠 (패키지 새로 받기는 사용자 확인 후)
+    "--allowedTools", "Skill", "Bash(ego-browser:*)", "Read", "Edit", "Write", "Glob", "Grep", "Bash(python:*)", "Bash(python3:*)", "Bash(ffmpeg:*)", "Bash(ffprobe:*)", "Bash(node:*)", "Bash(npx:*)", "Bash(npm run:*)",   // Skill = 설치된 스킬 불러오기. Node 로 도는 스킬(Remotion·Three.js 렌더 등)용. npm install 은 빼 둠 (패키지 새로 받기는 사용자 확인 후)
     "--add-dir", SCRIPTS, "--add-dir", STUDIO, "--add-dir", SKILLS_DIR];
   if (c.sid) args.push("--resume", c.sid);
   // 데스크톱 앱 안에서 서버를 켰을 때 따라 들어오는 연결 설정은 빼고, 앱 엔진은 자기 로그인으로만 돌게 함

@@ -1,3 +1,5 @@
 *.bat text eol=crlf
 *.ps1 text eol=crlf
 *.js -diff
+*.sh text eol=lf
+*.command text eol=lf

@@ -7,9 +7,9 @@
 - 각자 **자기 PC**에서, **자기 Claude 구독**으로 로그인해서 써요. 이 저장소에는 코드만 있고, 영상·개인 설정은 각자 PC에만 있어요.
 
 ## 필요한 것
-- Windows 10/11
+- Windows 10/11 또는 Mac (macOS 13 이상 권장, Apple 칩·Intel 둘 다)
 - [Claude 데스크톱 앱](https://claude.ai/download) + Claude 구독(Pro/Max) — 각자 자기 계정
-- 나머지(Node.js · Python · ffmpeg · Git)는 설치.bat 이 없으면 알아서 깔아요 (winget)
+- 나머지(Node.js · Python · ffmpeg · Git)는 설치 파일이 없으면 알아서 깔아요 (Windows: winget, Mac: Homebrew)
 
 ## 처음 설치
 1. 이 저장소를 받기
@@ -21,6 +21,16 @@
 4. **`실행.bat`** 더블클릭 → 브라우저에 `http://localhost:5178` 이 열려요
 
 설치가 하는 일: 프로그램 확인 → 파이썬 패키지 → 렌더 엔진(npm) → 데이터 폴더 + `~/.shortform-studio.json`(이 PC의 경로 설정) → 효과음·배경음악 코드로 합성 → `~/.claude/skills/shortform-studio` 를 이 저장소의 `skill` 폴더에 연결 → 로그인 확인.
+
+## Mac 에서 설치
+Windows 의 `.bat` 대신 같은 이름의 **`.command`** 파일을 써요.
+1. 터미널에서 받기: `git clone https://github.com/sju08312-spec/shortform-studio.git ~/Desktop/shortform-studio`
+   (ZIP 으로 받았다면 터미널에서 `xattr -dr com.apple.quarantine <받은 폴더>` 를 한 번 실행하거나, 각 파일을 처음엔 **오른쪽 클릭 → 열기** 로 여세요)
+2. **`설치.command`** 더블클릭 → 안내대로. Homebrew 가 없으면 설치할지 묻고, 맥 비밀번호를 물어볼 수 있어요.
+   - 파이썬 패키지는 `~/.shortform-studio/venv` (앱 전용 가상환경)에 설치돼요.
+3. "로그인이 필요해요"가 나오면 **`로그인.command`** → `/login`
+4. **`실행.command`** 더블클릭 → 브라우저에 `http://localhost:5178`
+5. 업데이트는 **`업데이트.command`**
 
 ## 업데이트
 **`업데이트.bat`** 더블클릭 (= `git pull` + 엔진 패키지 맞추기). 그다음 실행.bat.
@@ -42,10 +52,12 @@
 skill/      Claude 스킬 + 편집기 앱 (scripts/talk/editor = 화면·서버, scripts/talk = 편집 스크립트)
 engine/     렌더 엔진 (Remotion: talk·studio 컴포지션, 미리보기 플레이어 소스)
 defaults/   처음 설치할 때 데이터 폴더에 복사되는 예시 (브랜드/예시.json)
-설치.bat · 실행.bat · 업데이트.bat · 로그인.bat
+설치.bat · 실행.bat · 업데이트.bat · 로그인.bat (Windows)
+설치.command · 실행.command · 업데이트.command · 로그인.command · install.sh · find_claude.sh (Mac)
 ```
 
 ## 막히면
 - 편집기 오른쪽 채팅에 상황을 그대로 말하기 (앱 안 Claude 가 이 저장소 코드를 보고 고쳐요)
 - 렌더 "Timed out" → 한 번 더 실행
-- 실행.bat 창이 바로 닫힘 → 설치.bat 을 다시 실행
+- 실행.bat 창이 바로 닫힘 → 설치.bat 을 다시 실행 (Mac: 실행.command / 설치.command)
+- Mac 에서 "확인되지 않은 개발자" 경고 → 파일을 오른쪽 클릭 → 열기 → 열기 (처음 한 번)

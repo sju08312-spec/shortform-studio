@@ -1,6 +1,6 @@
 """PC마다 다른 경로를 한 곳에서 — ~/.shortform-studio.json (설치 프로그램이 만들어 줌)
 {
-  "studio": "C:/Users/<나>/Documents/숏폼스튜디오",   // 프로젝트·소리·보관함 등 데이터 폴더
+  "studio": "C:/Users/<나>/Documents/숏폼스튜디오",   // 프로젝트·소리·보관함 등 데이터 폴더 (Mac: /Users/<나>/Documents/숏폼스튜디오)
   "engine": "C:/.../shortform-studio-app/engine",     // Remotion 렌더 엔진 폴더
   "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe"
 }
@@ -24,7 +24,9 @@ def _chrome():
     for c in [os.environ.get("SHORTFORM_CHROME"), _cfg.get("chrome"),
               r"C:/Program Files/Google/Chrome/Application/chrome.exe",
               r"C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
-              os.path.expandvars(r"%LOCALAPPDATA%/Google/Chrome/Application/chrome.exe")]:
+              os.path.expandvars(r"%LOCALAPPDATA%/Google/Chrome/Application/chrome.exe"),
+              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",   # Mac
+              str(Path.home() / "Applications/Google Chrome.app/Contents/MacOS/Google Chrome")]:
         if c and Path(c).exists():
             return str(c).replace("\\", "/")
     return ""   # 없으면 Remotion 이 자기 브라우저를 받아서 씀
