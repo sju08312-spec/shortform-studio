@@ -1,0 +1,185 @@
+<title>숏폼 스튜디오 사용방법</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 레이아웃: 한 줄 세로 안내서 — 위에 받기 카드, 아래로 설치 → 쓰기 → 업데이트 → 고치기 → 막히면 */
+:root{
+  --bg:#f7f7f2; --surface:#ffffff; --fg:#17170f; --muted:#5f5f52; --line:#e2e2d6;
+  --mark:#e6ff3a; --mark-ink:#17170f; --accent:#4a5a00; --code-bg:#efefe6;
+  --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121210; --surface:#1b1b17; --fg:#f1f1e6; --muted:#a8a894; --line:#2e2e27;
+  --mark:#e6ff3a; --mark-ink:#121210; --accent:#d8f24a; --code-bg:#24241e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121210; --surface:#1b1b17; --fg:#f1f1e6; --muted:#a8a894; --line:#2e2e27;
+  --mark:#e6ff3a; --mark-ink:#121210; --accent:#d8f24a; --code-bg:#24241e; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1{font-size:clamp(30px,6vw,42px);font-weight:900;line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1 em{font-style:normal;background:var(--mark);color:var(--mark-ink);padding:0 .15em}
+h2{font-size:22px;font-weight:900;margin:0 0 14px;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:0}
+p{margin:0}
+.lead{color:var(--muted);margin-top:12px;max-width:60ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+a{color:var(--accent);font-weight:700}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.get{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid var(--line);color:var(--fg);background:var(--bg)}
+.btn.primary{background:var(--mark);color:var(--mark-ink);border-color:var(--mark)}
+.cmd{display:flex;gap:8px;align-items:stretch}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;background:var(--code-bg);border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:13px}
+.cmd button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:0 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.note{font-size:14px;color:var(--muted)}
+code.i{font-family:var(--mono);font-size:.88em;background:var(--code-bg);padding:1px 6px;border-radius:5px}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.need div{border-top:2px solid var(--fg);padding-top:10px;min-width:0}
+.need p{font-size:14px;color:var(--muted)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:18px}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:14px}
+ol.steps>li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-weight:900;font-family:var(--mono)}
+ol.steps>li>div{min-width:0}
+ol.steps p{color:var(--muted);font-size:15px}
+.file{font-family:var(--mono);font-weight:500;background:var(--mark);color:var(--mark-ink);padding:0 6px;border-radius:4px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.tabs div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.tabs b{display:block;font-size:15px}
+.tabs span{font-size:13px;color:var(--muted);line-height:1.5;display:block;margin-top:4px}
+ul.plain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:500}
+td:first-child{white-space:nowrap;font-weight:700}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Windows · 무료 오픈소스 · 각자 PC에서 실행</p>
+    <h1 style="margin-top:8px">말하는 영상을 넣으면 <em>숏폼으로</em> 편집해 주는 숏폼 스튜디오</h1>
+    <p class="lead">찍은 영상을 받아쓰기한 뒤 말 끊긴 곳을 자르고, 자막·모션·효과음을 넣어 9:16 릴스·쇼츠 mp4로 만들어요. 편집기 안의 Claude에게 말로 시켜서 고칠 수도 있어요.</p>
+  </header>
+
+  <section class="get" aria-labelledby="get-h">
+    <h2 id="get-h" style="margin:0">받기</h2>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/sju08312-spec/shortform-studio/archive/refs/heads/main.zip">ZIP으로 받기</a>
+      <a class="btn" href="https://github.com/sju08312-spec/shortform-studio">GitHub 저장소 보기</a>
+      <a class="btn" href="https://claude.ai/download">Claude 데스크톱 앱 받기</a>
+    </div>
+    <div>
+      <h3>업데이트까지 받으려면 (추천)</h3>
+      <p class="note" style="margin:4px 0 8px">PowerShell에 붙여 넣으면 바탕화면에 폴더가 생겨요. 이렇게 받아야 나중에 <span class="file">업데이트.bat</span>이 돼요.</p>
+      <div class="cmd"><code id="clone">git clone https://github.com/sju08312-spec/shortform-studio.git "$HOME\Desktop\shortform-studio"</code><button type="button" id="copyBtn" data-target="clone">복사</button></div>
+      <p class="note" style="margin-top:8px">Git이 없으면 ZIP으로 받아도 돼요. ZIP은 압축을 풀어서 쓰고, 새 버전이 나오면 ZIP을 다시 받아요.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="need-h">
+    <h2 id="need-h">필요한 것</h2>
+    <div class="need">
+      <div><h3>Windows 10 / 11</h3><p>Mac은 아직 안 돼요.</p></div>
+      <div><h3>Claude 유료 구독</h3><p>Pro 또는 Max. 편집기 안 Claude가 <b>본인 계정</b>으로 돌아요.</p></div>
+      <div><h3>Claude 데스크톱 앱</h3><p>로그인에 필요해요. 위 버튼으로 받으세요.</p></div>
+      <div><h3>나머지는 자동</h3><p>Node.js · Python · ffmpeg · Git은 없으면 설치.bat이 깔아요.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-h">
+    <h2 id="install-h">처음 설치 (한 번만, 10~20분)</h2>
+    <ol class="steps">
+      <li><div><h3>받은 폴더에서 <span class="file">설치.bat</span> 더블클릭</h3>
+        <p>프로그램 설치 창이 뜨면 허락해 주세요. 데이터 폴더 위치를 물으면 그냥 Enter를 누르면 돼요 (기본: <code class="i">문서\숏폼스튜디오</code>).</p></div></li>
+      <li><div><h3>끝에 "로그인이 필요해요"가 나오면 <span class="file">로그인.bat</span> 더블클릭</h3>
+        <p>"Claude account with subscription"을 고르고, 브라우저에서 승인한 뒤 나온 코드를 창에 붙여 넣어요. "Login successful"이 보이면 <code class="i">/exit</code>로 닫아요.</p></div></li>
+      <li><div><h3><span class="file">실행.bat</span> 더블클릭</h3>
+        <p>브라우저에 <code class="i">http://localhost:5178</code>이 열려요. 검은 창을 닫으면 앱도 꺼지니 쓰는 동안 열어 두세요.</p></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="use-h">
+    <h2 id="use-h">쓰는 순서</h2>
+    <div class="tabs">
+      <div><b>① 촬영·소스</b><span>찍은 영상을 넣으면 받아쓰기·내용 분석</span></div>
+      <div><b>② 기획</b><span>훅·컷 구성·자료 계획, 레퍼런스 찾기</span></div>
+      <div><b>③ 편집</b><span>자막·모션·효과음, 실시간 미리보기</span></div>
+      <div><b>④ 점검</b><span>미리보기 영상으로 확인하고 피드백</span></div>
+      <div><b>⑤ 완성</b><span>1080×1920 최종 렌더, 음량 맞춤</span></div>
+    </div>
+    <ul class="plain" style="margin-top:16px">
+      <li>오른쪽 채팅에 "3초쯤 자막 빨간색으로", "끝에 댓글 유도 넣어줘"처럼 말하면 편집안에 반영돼요.</li>
+      <li>쓰던 내용은 맨 위 <b>💾 임시저장</b>으로 남겨 두세요. <b>새로 만들기</b>는 빈 상태로 시작해요.</li>
+      <li>미리보기는 몇 분, 최종 렌더는 1분짜리 영상 기준 25~40분쯤 걸려요. 만든 영상은 프로젝트의 <code class="i">out</code> 폴더에 저장돼요.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="up-h">
+    <h2 id="up-h">업데이트</h2>
+    <p><span class="file">업데이트.bat</span>을 더블클릭한 뒤 실행.bat으로 다시 열어요. git clone으로 받은 폴더에서만 돼요.</p>
+  </section>
+
+  <section aria-labelledby="mod-h">
+    <h2 id="mod-h">내 마음대로 고치기</h2>
+    <p>코드가 전부 내 PC에 있어서 화면과 기능을 자유롭게 바꿀 수 있어요. 편집기 안 Claude에게 "이 화면에 ○○ 버튼 넣어줘"라고 하면 돼요. 고친 내용은 내 PC에만 남아요.</p>
+    <ul class="plain" style="margin-top:12px">
+      <li>렌더 엔진(<code class="i">engine/src</code>)을 고쳤다면 <code class="i">engine</code> 폴더에서 <code class="i">npm run preview:build</code>를 실행해야 미리보기에도 반영돼요.</li>
+      <li>고친 걸 원래 저장소에 보내고 싶으면 GitHub에서 Fork → Pull request를 열어 주세요.</li>
+      <li>업데이트.bat은 내가 고친 파일과 겹치면 멈출 수 있어요. 그럴 땐 편집기 안 Claude에게 그대로 물어보세요.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="files-h">
+    <h2 id="files-h">폴더 안 파일</h2>
+    <div class="table"><table>
+      <thead><tr><th>파일</th><th>하는 일</th></tr></thead>
+      <tbody>
+        <tr><td>설치.bat</td><td>필요한 프로그램·렌더 엔진·글꼴·효과음 설치, Claude 스킬 연결 (처음 한 번)</td></tr>
+        <tr><td>로그인.bat</td><td>편집기 안 Claude를 내 구독 계정에 로그인 (처음 한 번)</td></tr>
+        <tr><td>실행.bat</td><td>편집기를 켜고 브라우저로 열기 (쓸 때마다)</td></tr>
+        <tr><td>업데이트.bat</td><td>새 버전 받기 (git clone으로 받은 경우)</td></tr>
+        <tr><td>skill/</td><td>편집기 화면·서버와 편집 스크립트</td></tr>
+        <tr><td>engine/</td><td>영상 렌더 엔진 (Remotion)</td></tr>
+        <tr><td>defaults/</td><td>처음 설치 때 데이터 폴더에 복사하는 예시 설정</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="help-h">
+    <h2 id="help-h">막히면</h2>
+    <div class="table"><table>
+      <tbody>
+        <tr><td>실행.bat 창이 바로 닫혀요</td><td>설치.bat을 다시 실행해요.</td></tr>
+        <tr><td>렌더 중 "Timed out"</td><td>한 번 더 실행하면 대부분 돼요.</td></tr>
+        <tr><td>렌더가 끝났는데 영상이 안 바뀌어요</td><td>예전 영상을 재생 중인 창을 닫고 다시 렌더해요. 열려 있으면 덮어쓰지 못해요.</td></tr>
+        <tr><td>채팅이 "로그인이 필요해요"</td><td>로그인.bat을 다시 실행해요.</td></tr>
+        <tr><td>그 밖의 문제</td><td>편집기 오른쪽 채팅에 상황을 그대로 말해요. Claude가 코드를 보고 고쳐 줘요.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="warn-h">
+    <h2 id="warn-h">알아 둘 점</h2>
+    <ul class="plain">
+      <li>영상·프로젝트·개인 설정은 각자 PC에만 있어요. 저장소에는 코드만 있어요.</li>
+      <li>Claude 사용량은 각자의 구독에서 나가요. 사용 한도를 다 쓰면 초기화될 때까지 채팅이 멈춰요.</li>
+      <li>Google Flow 이미지 생성, HeyGen 아바타처럼 크레딧이 드는 기능은 각자 자기 계정으로 쓰고, 실행 전에 꼭 확인 창이 떠요.</li>
+    </ul>
+  </section>
+
+  <footer>숏폼 스튜디오 · <a href="https://github.com/sju08312-spec/shortform-studio">github.com/sju08312-spec/shortform-studio</a></footer>
+</div>
+
+<script>
+document.getElementById("copyBtn").addEventListener("click", function () {
+  var btn = this, el = document.getElementById(btn.dataset.target);
+  function selectIt() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "선택됨 · Ctrl+C"; }
+  try {
+    navigator.clipboard.writeText(el.textContent).then(function () { btn.textContent = "복사됨"; setTimeout(function () { btn.textContent = "복사"; }, 1600); }, selectIt);
+  } catch (e) { selectIt(); }
+});
+</script>
